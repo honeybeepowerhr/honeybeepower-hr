@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 
 interface Props {
@@ -12,8 +12,8 @@ interface Props {
 }
 
 /**
- * „One frame, three distances”: poleđina gela naranča u istom okviru,
- * cijela vrećica → redak sa sastavom → nutritivna tablica.
+ * Poleđina gela naranča u jednom okviru, bez skrolanja kroz zaslone:
+ * tri gumba približavaju fotografiju (cijela vrećica → sastav → nutritivna tablica).
  * Ishodišta zuma izračunata su na fotografiji poleđine (778 × 1600).
  */
 const STAGES = [
@@ -24,75 +24,39 @@ const STAGES = [
 
 export function BackLabelShowcase({ titleStart, titleEnd, caption, stageLabels, imageAlt }: Props) {
   const [stage, setStage] = useState(0)
-  const markers = useRef<Array<HTMLDivElement | null>>([])
-
-  useEffect(() => {
-    const els = markers.current.filter(Boolean) as HTMLDivElement[]
-    if (!els.length || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setStage(Number((e.target as HTMLElement).dataset.stage))
-        }
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
   const s = STAGES[stage]
 
   return (
-    <section aria-labelledby="poledina-title" className="on-ink relative" id="poledina">
-      <div className="relative h-[300svh]">
-        {/* Nevidljive oznake koje mijenjaju kadar */}
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            ref={(el) => {
-              markers.current[i] = el
-            }}
-            data-stage={i}
-            aria-hidden="true"
-            className="absolute left-0 w-px"
-            style={{ top: `${i * 100}svh`, height: '100svh' }}
+    <section aria-labelledby="poledina-title" className="frame section" id="poledina">
+      <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-[var(--radius)] bg-surface">
+          <Image
+            src="/images/products-web/gelnaranca-zadnja-xl.webp"
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 768px) 26rem, 90vw"
+            className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)]"
+            style={{ transform: `scale(${s.scale})`, transformOrigin: s.origin }}
           />
-        ))}
-
-        <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden frame">
-          <h2 id="poledina-title" className="t-display relative z-10 w-full text-center text-[length:var(--text-head)]">
-            <span className="block">{titleStart}</span>
-            <span className="sr-only"> {titleEnd}</span>
+        </div>
+        <div>
+          <h2 id="poledina-title" className="t-display text-[length:var(--text-head)]">
+            {titleStart} <span className="text-[color:var(--color-honey)]">{titleEnd}</span>
           </h2>
-
-          <div className="relative mt-4 grid w-full grid-cols-1 items-start md:grid-cols-[1fr_auto_1fr] md:gap-8">
-            <div className="hidden md:block" />
-            <div className="relative mx-auto aspect-[4/5] w-[70vw] overflow-hidden rounded-[var(--radius)] bg-surface md:w-[min(30vw,46svh)]">
-              <Image
-                src="/images/products-web/gelnaranca-zadnja-xl.webp"
-                alt={imageAlt}
-                fill
-                sizes="(min-width: 768px) 60vw, 100vw"
-                className="object-contain transition-transform duration-700 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
-                style={{ transform: `scale(${s.scale})`, transformOrigin: s.origin }}
-              />
-            </div>
-            <p
-              className="mt-5 t-body measure text-center md:mt-0 md:max-w-[28ch] md:text-left"
-              aria-live="polite"
-            >
-              <span className="block font-medium">{stageLabels[stage]}</span>
-              <span className="mt-2 block">{caption}</span>
-            </p>
+          <p className="mt-5 t-body measure text-[color:var(--color-muted)]">{caption}</p>
+          <div role="group" aria-label={titleStart} className="mt-7 flex flex-wrap gap-2">
+            {stageLabels.map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={stage === i}
+                onClick={() => setStage(i)}
+                className="min-h-11 rounded-full px-5 font-medium shadow-[inset_0_0_0_1.5px_var(--color-line)] transition-[background-color,color,box-shadow] duration-200 hover:shadow-[inset_0_0_0_1.5px_var(--color-honey)] aria-pressed:bg-[color:var(--color-honey)] aria-pressed:text-[color:var(--color-honey-ink)] aria-pressed:shadow-none"
+              >
+                {label}
+              </button>
+            ))}
           </div>
-
-          <p
-            aria-hidden="true"
-            className="t-display relative z-10 mt-4 w-full text-center text-[length:var(--text-head)]"
-          >
-            {titleEnd}
-          </p>
         </div>
       </div>
     </section>

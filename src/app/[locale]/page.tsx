@@ -18,6 +18,7 @@ import { RecoveryCalculator } from '@/components/site/RecoveryCalculator'
 import { FaqList } from '@/components/site/FaqList'
 import { SectionMotion } from '@/components/site/SectionMotion'
 import ChapterNav from '@/components/home/ChapterNav'
+import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
 import { ProductRingSection } from '@/components/home/ProductRingSection'
 
 export const revalidate = 3600
@@ -108,6 +109,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         label={t('chapters.label')}
         chapters={(['uvod', 'kolekcija', 'sastav', 'poledina', 'proizvodi', 'paketi', 'sport', 'oporavak', 'prica', 'cijene', 'pitanja'] as const).map((id) => ({ id, name: t(`chapters.${id}`) }))}
       />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <HoneyParticlesLoader />
+      </div>
       <HomeHero locale={locale} />
       <ProductRingSection locale={locale} />
       <IngredientsSection locale={locale} />

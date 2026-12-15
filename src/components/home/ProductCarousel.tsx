@@ -16,6 +16,8 @@ export default function ProductCarousel({ items, labels }: { items: CarouselItem
   const nodes = useRef<Array<HTMLLIElement | null>>([])
   const angle = useRef(0)
   const target = useRef<number | null>(null)
+  // nakon strelice, povlačenja ili fokusa krug stoji na odabranom proizvodu 5 s
+  const pauseUntil = useRef(0)
   const [front, setFront] = useState(0)
   const n = items.length
   const step = (Math.PI * 2) / n
@@ -61,7 +63,7 @@ export default function ProductCarousel({ items, labels }: { items: CarouselItem
           angle.current = target.current
           target.current = null
         }
-      } else if (!hover && !drag) {
+      } else if (!hover && !drag && performance.now() > pauseUntil.current) {
         angle.current -= 0.0005
       }
       layout()
@@ -84,6 +86,7 @@ export default function ProductCarousel({ items, labels }: { items: CarouselItem
       drag = null
       if (wasDrag) {
         target.current = Math.round(angle.current / step) * step
+        pauseUntil.current = performance.now() + 5000
         // povlačenje ne smije otvoriti proizvod
         const block = (ev: MouseEvent) => {
           ev.preventDefault()
@@ -127,6 +130,7 @@ export default function ProductCarousel({ items, labels }: { items: CarouselItem
     const base = -i * step
     const k = Math.round((angle.current - base) / (Math.PI * 2))
     target.current = base + k * Math.PI * 2
+    pauseUntil.current = performance.now() + 5000
   }
   const by = (d: number) => goTo((front + d + n) % n)
   const cur = items[front]

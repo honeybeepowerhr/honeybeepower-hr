@@ -1717,6 +1717,10 @@ html {
 .hero-cine-left,
 .hero-cine-right {
   width: min(17vw, 15rem);
+}
+
+.hero-cine-left img,
+.hero-cine-right img {
   opacity: 0.55;
 }
 
@@ -1737,16 +1741,14 @@ html {
   50% { margin-top: -14px; }
 }
 
-/* ulazak proizvoda u uvodu: izranjaju iz tame */
-.hero-cine-item img {
-  animation: cine-in 1.6s var(--ease-out-expo) both;
-}
-.hero-cine-left img { animation-delay: 0.25s; }
-.hero-cine-right img { animation-delay: 0.4s; }
+/* ulazak proizvoda u uvodu: izranjaju iz tame (na omotaču, da GSAP može mijenjati sliku pri skrolanju) */
+.hero-cine-main { animation: cine-in 1.6s var(--ease-out-expo) both, cine-float 7s ease-in-out 1.6s infinite; }
+.hero-cine-left { animation: cine-in 1.6s var(--ease-out-expo) 0.25s both, cine-float 9s ease-in-out -2s infinite; }
+.hero-cine-right { animation: cine-in 1.6s var(--ease-out-expo) 0.4s both, cine-float 8s ease-in-out -4s infinite; }
 
 @keyframes cine-in {
-  from { opacity: 0; filter: blur(14px) drop-shadow(0 40px 50px rgb(0 0 0 / 0.65)); }
-  to { opacity: 1; filter: blur(0) drop-shadow(0 40px 50px rgb(0 0 0 / 0.65)); }
+  from { opacity: 0; filter: blur(14px); }
+  to { opacity: 1; filter: blur(0); }
 }
 
 /* Prijelaz između stranica */
@@ -2045,4 +2047,10 @@ header.sticky {
 
 .ring-arrow:active {
   scale: 0.94;
+}
+
+/* Sekcije stoje iznad čestica meda koje lebde kroz cijelu naslovnicu */
+#main-content > section {
+  position: relative;
+  z-index: 1;
 }
