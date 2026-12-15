@@ -20,23 +20,21 @@ export function SectionMotionImpl() {
     if (!main) return
     const mm = gsap.matchMedia()
 
-    // 0. Filmski uvod (po uzoru na Corn Revolution): uz skrolanje se kamera „približava”
-    //    gelu, bočni proizvodi se razmiču, naslov se razvlači i nestaje, sjaj se širi.
+    // 0. Uvod: blaga paralaksa bez zadržavanja i bez zumiranja. Proizvodi se pri skrolanju
+    //    dižu različitom brzinom, naslov i sjaj polako blijede.
     mm.add('all', () => {
       const hero = document.querySelector<HTMLElement>('.hero-cine')
       if (!hero) return
       const q = gsap.utils.selector(hero)
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        // uvod se zadrži na zaslonu dok kamera prilazi gelu, zatim odlazi
-        scrollTrigger: { trigger: hero, start: 'top top', end: '+=75%', scrub: 0.8, pin: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
       })
-      tl.to(q('.hero-cine-main img'), { scale: 1.45, yPercent: -12 }, 0)
-        .to(q('.hero-cine-left img'), { xPercent: -70, yPercent: -20, opacity: 0, rotate: -10 }, 0)
-        .to(q('.hero-cine-right img'), { xPercent: 70, yPercent: -24, opacity: 0, rotate: 10 }, 0)
-        .to(q('.hero-cine-title'), { letterSpacing: '0.12em', yPercent: -40, opacity: 0 }, 0)
-        .to(q('.hero-cine-glow'), { scale: 1.6, opacity: 0.4 }, 0)
-        .to(q('.hero-cine-foot'), { yPercent: -30, opacity: 0 }, 0)
+      tl.to(q('.hero-cine-main img'), { yPercent: -14 }, 0)
+        .to(q('.hero-cine-left img'), { yPercent: -32 }, 0)
+        .to(q('.hero-cine-right img'), { yPercent: -26 }, 0)
+        .to(q('.hero-cine-title'), { yPercent: -25, opacity: 0.35 }, 0)
+        .to(q('.hero-cine-glow'), { opacity: 0.5 }, 0)
 
       // pokazivač pomiče proizvode u dubini (samo uz miš)
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
@@ -93,13 +91,13 @@ export function SectionMotionImpl() {
         gsap.utils.toArray<HTMLElement>(':scope > section:not(.hero-cine)', main).forEach((sec) => {
           gsap.fromTo(
             sec,
-            { opacity: 0.15, y: 90, scale: 0.965 },
-            { opacity: 1, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 55%', scrub: 0.6 } },
+            { y: 70, scale: 0.975 },
+            { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 55%', scrub: 0.6 } },
           )
           gsap.fromTo(
             sec,
             { opacity: 1, y: 0 },
-            { opacity: 0.2, y: -70, ease: 'none', immediateRender: false, scrollTrigger: { trigger: sec, start: 'bottom 40%', end: 'bottom top', scrub: 0.6 } },
+            { opacity: 0.55, y: -50, ease: 'none', immediateRender: false, scrollTrigger: { trigger: sec, start: 'bottom 40%', end: 'bottom top', scrub: 0.6 } },
           )
         })
       }
