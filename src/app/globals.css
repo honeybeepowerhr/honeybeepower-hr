@@ -2103,7 +2103,17 @@ header.sticky {
 .hero-cine-title {
   grid-row: 1;
   padding-top: clamp(1.25rem, 3svh, 2.5rem);
-  font-size: clamp(3rem, 1rem + 7.5vw, 8.5rem);
+  font-size: clamp(3.6rem, 1rem + 9.5vw, 11rem);
+  line-height: 0.84;
+  color: #fffaf0;
+}
+
+/* „od meda.” kao glavni naglasak: puna medena boja i topli sjaj iza slova */
+.hero-cine-accent {
+  color: var(--color-honey);
+  text-shadow:
+    0 0 28px rgb(247 171 18 / 0.55),
+    0 0 90px rgb(247 140 18 / 0.45);
 }
 
 .hero-cine-stage {

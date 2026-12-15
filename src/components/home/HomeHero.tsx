@@ -31,7 +31,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
 
       <h1 id="hero-title" className="hero-cine-title" data-hero-title>
         <span className="rise block">{t('before')}</span>{' '}
-        <span className="rise block text-[color:var(--color-honey)]" style={{ ['--d' as string]: '120ms' }}>
+        <span className="rise hero-cine-accent block" style={{ ['--d' as string]: '120ms' }}>
           {t('after')}
         </span>
       </h1>
