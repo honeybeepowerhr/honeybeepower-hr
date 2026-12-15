@@ -692,7 +692,29 @@
       "oporavak": "Regeneracija",
       "prica": "Zgodba",
       "cijene": "Cene",
-      "pitanja": "Vprašanja"
+      "pitanja": "Vprašanja",
+      "kolekcija": "Ponudba"
+    },
+    "ring": {
+      "title": "Celotna ponudba",
+      "lead": "Vsi posamezni izdelki na enem mestu. Zavrti krog in klikni izdelek, ki te zanima.",
+      "prev": "Prejšnji izdelek",
+      "next": "Naslednji izdelek",
+      "hint": "Povleci za vrtenje · klikni za podrobnosti",
+      "onRequest": "Cena na povpraševanje",
+      "kind": {
+        "gel": "Energijski gel",
+        "iso": "Izotonični napitek",
+        "whey": "Whey protein"
+      },
+      "flavour": {
+        "naranca": "Pomaranča",
+        "limun": "Limona",
+        "malina": "Malina",
+        "ljesnjakCokolada": "Lešnik-čokolada",
+        "bananaVanilija": "Banana-vanilija",
+        "jagodaSlag": "Jagoda-smetana"
+      }
     }
   },
   "consent": {

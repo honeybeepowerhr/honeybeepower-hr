@@ -692,7 +692,29 @@
       "oporavak": "Erholung",
       "prica": "Geschichte",
       "cijene": "Preise",
-      "pitanja": "Fragen"
+      "pitanja": "Fragen",
+      "kolekcija": "Sortiment"
+    },
+    "ring": {
+      "title": "Das ganze Sortiment",
+      "lead": "Alle Einzelprodukte an einem Ort. Dreh den Ring und klick auf das gewünschte Produkt.",
+      "prev": "Vorheriges Produkt",
+      "next": "Nächstes Produkt",
+      "hint": "Ziehen zum Drehen · klicken für Details",
+      "onRequest": "Preis auf Anfrage",
+      "kind": {
+        "gel": "Energiegel",
+        "iso": "Isotonisches Getränk",
+        "whey": "Whey-Protein"
+      },
+      "flavour": {
+        "naranca": "Orange",
+        "limun": "Zitrone",
+        "malina": "Himbeere",
+        "ljesnjakCokolada": "Haselnuss-Schokolade",
+        "bananaVanilija": "Banane-Vanille",
+        "jagodaSlag": "Erdbeer-Sahne"
+      }
     }
   },
   "consent": {

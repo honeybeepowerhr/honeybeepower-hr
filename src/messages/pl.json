@@ -691,7 +691,29 @@
       "oporavak": "Regeneracja",
       "prica": "Historia",
       "cijene": "Ceny",
-      "pitanja": "Pytania"
+      "pitanja": "Pytania",
+      "kolekcija": "Oferta"
+    },
+    "ring": {
+      "title": "Cała oferta",
+      "lead": "Wszystkie pojedyncze produkty w jednym miejscu. Zakręć kołem i kliknij wybrany produkt.",
+      "prev": "Poprzedni produkt",
+      "next": "Następny produkt",
+      "hint": "Przeciągnij, aby obrócić · kliknij po szczegóły",
+      "onRequest": "Cena na zapytanie",
+      "kind": {
+        "gel": "Żel energetyczny",
+        "iso": "Napój izotoniczny",
+        "whey": "Białko whey"
+      },
+      "flavour": {
+        "naranca": "Pomarańcza",
+        "limun": "Cytryna",
+        "malina": "Malina",
+        "ljesnjakCokolada": "Orzech laskowy-czekolada",
+        "bananaVanilija": "Banan-wanilia",
+        "jagodaSlag": "Truskawka-śmietanka"
+      }
     }
   },
   "consent": {

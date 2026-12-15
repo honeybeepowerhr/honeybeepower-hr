@@ -692,7 +692,29 @@
       "oporavak": "Recovery",
       "prica": "Story",
       "cijene": "Prices",
-      "pitanja": "FAQ"
+      "pitanja": "FAQ",
+      "kolekcija": "Range"
+    },
+    "ring": {
+      "title": "The whole range",
+      "lead": "Every single product in one place. Spin the ring and click the one you want.",
+      "prev": "Previous product",
+      "next": "Next product",
+      "hint": "Drag to spin · click for details",
+      "onRequest": "Price on request",
+      "kind": {
+        "gel": "Energy gel",
+        "iso": "Isotonic drink",
+        "whey": "Whey protein"
+      },
+      "flavour": {
+        "naranca": "Orange",
+        "limun": "Lemon",
+        "malina": "Raspberry",
+        "ljesnjakCokolada": "Hazelnut-chocolate",
+        "bananaVanilija": "Banana-vanilla",
+        "jagodaSlag": "Strawberry-cream"
+      }
     }
   },
   "consent": {

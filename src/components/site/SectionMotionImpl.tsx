@@ -22,7 +22,7 @@ export function SectionMotionImpl() {
 
     // 0. Filmski uvod (po uzoru na Corn Revolution): uz skrolanje se kamera „približava”
     //    gelu, bočni proizvodi se razmiču, naslov se razvlači i nestaje, sjaj se širi.
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('all', () => {
       const hero = document.querySelector<HTMLElement>('.hero-cine')
       if (!hero) return
       const q = gsap.utils.selector(hero)
@@ -55,7 +55,7 @@ export function SectionMotionImpl() {
 
     // Uvod i glavna fotografija proizvoda ulaze čistim CSS-om (bez čekanja na skripte).
     // Ostalo se inicijalizira kad je preglednik slobodan, da ne drži prvo iscrtavanje.
-    const run = () => mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const run = () => mm.add('all', () => {
       const vh = window.innerHeight
       const below = (el: Element) => el.getBoundingClientRect().top > vh * 0.92
 

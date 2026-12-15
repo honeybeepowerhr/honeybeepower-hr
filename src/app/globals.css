@@ -633,12 +633,6 @@ button {
   transform: translate(-50%, 0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hive-link {
-    animation: none;
-  }
-}
-
 .pouch-link:hover .pouch {
   transform: translateY(-10px) scale(1.03);
 }
@@ -831,13 +825,6 @@ button {
   50% { transform: translateY(-0.9rem) rotate(0.8deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stage-float,
-  .stage-floathex {
-    animation: none;
-  }
-}
-
 /* Velika brojka: puna boja (zlatni sjaj preko slova uklonjen 15. 12. 2026.) */
 .foil-text {
   color: var(--color-ink);
@@ -846,15 +833,6 @@ button {
 @keyframes foil {
   0% { background-position: 120% 0; }
   45%, 100% { background-position: -20% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .foil-text {
-    animation: none;
-    background-image: none;
-    color: var(--color-ink);
-    -webkit-text-fill-color: currentColor;
-  }
 }
 
 /* Povećalo na deklaraciji i prikaz u punoj veličini */
@@ -1104,38 +1082,10 @@ body:has(.consent-bar) .hive-top {
 }
 
 /* Pčelica koja lebdi za pokazivačem */
-.bee {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 35;
-  width: 38px;
-  height: 32px;
-  margin: -16px 0 0 -19px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  filter: drop-shadow(0 6px 5px rgb(22 20 15 / 0.25));
-}
 
-.bee[data-on='1'] {
-  opacity: 1;
-}
 
-.bee-wing {
-  transform-box: fill-box;
-  transform-origin: 70% 90%;
-  animation: bee-flap 0.11s linear infinite alternate;
-}
 
-.bee-wing:nth-of-type(2) {
-  animation-delay: -0.05s;
-}
 
-@keyframes bee-flap {
-  from { transform: rotate(0deg) scaleY(1); }
-  to { transform: rotate(-12deg) scaleY(0.4); }
-}
 
 /* Svjetlo koje prati miš */
 .cursor-glow {
@@ -1392,12 +1342,6 @@ html.lenis-on {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ticker {
-    animation: none;
-  }
-}
-
 /* ─── Česta pitanja ──────────────────────────────────────────────────── */
 
 .faq-item {
@@ -1440,16 +1384,6 @@ html.lenis-on {
 }
 
 /* ─── Ulazak elemenata (GSAP postavlja početno stanje; bez JS sve je vidljivo) */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 
 /* ─── Raspon (range) za kalkulator ───────────────────────────────────── */
 
@@ -1730,7 +1664,6 @@ html {
   }
 }
 
-
 /* ─── Filmski uvod (smjer „Košnica u noći”, 15. 12. 2026., po uzoru na Corn Revolution) ─── */
 
 .hero-cine {
@@ -1838,16 +1771,6 @@ header.sticky {
   to { clip-path: inset(0 0 0 0); transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-  .hero-cine-item img {
-    animation: none;
-  }
-}
-
 .hero-cine-title {
   position: relative;
   z-index: 2;
@@ -1937,12 +1860,6 @@ header.sticky {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-cine-item {
-    animation: none;
-  }
-}
-
 /* Kazalo poglavlja uz desni rub */
 .chapter-nav {
   position: fixed;
@@ -2018,4 +1935,114 @@ header.sticky {
 
 .chapter-nav a[aria-current] .chapter-dot::after {
   scale: 1;
+}
+
+/* Vrteći krug proizvoda na naslovnici */
+.ring-wrap {
+  margin-top: 2.5rem;
+}
+
+.ring-stage {
+  position: relative;
+  height: clamp(22rem, 52vw, 36rem);
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ring-stage:active {
+  cursor: grabbing;
+}
+
+.ring-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(90%, 70rem);
+  height: 28%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(247 171 18 / 0.3), transparent);
+  filter: blur(10px);
+}
+
+.ring-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.ring-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(6rem, 13vw, 11rem);
+  will-change: transform, opacity;
+}
+
+.ring-link {
+  display: block;
+  border-radius: 1rem;
+  outline-offset: 6px;
+}
+
+.ring-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 30px rgb(0 0 0 / 0.6));
+  transition: scale var(--duration-medium) var(--ease-smooth-out);
+  -webkit-user-drag: none;
+}
+
+.ring-link:hover .ring-img {
+  scale: 1.06;
+}
+
+.ring-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.ring-info {
+  display: grid;
+  min-width: 15rem;
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ring-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.ring-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+  font-size: 1.2rem;
+  transition: box-shadow var(--duration-fast) ease, color var(--duration-fast) ease, scale var(--duration-fast) ease;
+}
+
+.ring-arrow:hover {
+  color: var(--color-honey);
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+}
+
+.ring-arrow:active {
+  scale: 0.94;
 }

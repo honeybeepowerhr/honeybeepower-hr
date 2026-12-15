@@ -13,7 +13,6 @@ export default function HexField() {
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const R = 34
     const dx = R * Math.sqrt(3)
     const dy = R * 1.5
@@ -75,7 +74,7 @@ export default function HexField() {
           ctx.stroke()
         }
       }
-      if (!reduce) raf = requestAnimationFrame(draw)
+      raf = requestAnimationFrame(draw)
     }
 
     const start = () => {
@@ -94,7 +93,7 @@ export default function HexField() {
     resize()
     io.observe(canvas)
     window.addEventListener('resize', resize)
-    if (!reduce) window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointermove', onMove, { passive: true })
     start()
     return () => {
       cancelAnimationFrame(raf)

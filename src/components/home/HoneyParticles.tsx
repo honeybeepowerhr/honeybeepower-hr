@@ -13,7 +13,6 @@ export default function HoneyParticles() {
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     let w = 0
     let h = 0
@@ -79,7 +78,7 @@ export default function HoneyParticles() {
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       cancelAnimationFrame(raf)
-      if (visible && !reduce) raf = requestAnimationFrame(tick)
+      if (visible) raf = requestAnimationFrame(tick)
     })
     io.observe(canvas)
     window.addEventListener('resize', resize)

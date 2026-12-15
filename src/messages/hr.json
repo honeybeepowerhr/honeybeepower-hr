@@ -691,7 +691,29 @@
       "oporavak": "Oporavak",
       "prica": "Priča",
       "cijene": "Cijene",
-      "pitanja": "Pitanja"
+      "pitanja": "Pitanja",
+      "kolekcija": "Kolekcija"
+    },
+    "ring": {
+      "title": "Cijela kolekcija",
+      "lead": "Svi pojedinačni proizvodi na jednom mjestu. Zavrti krug i klikni proizvod koji te zanima.",
+      "prev": "Prethodni proizvod",
+      "next": "Sljedeći proizvod",
+      "hint": "Povuci za okretanje · klikni za detalje",
+      "onRequest": "Cijena na upit",
+      "kind": {
+        "gel": "Energetski gel",
+        "iso": "Izotonični napitak",
+        "whey": "Whey protein"
+      },
+      "flavour": {
+        "naranca": "Naranča",
+        "limun": "Limun",
+        "malina": "Malina",
+        "ljesnjakCokolada": "Lješnjak-čokolada",
+        "bananaVanilija": "Banana-vanilija",
+        "jagodaSlag": "Jagoda-šlag"
+      }
     }
   },
   "consent": {
