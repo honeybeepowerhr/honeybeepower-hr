@@ -13,6 +13,7 @@ import { CONSENT_INLINE_SCRIPT } from '@/lib/consent'
 import { ConsentGatedScripts } from '@/components/analytics/ConsentGatedScripts'
 import { Experience } from '@/components/site/Experience'
 import { HiveTop } from '@/components/site/HiveTop'
+import { HolidaySeason } from '@/components/site/HolidaySeason'
 import '../globals.css'
 
 // Naslovi: Archivo (varijabilna težina i širina), tekst: Figtree.
@@ -110,7 +111,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           {locale === 'hr' ? 'Preskoči na sadržaj' : locale === 'de' ? 'Zum Inhalt springen' : locale === 'sl' ? 'Preskoči na vsebino' : locale === 'pl' ? 'Przejdź do treści' : 'Skip to content'}
         </a>
         <div className="scroll-progress" aria-hidden="true" />
-        <HiveTop label={tFooter('backToTop')} />
+        <HolidaySeason />
+            <HiveTop label={tFooter('backToTop')} />
         <NextIntlClientProvider messages={messages}>
           <Experience />
           <ConsentBanner />

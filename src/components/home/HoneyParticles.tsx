@@ -19,12 +19,15 @@ export default function HoneyParticles() {
     let raf = 0
     let visible = true
 
-    type P = { x: number; y: number; r: number; vy: number; vx: number; a: number; tw: number; hue: number }
+    // u blagdanskom razdoblju dio čestica su snježne pahulje koje padaju (klasa `holiday` na <html>)
+    const snowy = () => document.documentElement.classList.contains('holiday')
+    type P = { x: number; y: number; r: number; vy: number; vx: number; a: number; tw: number; hue: number; snow: boolean }
     let ps: P[] = []
 
-    const spawn = (anywhere: boolean): P => ({
+    const spawn = (anywhere: boolean, snow = snowy() && Math.random() < 0.45): P => ({
+      snow,
       x: Math.random() * w,
-      y: anywhere ? Math.random() * h : h + 10,
+      y: anywhere ? Math.random() * h : snow ? -10 : h + 10,
       r: 0.6 + Math.random() * Math.random() * 3.2,
       vy: 0.12 + Math.random() * 0.45,
       vx: (Math.random() - 0.5) * 0.15,
@@ -49,6 +52,13 @@ export default function HoneyParticles() {
       ctx.globalCompositeOperation = 'lighter'
       for (const p of ps) {
         p.tw += 0.02
+        if (p.snow) {
+          ctx.fillStyle = `rgba(255, 252, 245, ${0.35 + 0.45 * p.a})`
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, 0.8 + p.r * 0.7, 0, Math.PI * 2)
+          ctx.fill()
+          continue
+        }
         const glow = p.a * (0.65 + 0.35 * Math.sin(p.tw))
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6)
         g.addColorStop(0, `hsla(${p.hue}, 100%, 62%, ${glow})`)
@@ -65,6 +75,12 @@ export default function HoneyParticles() {
     const tick = () => {
       for (let i = 0; i < ps.length; i++) {
         const p = ps[i]
+        if (p.snow) {
+          p.y += p.vy * 1.4 + 0.15
+          p.x += Math.sin(p.tw) * 0.35
+          if (p.y > h + 20) ps[i] = spawn(false, true)
+          continue
+        }
         p.y -= p.vy
         p.x += p.vx + Math.sin(p.tw * 0.5) * 0.08
         if (p.y < -20) ps[i] = spawn(false)

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
 import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
+import { HolidayBaubles } from '@/components/home/HolidayBaubles'
 
 /**
  * Filmski uvod: tamna pozadina sa sjajem meda, zlatne čestice, vrećica gela u središtu
@@ -16,6 +17,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
     <section aria-labelledby="hero-title" className="hero-cine" id="uvod">
       <div className="hero-cine-glow" aria-hidden="true" />
       <HoneyParticlesLoader />
+      <HolidayBaubles greeting={t('holiday')} />
 
       <div className="hero-cine-stage" aria-hidden="true">
         <Link href={`${prefix}/proizvodi/honey-bee-power-whey-protein-ljesnjak-cokolada-700g`} tabIndex={-1} className="hero-cine-item hero-cine-left">

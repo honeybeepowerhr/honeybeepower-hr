@@ -549,7 +549,8 @@
       "statIngredients": "Zutaten, sonst nichts",
       "pouchesLabel": "Gel-Sorten",
       "scroll": "Scrollen",
-      "note": "Du bestellst per WhatsApp oder E-Mail; Lieferung und Zahlung vereinbaren wir direkt mit dir."
+      "note": "Du bestellst per WhatsApp oder E-Mail; Lieferung und Zahlung vereinbaren wir direkt mit dir.",
+      "holiday": "Frohe Feiertage und ein starkes 2027"
     },
     "ingredients": {
       "title": "Drei oder vier Zutaten.",
