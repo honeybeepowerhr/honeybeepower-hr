@@ -179,6 +179,13 @@ export async function ProductDetail({ product, locale }: { product: ProductSumma
               imageSrc={front}
             />
             <p className="t-small measure">{t('orderNote')}</p>
+            <p className="holiday-only holiday-gift-idea t-small">
+              <span aria-hidden="true">✦ </span>
+              {t('giftIdea')}{' '}
+              <Link href={`${prefix}/paketi`} className="link font-semibold">
+                {t('giftIdeaLink')}
+              </Link>
+            </p>
           </div>
         </div>
 

@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
-import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
 import { HolidayBaubles } from '@/components/home/HolidayBaubles'
 
 /**
@@ -19,7 +18,6 @@ export async function HomeHero({ locale }: { locale: Locale }) {
         <Image src="/images/found/sace.jpg" alt="" fill priority quality={75} sizes="100vw" className="object-cover" />
       </div>
       <div className="hero-cine-glow" aria-hidden="true" />
-      <HoneyParticlesLoader />
       <HolidayBaubles greeting={t('holiday')} />
 
       <div className="hero-cine-stage" aria-hidden="true">

@@ -208,7 +208,8 @@
     "siteNav": "Strony",
     "backToTop": "Do góry",
     "contactLead": "Pytania i zamówienia",
-    "distributor": "dystrybutor w Chorwacji"
+    "distributor": "dystrybutor w Chorwacji",
+    "holiday": "Wesołych Świąt i udanego roku 2027. Dziękujemy, że trenujesz z nami."
   },
   "contactPage": {
     "badge": "Skontaktuj się z nami",
@@ -805,7 +806,9 @@
     "zoomOpen": "Otwórz etykietę w pełnym rozmiarze",
     "zoomClose": "Zamknij",
     "compositionLabel": "Skład według udziału",
-    "pricePerPack": "za pudełko z 10 żelami"
+    "pricePerPack": "za pudełko z 10 żelami",
+    "giftIdea": "Szukasz prezentu dla kogoś, kto trenuje? Do zestawów dołączamy koszulkę, worek-plecak lub shaker.",
+    "giftIdeaLink": "Zobacz zestawy"
   },
   "bundles": {
     "title": "Zestawy",
@@ -848,7 +851,8 @@
     "giftFree": "Gratis do zestawu",
     "separately": "Osobno według cennika: {price}",
     "separatelyShort": "Osobno: {price}",
-    "saving": "W zestawie płacisz {amount} mniej"
+    "saving": "W zestawie płacisz {amount} mniej",
+    "giftBadge": "Z prezentem"
   },
   "gallery": {
     "title": "Galeria",

@@ -44,6 +44,9 @@ export default function Footer() {
 
   return (
     <footer className="on-ink" id="kontakt-podnozje">
+      <p className="holiday-only holiday-footer-greeting">
+        <span aria-hidden="true">✦</span> {t('holiday')} <span aria-hidden="true">✦</span>
+      </p>
       <div className="frame flex min-h-[70svh] flex-col pb-8 pt-10">
         <div className="grid-12 gap-y-8">
           <div className="col-span-12 md:col-span-4">

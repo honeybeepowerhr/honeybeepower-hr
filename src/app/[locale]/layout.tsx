@@ -14,6 +14,8 @@ import { ConsentGatedScripts } from '@/components/analytics/ConsentGatedScripts'
 import { Experience } from '@/components/site/Experience'
 import { HiveTop } from '@/components/site/HiveTop'
 import { HolidaySeason } from '@/components/site/HolidaySeason'
+import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
+import { HolidayBaubles } from '@/components/home/HolidayBaubles'
 import '../globals.css'
 
 // Naslovi: Archivo (varijabilna težina i širina), tekst: Figtree.
@@ -117,6 +119,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <Experience />
           <ConsentBanner />
           <Header />
+          {/* Blagdanski ukrasi na svim stranicama (vidljivi samo u blagdanskom razdoblju) */}
+          <div className="holiday-page-deco" aria-hidden="true">
+            <HolidayBaubles />
+          </div>
+          <div className="holiday-snow-layer" aria-hidden="true">
+            <HoneyParticlesLoader />
+          </div>
           {/* Page content */}
           <main id="main-content" tabIndex={-1}>
             {children}

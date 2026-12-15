@@ -10,7 +10,7 @@ const BAUBLES = [
   { x: 74, len: 200, size: 34, delay: -3.1, tone: 'cream' },
 ] as const
 
-export function HolidayBaubles({ greeting }: { greeting: string }) {
+export function HolidayBaubles({ greeting }: { greeting?: string }) {
   return (
     <>
       <div className="holiday-baubles" aria-hidden="true">
@@ -41,9 +41,11 @@ export function HolidayBaubles({ greeting }: { greeting: string }) {
           </span>
         ))}
       </div>
-      <p className="holiday-greeting rise">
-        <span aria-hidden="true">✦</span> {greeting} <span aria-hidden="true">✦</span>
-      </p>
+      {greeting && (
+        <p className="holiday-greeting rise">
+          <span aria-hidden="true">✦</span> {greeting} <span aria-hidden="true">✦</span>
+        </p>
+      )}
     </>
   )
 }

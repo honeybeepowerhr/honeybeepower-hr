@@ -208,7 +208,8 @@
     "siteNav": "Seiten",
     "backToTop": "Nach oben",
     "contactLead": "Fragen und Bestellungen",
-    "distributor": "Vertrieb in Kroatien"
+    "distributor": "Vertrieb in Kroatien",
+    "holiday": "Frohe Feiertage und ein starkes 2027. Danke, dass du mit uns trainierst."
   },
   "contactPage": {
     "badge": "Kontaktieren Sie uns",
@@ -806,7 +807,9 @@
     "zoomOpen": "Etikett in voller Größe öffnen",
     "zoomClose": "Schließen",
     "compositionLabel": "Zusammensetzung nach Anteil",
-    "pricePerPack": "pro Schachtel mit 10 Gels"
+    "pricePerPack": "pro Schachtel mit 10 Gels",
+    "giftIdea": "Suchst du ein Geschenk für jemanden, der trainiert? Zu den Paketen gibt es T-Shirt, Turnbeutel oder Shaker.",
+    "giftIdeaLink": "Pakete ansehen"
   },
   "bundles": {
     "title": "Pakete",
@@ -849,7 +852,8 @@
     "giftFree": "Gratis zum Paket",
     "separately": "Einzeln laut Preisliste: {price}",
     "separatelyShort": "Einzeln: {price}",
-    "saving": "Im Paket zahlst du {amount} weniger"
+    "saving": "Im Paket zahlst du {amount} weniger",
+    "giftBadge": "Mit Geschenk"
   },
   "gallery": {
     "title": "Galerie",

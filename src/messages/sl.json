@@ -208,7 +208,8 @@
     "siteNav": "Strani",
     "backToTop": "Na vrh",
     "contactLead": "Vprašanja in naročila",
-    "distributor": "distributer za Hrvaško"
+    "distributor": "distributer za Hrvaško",
+    "holiday": "Vesele praznike in uspešno leto 2027. Hvala, ker treniraš z nami."
   },
   "contactPage": {
     "badge": "Kontaktirajte nas",
@@ -806,7 +807,9 @@
     "zoomOpen": "Odpri deklaracijo v polni velikosti",
     "zoomClose": "Zapri",
     "compositionLabel": "Sestava po deležu",
-    "pricePerPack": "za škatlo z 10 geli"
+    "pricePerPack": "za škatlo z 10 geli",
+    "giftIdea": "Iščeš darilo za nekoga, ki trenira? Paketom je priložena majica, nahrbtna vrečka ali šejker.",
+    "giftIdeaLink": "Oglej si pakete"
   },
   "bundles": {
     "title": "Paketi",
@@ -849,7 +852,8 @@
     "giftFree": "Brezplačno ob paketu",
     "separately": "Posamično po ceniku: {price}",
     "separatelyShort": "Posamično: {price}",
-    "saving": "V paketu plačaš {amount} manj"
+    "saving": "V paketu plačaš {amount} manj",
+    "giftBadge": "Z darilom"
   },
   "gallery": {
     "title": "Galerija",

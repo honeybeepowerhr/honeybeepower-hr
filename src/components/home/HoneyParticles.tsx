@@ -43,7 +43,7 @@ export default function HoneyParticles() {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.round(Math.min(110, (w * h) / 14000))
+      const n = Math.round(Math.min(70, (w * h) / 20000))
       ps = Array.from({ length: n }, () => spawn(true))
     }
 

@@ -208,7 +208,8 @@
     "siteNav": "Stranice",
     "backToTop": "Na vrh",
     "contactLead": "Pitanja i narudžbe",
-    "distributor": "distributer za Hrvatsku"
+    "distributor": "distributer za Hrvatsku",
+    "holiday": "Sretni blagdani i uspješna 2027. Hvala što treniraš s nama."
   },
   "contactPage": {
     "badge": "Kontaktirajte nas",
@@ -805,7 +806,9 @@
     "zoomOpen": "Otvori deklaraciju u punoj veličini",
     "zoomClose": "Zatvori",
     "compositionLabel": "Sastav po udjelu",
-    "pricePerPack": "po kutiji od 10 gelova"
+    "pricePerPack": "po kutiji od 10 gelova",
+    "giftIdea": "Tražiš poklon za nekoga tko trenira? Paketi dolaze s majicom, vrećicom-ruksakom ili šejkerom.",
+    "giftIdeaLink": "Pogledaj pakete"
   },
   "bundles": {
     "title": "Paketi",
@@ -848,7 +851,8 @@
     "giftFree": "Gratis uz paket",
     "separately": "Kupljeno pojedinačno po cjeniku: {price}",
     "separatelyShort": "Pojedinačno: {price}",
-    "saving": "U paketu plaćaš {amount} manje"
+    "saving": "U paketu plaćaš {amount} manje",
+    "giftBadge": "S poklonom"
   },
   "gallery": {
     "title": "Galerija",

@@ -20,6 +20,7 @@ export async function BundleCard({ bundle, locale, priority = false }: { bundle:
     <article className="card pack-card" data-tilt="4">
       <Link href={`${prefix}/paketi/${bundle.slug}`} className="flex h-full flex-1 flex-col">
       <div className="pack-cover">
+        {gift && <span className="holiday-only gift-corner">{t('giftBadge')}</span>}
         <Image
           src={bundle.cover}
           alt={t('coverAlt', { name })}
