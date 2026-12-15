@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
-import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -17,6 +17,41 @@ let lenisInstance: Lenis | null = null
  */
 export default function ExperienceImpl() {
   const pathname = usePathname()
+  const router = useRouter()
+  const settle = useRef<(() => void) | null>(null)
+
+  // Prijelaz između stranica (View Transitions API): stara stranica tone i blijedi,
+  // nova se otkriva odozdo. Preglednici bez podrške i „smanji pokrete” idu izravno.
+  useEffect(() => {
+    settle.current?.()
+    settle.current = null
+  }, [pathname])
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown }
+    if (reduce || !doc.startViewTransition) return
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest('a')
+      if (!a || a.target || a.hasAttribute('download') || a.closest('[data-no-transition]')) return
+      const url = new URL(a.href, location.href)
+      if (url.origin !== location.origin || url.pathname === location.pathname) return
+      if (/\.(pdf|xml|jpg|png|webp|zip)$/i.test(url.pathname) || url.pathname.startsWith('/api/')) return
+      e.preventDefault()
+      doc.startViewTransition!(
+        () =>
+          new Promise<void>((resolve) => {
+            const done = () => resolve()
+            settle.current = done
+            window.setTimeout(done, 2500)
+            router.push(url.pathname + url.search + url.hash)
+          }),
+      )
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [router])
 
   // Nova stranica uvijek počinje na vrhu, bez trzaja glatkog skrolanja.
   useEffect(() => {

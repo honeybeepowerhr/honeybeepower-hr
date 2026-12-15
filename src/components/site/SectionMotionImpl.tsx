@@ -20,6 +20,39 @@ export function SectionMotionImpl() {
     if (!main) return
     const mm = gsap.matchMedia()
 
+    // 0. Filmski uvod (po uzoru na Corn Revolution): uz skrolanje se kamera „približava”
+    //    gelu, bočni proizvodi se razmiču, naslov se razvlači i nestaje, sjaj se širi.
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const hero = document.querySelector<HTMLElement>('.hero-cine')
+      if (!hero) return
+      const q = gsap.utils.selector(hero)
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.7 },
+      })
+      tl.to(q('.hero-cine-main img'), { scale: 1.45, yPercent: -12 }, 0)
+        .to(q('.hero-cine-left img'), { xPercent: -70, yPercent: -20, opacity: 0, rotate: -10 }, 0)
+        .to(q('.hero-cine-right img'), { xPercent: 70, yPercent: -24, opacity: 0, rotate: 10 }, 0)
+        .to(q('.hero-cine-title'), { letterSpacing: '0.12em', yPercent: -40, opacity: 0 }, 0)
+        .to(q('.hero-cine-glow'), { scale: 1.6, opacity: 0.4 }, 0)
+        .to(q('.hero-cine-foot'), { yPercent: -30, opacity: 0 }, 0)
+
+      // pokazivač pomiče proizvode u dubini (samo uz miš)
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      const layers = [
+        { el: q('.hero-cine-main'), d: 18 },
+        { el: q('.hero-cine-left'), d: -30 },
+        { el: q('.hero-cine-right'), d: -30 },
+      ].map(({ el, d }) => ({ d, x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' }) }))
+      const onMove = (e: PointerEvent) => {
+        const nx = e.clientX / window.innerWidth - 0.5
+        const ny = e.clientY / window.innerHeight - 0.5
+        layers.forEach((l) => { l.x(nx * l.d); l.y(ny * l.d) })
+      }
+      hero.addEventListener('pointermove', onMove)
+      return () => hero.removeEventListener('pointermove', onMove)
+    })
+
     // Uvod i glavna fotografija proizvoda ulaze čistim CSS-om (bez čekanja na skripte).
     // Ostalo se inicijalizira kad je preglednik slobodan, da ne drži prvo iscrtavanje.
     const run = () => mm.add('(prefers-reduced-motion: no-preference)', () => {
