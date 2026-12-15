@@ -1226,6 +1226,26 @@ html.lenis-on {
   animation-delay: calc(var(--i) * 70ms);
 }
 
+.bvis-tub {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  z-index: 5;
+  margin: auto;
+  width: 58%;
+  height: 46%;
+  border: 2px solid #1d2048;
+  border-radius: 18% / 24%;
+  background: #fff2cf;
+  color: #1d2048;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2.4vw, 1.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-align: center;
+}
+
 .bvis-badge {
   position: absolute;
   right: 4%;

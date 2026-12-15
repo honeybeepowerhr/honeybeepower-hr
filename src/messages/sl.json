@@ -507,7 +507,10 @@
     "naranča": "pomaranča",
     "lješnjak-čokolada": "lešnik-čokolada",
     "banana-vanilija": "banana-vanilija",
-    "jagoda-šlag": "jagoda-smetana"
+    "jagoda-šlag": "jagoda-smetana",
+    "čokolada": "čokolada",
+    "banana": "banana",
+    "jagoda": "jagoda"
   },
   "calculator": {
     "intro": "Ogljikovi hidrati za obnovo po zelo intenzivnem ali dolgotrajnem naporu: 4 g na kilogram telesne mase, iz vseh virov, v odmerkih.",
@@ -757,7 +760,7 @@
   },
   "bundles": {
     "title": "Paketi",
-    "lead": "Pripravljene kombinacije gelov, izotonika, wheyja in šejkerja. Okuse izbereš sam, paket pa dodaš v povpraševanje.",
+    "lead": "Šest pripravljenih paketov gelov, izotonika, wheya in šejkerja po akcijskih cenah. Okuse izbereš sam, paket dodaš v povpraševanje.",
     "price": "Cena paketa",
     "from": "od",
     "cta": "Izberi okuse",
@@ -780,18 +783,23 @@
     "others": "Drugi paketi",
     "back": "Vsi paketi",
     "homeTitle": "Pripravljeni paketi.",
-    "homeLead": "Geli, izotonik, whey in šejker v pripravljenih paketih. Okuse izbereš sam.",
+    "homeLead": "Šest pripravljenih paketov po akcijskih cenah, nekateri z darilom. Okuse izbereš sam.",
     "all": "Vsi paketi",
     "coverAlt": "{name}: vsebina paketa",
     "metaTitle": "Paketi: geli, izotonik, whey in šejker",
-    "metaDescription": "Pripravljeni paketi Honey Bee Power: majhen, srednji in veliki paket, gel paket 30 in paket presenečenja. Okuse izbereš sam, naročilo s povpraševanjem.",
-    "stripLead": "Pripravljeni paketi z geli, izotonikom, wheyjem in šejkerjem. Okuse izbereš sam.",
+    "metaDescription": "Paketi Honey Bee Power od 30,00 € do 260,00 €: geli, izotonik, whey 700 g in 2 kg, šejker, nekateri z darilom. Nakup na povpraševanje.",
+    "stripLead": "Šest pripravljenih paketov po akcijskih cenah. Okuse izbereš sam.",
     "stripCta": "Poglej pakete",
     "priceNote": "Cena paketa, naročilo s povpraševanjem.",
     "boxNote": "Geli so v škatlah po 10 kosov istega okusa. Za vsako škatlo izberi okus.",
     "chosenBoxes": "Izbrano {count} od {total, plural, one {# škatle} two {# škatel} few {# škatel} other {# škatel}}",
     "remainingBoxes": "Izberi še {count, plural, one {# škatlo} two {# škatli} few {# škatle} other {# škatel}}",
-    "gelsCount": "{count} gelov"
+    "gelsCount": "{count} gelov",
+    "gift": "Darilo",
+    "giftFree": "Brezplačno ob paketu",
+    "separately": "Posamično po ceniku: {price}",
+    "separatelyShort": "Posamično: {price}",
+    "saving": "V paketu plačaš {amount} manj"
   },
   "gallery": {
     "title": "Galerija",

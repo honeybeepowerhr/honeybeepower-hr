@@ -11,6 +11,7 @@ import {
   FLAVOURS,
   KIND_LABEL,
   KIND_UNIT,
+  cjenikSumEur,
   defaultSelection,
   detailLines,
   evenSplit,
@@ -21,6 +22,7 @@ import {
   hasKind,
   isSelectionComplete,
   selectedCount,
+  slotFlavours,
   variantId,
   type BundleOption,
   type FlavourKind,
@@ -44,22 +46,26 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
   const option = getOption(bundle, optionId)
   const [selection, setSelection] = useState<Selection>(() => defaultSelection(bundle.options[0]))
   const [packs, setPacks] = useState(1)
+  const [gift, setGift] = useState(0)
   const [added, setAdded] = useState(false)
 
   const complete = isSelectionComplete(option, selection)
   const price = option.priceEur
+  const separately = cjenikSumEur(option)
+  const saving = Math.round((separately - price) * 100) / 100
 
   const switchOption = (next: BundleOption) => {
     const fresh = defaultSelection(next)
     // odabir se zadržava za vrste koje su i u novoj izvedbi s istim brojem komada
     for (const slot of next.slots) {
       const old = option.slots.find((s) => s.kind === slot.kind)
-      if (old && old.count === slot.count && (slot.kind === 'whey' || slot.kind === 'iso' || slot.kind === 'gel') && selection[slot.kind]) {
+      if (old && old.count === slot.count && slot.kind !== 'shaker' && selection[slot.kind]) {
         fresh[slot.kind] = selection[slot.kind]
       }
     }
     setOptionId(next.id)
     setSelection(fresh)
+    setGift(0)
     setAdded(false)
   }
 
@@ -82,12 +88,12 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
     if (!complete) return
     addItem({
       productId: `bundle-${bundle.slug}`,
-      variantId: variantId(option, selection),
+      variantId: variantId(option, selection, gift),
       name: bundle.name[locale],
       slug: bundle.slug,
       imageSrc: bundle.cover,
       variantLabel: option.label?.[locale] ?? '',
-      details: detailLines(option, selection, locale),
+      details: detailLines(option, selection, locale, gift),
       unitPrice: Math.round(option.priceEur * 100),
       quantity: packs,
     })
@@ -128,15 +134,19 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
 
         {option.slots.map((slot) => {
           const label = KIND_LABEL[slot.kind][locale]
-          if (slot.kind === 'shaker' || slot.kind === 'shirt') {
+          if (slot.kind === 'shaker') {
             return (
               <section key={slot.kind} className="card flex items-center justify-between gap-4 px-5 py-4">
-                <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">{label}</h3>
+                <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">
+                  {label}
+                  {slot.count > 1 && <span className="ml-2 text-[color:var(--color-honey-text)]">× {slot.count}</span>}
+                </h3>
                 <span className="eyebrow">{t('included')}</span>
               </section>
             )
           }
           const kind = slot.kind as FlavourKind
+          const flavours = slotFlavours(option, kind)
           const unit = KIND_UNIT[kind]
           const boxed = unit > 1
           const total = selectedCount(selection, kind)
@@ -169,7 +179,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
 
               {single ? (
                 <div role="radiogroup" aria-labelledby={`slot-${slot.kind}`} className="mt-4 flex flex-wrap gap-2.5">
-                  {FLAVOURS[kind].map((f) => (
+                  {flavours.map((f) => (
                     <button
                       key={f.id}
                       type="button"
@@ -187,7 +197,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
               ) : (
                 <>
                   <ul className="mt-4 divide-y divide-[color:var(--color-line)]">
-                    {FLAVOURS[kind].map((f) => {
+                    {flavours.map((f) => {
                       const pieces = selection[kind]?.[f.id] ?? 0
                       const n = pieces / unit
                       const name = flavourName(kind, f.id, locale)
@@ -213,7 +223,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
                       )
                     })}
                   </ul>
-                  <button type="button" className="link mt-3 t-small font-semibold" title={t('mixTitle')} onClick={() => setKind(kind, evenSplit(kind, slot.count))}>
+                  <button type="button" className="link mt-3 t-small font-semibold" title={t('mixTitle')} onClick={() => setKind(kind, evenSplit(kind, slot.count, flavours))}>
                     {t('mix')}
                   </button>
                 </>
@@ -221,6 +231,38 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
             </section>
           )
         })}
+
+        {option.gifts && option.gifts.length > 0 && (
+          <section className="card px-5 py-5" aria-labelledby="slot-gift">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 id="slot-gift" className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">
+                {t('gift')}
+              </h3>
+              <span className="eyebrow">{t('giftFree')}</span>
+            </div>
+            {option.gifts.length > 1 ? (
+              <div role="radiogroup" aria-labelledby="slot-gift" className="mt-4 flex flex-wrap gap-2.5">
+                {option.gifts.map((g, i) => (
+                  <button
+                    key={g.hr}
+                    type="button"
+                    role="radio"
+                    aria-checked={gift === i}
+                    onClick={() => {
+                      setGift(i)
+                      setAdded(false)
+                    }}
+                    className="flavour-chip"
+                  >
+                    {g[locale].charAt(0).toUpperCase() + g[locale].slice(1)}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-2 t-body">{option.gifts[0][locale].charAt(0).toUpperCase() + option.gifts[0][locale].slice(1)}</p>
+            )}
+          </section>
+        )}
 
         <section className="card px-5 py-5" aria-label={t('price')}>
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -230,6 +272,13 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
                 {formatEur(price * packs, locale)}
               </p>
               {packs > 1 && <p className="t-small text-muted tabular">{packs} × {formatEur(price, locale)}</p>}
+              {saving > 0 && (
+                <p className="mt-1 t-small text-muted tabular">
+                  {t('separately', { price: formatEur(separately * packs, locale) })}
+                  {' · '}
+                  <span className="font-semibold text-[color:var(--color-ink)]">{t('saving', { amount: formatEur(saving * packs, locale) })}</span>
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-2" role="group" aria-label={t('packQty')}>
               <button type="button" className="step-btn" onClick={() => setPacks((n) => Math.max(1, n - 1))} disabled={packs <= 1} aria-label={tp('decrease')}>
@@ -254,9 +303,9 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
           <p className="mt-2 t-small text-muted">{tp('orderNote')}</p>
         </section>
 
-        {(hasKind(option, 'whey') || hasKind(option, 'gel')) && (
+        {(hasKind(option, 'whey') || hasKind(option, 'whey2') || hasKind(option, 'gel')) && (
           <div className="space-y-2 t-small text-muted">
-            {hasKind(option, 'whey') && <p>{t('wheyNote')}</p>}
+            {(hasKind(option, 'whey') || hasKind(option, 'whey2')) && <p>{t('wheyNote')}</p>}
             {hasKind(option, 'gel') && (
               <p>
                 {GEL_CAFFEINE_SOURCE[locale]} {GEL_WARNING[locale]}

@@ -7,40 +7,63 @@ import {
   BUNDLES,
   FLAVOURS,
   cardLines,
+  cjenikSumEur,
   defaultSelection,
   detailLines,
   evenSplit,
   getBundle,
   getOption,
+  giftLine,
   isSelectionComplete,
   KIND_UNIT,
+  PACK_UNIT_EUR,
+  packUnitSumEur,
   selectedCount,
   variantId,
 } from '@/lib/bundles-data'
 import { getDeclaration } from '@/lib/declarations'
 
-describe('Paketi: podaci iz PRODAJNI_PAKETI.docx', () => {
-  it('cijene paketa odgovaraju dokumentu', () => {
-    const price = (slug: string, option?: string) => getOption(getBundle(slug)!, option).priceEur
-    expect(price('veliki-paket')).toBe(76)
-    expect(price('srednji-paket')).toBe(56)
-    expect(price('mali-paket')).toBe(25)
-    expect(price('gel-paket-30')).toBe(60)
-    expect(price('protein-paket')).toBe(48)
-    expect(price('paket-iznenadenja', 'gel')).toBe(88)
-    expect(price('paket-iznenadenja', 'iso')).toBe(64)
+describe('Paketi 1–6: vlasnikov popis od 15. 12. 2026.', () => {
+  it('cijene paketa odgovaraju popisu', () => {
+    const price = (slug: string) => getOption(getBundle(slug)!).priceEur
+    expect(BUNDLES.map((b) => b.slug)).toEqual(['paket-1', 'paket-2', 'paket-3', 'paket-4', 'paket-5', 'paket-6'])
+    expect(price('paket-1')).toBe(82)
+    expect(price('paket-2')).toBe(52)
+    expect(price('paket-3')).toBe(30)
+    expect(price('paket-4')).toBe(104)
+    expect(price('paket-5')).toBe(176)
+    expect(price('paket-6')).toBe(260)
   })
 
   it('sadržaj paketa: broj komada po stavki', () => {
-    const counts = (slug: string, option?: string) =>
-      Object.fromEntries(getOption(getBundle(slug)!, option).slots.map((s) => [s.kind, s.count]))
-    expect(counts('veliki-paket')).toEqual({ gel: 10, iso: 1, whey: 1, shaker: 1 })
-    expect(counts('srednji-paket')).toEqual({ iso: 1, whey: 1, shaker: 1 })
-    expect(counts('mali-paket')).toEqual({ iso: 2, shaker: 1 })
-    expect(counts('gel-paket-30')).toEqual({ gel: 30 })
-    expect(counts('protein-paket')).toEqual({ whey: 1, shaker: 1 })
-    expect(counts('paket-iznenadenja', 'gel')).toEqual({ gel: 20, whey: 1, shaker: 1, shirt: 1 })
-    expect(counts('paket-iznenadenja', 'iso')).toEqual({ iso: 2, whey: 1, shaker: 1, shirt: 1 })
+    const counts = (slug: string) => Object.fromEntries(getOption(getBundle(slug)!).slots.map((s) => [s.kind, s.count]))
+    expect(counts('paket-1')).toEqual({ gel: 20, iso: 1, whey: 1, shaker: 1 })
+    expect(counts('paket-2')).toEqual({ iso: 1, whey: 1, shaker: 1 })
+    expect(counts('paket-3')).toEqual({ iso: 2, shaker: 2 })
+    expect(counts('paket-4')).toEqual({ gel: 30, iso: 2, whey: 1, shaker: 1 })
+    expect(counts('paket-5')).toEqual({ whey2: 2, shaker: 1 })
+    expect(counts('paket-6')).toEqual({ whey2: 3, shaker: 1 })
+  })
+
+  it('cijena paketa je zbroj akcijskih cijena stavki (gel 1,50, izotonik 7, whey 37, whey 2 kg 84, šejker 8)', () => {
+    expect(PACK_UNIT_EUR).toEqual({ gel: 1.5, iso: 7, whey: 37, whey2: 84, shaker: 8 })
+    for (const b of BUNDLES) for (const o of b.options) expect(packUnitSumEur(o), b.slug).toBe(o.priceEur)
+  })
+
+  it('pokloni: majica ili vrećica-ruksak (1, 4), majica + ruksak ili 2 ruksaka (5), šejker + ruksak (6)', () => {
+    const g = (slug: string) => giftLine(getOption(getBundle(slug)!), 'hr')
+    expect(g('paket-1')).toBe('majica ili vrećica-ruksak')
+    expect(g('paket-4')).toBe('majica ili vrećica-ruksak')
+    expect(g('paket-5')).toBe('majica i vrećica-ruksak ili 2 × vrećica-ruksak')
+    expect(g('paket-6')).toBe('šejker i vrećica-ruksak')
+    expect(g('paket-2')).toBeNull()
+    expect(g('paket-3')).toBeNull()
+  })
+
+  it('paket 5 nudi samo bananu ili čokoladu', () => {
+    const o = getOption(getBundle('paket-5')!)
+    expect(isSelectionComplete(o, { whey2: { banana: 1, cokolada: 1, jagoda: 0 } })).toBe(true)
+    expect(isSelectionComplete(o, { whey2: { banana: 0, cokolada: 1, jagoda: 1 } })).toBe(false)
   })
 
   it('svaki paket ima jedinstven slug, naslovnu sliku i naziv na svim jezicima', () => {
@@ -51,11 +74,12 @@ describe('Paketi: podaci iz PRODAJNI_PAKETI.docx', () => {
     }
   })
 
-  it('okusi se uzimaju iz deklaracija i imaju fotografije', () => {
-    for (const kind of ['gel', 'iso', 'whey'] as const) {
+  it('okusi se uzimaju iz deklaracija i imaju fotografije (whey 2 kg još nema fotografiju)', () => {
+    for (const kind of ['gel', 'iso', 'whey', 'whey2'] as const) {
       for (const f of FLAVOURS[kind]) {
         expect(getDeclaration(f.slug), f.slug).toBeDefined()
-        expect(fs.existsSync(path.join(process.cwd(), 'public', f.image)), f.image).toBe(true)
+        if (kind === 'whey2') expect(f.image).toBeNull()
+        else expect(fs.existsSync(path.join(process.cwd(), 'public', f.image!)), String(f.image)).toBe(true)
       }
     }
   })
@@ -79,16 +103,16 @@ describe('Paketi: odabir okusa', () => {
   })
 
   it('15 gelova jednog okusa ni 4 + 3 + 3 nisu valjani odabir', () => {
-    const o = getOption(getBundle('gel-paket-30')!)
+    const o = { id: 't', priceEur: 0, slots: [{ kind: 'gel' as const, count: 30 }] }
     const valid = (gel: Record<string, number>) => isSelectionComplete(o, { gel })
     expect(valid({ limun: 10, naranca: 10, malina: 10 })).toBe(true)
     expect(valid({ limun: 30, naranca: 0, malina: 0 })).toBe(true)
     expect(valid({ limun: 20, naranca: 0, malina: 10 })).toBe(true)
     expect(valid({ limun: 15, naranca: 15, malina: 0 })).toBe(false)
     expect(valid({ limun: 12, naranca: 9, malina: 9 })).toBe(false)
-    const v10 = getOption(getBundle('veliki-paket')!)
-    expect(isSelectionComplete(v10, { ...defaultSelection(v10), gel: { limun: 4, naranca: 3, malina: 3 } })).toBe(false)
-    expect(isSelectionComplete(v10, { ...defaultSelection(v10), gel: { limun: 0, naranca: 10, malina: 0 } })).toBe(true)
+    const v10 = getOption(getBundle('paket-1')!)
+    expect(isSelectionComplete(v10, { ...defaultSelection(v10), gel: { limun: 8, naranca: 6, malina: 6 } })).toBe(false)
+    expect(isSelectionComplete(v10, { ...defaultSelection(v10), gel: { limun: 0, naranca: 20, malina: 0 } })).toBe(true)
   })
 
   it('izotonik i whey ostaju pojedinačni komadi', () => {
@@ -99,7 +123,7 @@ describe('Paketi: odabir okusa', () => {
   })
 
   it('nepotpun odabir se prepoznaje', () => {
-    const o = getOption(getBundle('veliki-paket')!)
+    const o = getOption(getBundle('paket-1')!)
     const sel = defaultSelection(o)
     sel.gel = { limun: 0, naranca: 0, malina: 0 }
     expect(selectedCount(sel, 'gel')).toBe(0)
@@ -107,54 +131,50 @@ describe('Paketi: odabir okusa', () => {
   })
 
   it('šifra varijante razlikuje okuse i izvedbe, a isti odabir daje istu šifru', () => {
-    const o = getOption(getBundle('veliki-paket')!)
+    const o = getOption(getBundle('paket-1')!)
     const a = defaultSelection(o)
     const b = defaultSelection(o)
     expect(variantId(o, a)).toBe(variantId(o, b))
     b.iso = { limun: 0, naranca: 1 }
     expect(variantId(o, a)).not.toBe(variantId(o, b))
-    const s = getBundle('paket-iznenadenja')!
-    expect(variantId(s.options[0], defaultSelection(s.options[0]))).not.toBe(variantId(s.options[1], defaultSelection(s.options[1])))
+    const p5 = getOption(getBundle('paket-5')!)
+    expect(variantId(p5, defaultSelection(p5), 0)).not.toBe(variantId(p5, defaultSelection(p5), 1))
   })
 
   it('opis za upit navodi okuse i količine na svim jezicima', () => {
-    const o = getOption(getBundle('veliki-paket')!)
+    const o = getOption(getBundle('paket-1')!)
     const lines = detailLines(o, defaultSelection(o), 'hr')
-    expect(lines[0]).toBe('Energetski gel 40 g × 10: Limun × 10')
+    expect(lines[0]).toBe('Energetski gel 40 g × 20: Limun × 10, Naranča × 10')
     expect(lines).toContain('Šejker 700 ml')
-    for (const l of locales) expect(detailLines(o, defaultSelection(o), l).length).toBe(o.slots.length)
+    expect(detailLines(o, defaultSelection(o), 'hr', 1)).toContain('Poklon: vrećica-ruksak')
+    for (const l of locales) expect(detailLines(o, defaultSelection(o), l).length).toBe(o.slots.length + 1)
+    const p3 = getOption(getBundle('paket-3')!)
+    expect(detailLines(p3, defaultSelection(p3), 'hr')).toContain('Šejker 700 ml × 2')
   })
 
-  it('kartica paketa iznenađenja spaja izvedbe s „ili”', () => {
-    const lines = cardLines(getBundle('paket-iznenadenja')!, 'hr')
-    expect(lines[0]).toBe('Energetski gel 40 g × 20 ili Izotonik 500 g × 2')
-    expect(lines).toContain('Majica')
+  it('kartica paketa navodi stavke', () => {
+    expect(cardLines(getBundle('paket-5')!, 'hr')).toEqual(['Whey protein 2 kg × 2', 'Šejker 700 ml'])
   })
 })
 
 describe('Paketi: poštenje cijena', () => {
-  it('nijedan tekst paketa ne obećava uštedu ni popust', () => {
+  it('„kupljeno pojedinačno” računa se iz službenog cjenika i paket je stvarno jeftiniji', () => {
+    const sep = (slug: string) => cjenikSumEur(getOption(getBundle(slug)!))
+    // gel 2, izotonik 8, whey 700 g 39, whey 2 kg 87, šejker 9 (cjenik)
+    expect(sep('paket-1')).toBe(96)
+    expect(sep('paket-2')).toBe(56)
+    expect(sep('paket-3')).toBe(34)
+    expect(sep('paket-4')).toBe(124)
+    expect(sep('paket-5')).toBe(183)
+    expect(sep('paket-6')).toBe(270)
+    for (const b of BUNDLES) for (const o of b.options) expect(cjenikSumEur(o)).toBeGreaterThan(o.priceEur)
+  })
+
+  it('nijedan tekst paketa ne spominje postotak popusta ni ograničeno vrijeme', () => {
     const dir = path.join(process.cwd(), 'src/messages')
     for (const l of locales) {
       const text = JSON.stringify(JSON.parse(fs.readFileSync(path.join(dir, `${l}.json`), 'utf8')).bundles)
-      expect(text, l).not.toMatch(/u[šs]ted|popust|discount|save|spar|rabatt|prihrani|oszcz/i)
-    }
-  })
-
-  it('cijena svakog paketa jednaka je zbroju cijena stavki iz službenog cjenika (majica je uključena)', () => {
-    const unit = {
-      gel: officialPriceFor('Energetski gel', 'LIMUN', '40 g')!,
-      iso: officialPriceFor('Instant izotonik', 'LIMUN', '500 g')!,
-      whey: officialPriceFor('Proteinski prah', 'LJEŠNJAK-ČOKOLADA', '700 g')!,
-      shaker: officialPriceFor('Shaker', '-', '700 ml')!,
-      shirt: 0,
-    }
-    expect(unit).toEqual({ gel: 2, iso: 8, whey: 39, shaker: 9, shirt: 0 })
-    for (const b of BUNDLES) {
-      for (const o of b.options) {
-        const sum = o.slots.reduce((s, slot) => s + unit[slot.kind] * slot.count, 0)
-        expect(o.priceEur, `${b.slug}/${o.id}`).toBe(sum)
-      }
+      expect(text, l).not.toMatch(/%|samo danas|only today|nur heute|zadnj|last chance|ograničen/i)
     }
   })
 

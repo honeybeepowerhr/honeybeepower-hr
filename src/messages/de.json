@@ -507,7 +507,10 @@
     "naranča": "Orange",
     "lješnjak-čokolada": "Haselnuss-Schokolade",
     "banana-vanilija": "Banane-Vanille",
-    "jagoda-šlag": "Erdbeere-Sahne"
+    "jagoda-šlag": "Erdbeere-Sahne",
+    "čokolada": "Schokolade",
+    "banana": "Banane",
+    "jagoda": "Erdbeere"
   },
   "calculator": {
     "intro": "Kohlenhydrate zur Erholung nach sehr intensiver oder langer Belastung: 4 g pro Kilogramm Körpergewicht, aus allen Quellen, in Dosen.",
@@ -757,7 +760,7 @@
   },
   "bundles": {
     "title": "Pakete",
-    "lead": "Fertige Kombinationen aus Gels, isotonischen Getränken, Whey und Shaker. Die Sorten wählst du selbst, das Paket legst du in die Anfrage.",
+    "lead": "Sechs fertige Pakete mit Gels, isotonischem Getränk, Whey und Shaker zu Aktionspreisen. Du wählst die Geschmäcker und legst das Paket in die Anfrage.",
     "price": "Paketpreis",
     "from": "ab",
     "cta": "Sorten wählen",
@@ -780,18 +783,23 @@
     "others": "Weitere Pakete",
     "back": "Alle Pakete",
     "homeTitle": "Fertige Pakete.",
-    "homeLead": "Gels, isotonisches Getränk, Whey und Shaker in fertigen Paketen. Die Sorten wählst du selbst.",
+    "homeLead": "Sechs fertige Pakete zu Aktionspreisen, einige mit Geschenk. Du wählst die Geschmäcker.",
     "all": "Alle Pakete",
     "coverAlt": "{name}: Paketinhalt",
     "metaTitle": "Pakete: Gels, Isotonic, Whey und Shaker",
-    "metaDescription": "Fertige Honey Bee Power Pakete: kleines, mittleres und großes Paket, Gel-Paket 30 und Überraschungspaket. Sorten selbst wählen, Bestellung per Anfrage.",
-    "stripLead": "Fertige Pakete mit Gels, isotonischem Getränk, Whey und Shaker. Die Sorten wählst du selbst.",
+    "metaDescription": "Honey Bee Power Pakete von 30,00 € bis 260,00 €: Gels, isotonisches Getränk, Whey 700 g und 2 kg, Shaker, teils mit T-Shirt oder Turnbeutel gratis. Bestellung per Anfrage.",
+    "stripLead": "Sechs fertige Pakete zu Aktionspreisen. Du wählst die Geschmäcker.",
     "stripCta": "Pakete ansehen",
     "priceNote": "Paketpreis, Bestellung per Anfrage.",
     "boxNote": "Gels gibt es in Schachteln zu 10 Stück derselben Sorte. Wähle für jede Schachtel eine Sorte.",
     "chosenBoxes": "{count} von {total, plural, one {# Schachtel} other {# Schachteln}} gewählt",
     "remainingBoxes": "Noch {count, plural, one {# Schachtel} other {# Schachteln}} wählen",
-    "gelsCount": "{count} Gels"
+    "gelsCount": "{count} Gels",
+    "gift": "Geschenk",
+    "giftFree": "Gratis zum Paket",
+    "separately": "Einzeln laut Preisliste: {price}",
+    "separatelyShort": "Einzeln: {price}",
+    "saving": "Im Paket zahlst du {amount} weniger"
   },
   "gallery": {
     "title": "Galerie",

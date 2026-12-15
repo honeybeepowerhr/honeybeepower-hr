@@ -36,6 +36,12 @@ export const LEGAL_ENTITY: LegalEntityInfo = {
   referentniDatumSidrenja: '10.9.2026.',
 }
 
+/**
+ * Whey 2 kg i 33 g dodani 15. 12. 2026. prema vlasnikovoj poruci (cijene 87,00 € i 3,35 €).
+ * Barkodovi su prepisani kako ih je vlasnik poslao; vidi redizajn/IZVJESTAJ.md (provjera EAN-13):
+ * 2 kg kodovi ne prolaze kontrolnu znamenku, banana 33 g ima 11 znamenki, jagoda 33 g ponavlja kod čokolade 33 g.
+ * Fotografija pakiranja od 2 kg još ne postoji (slika: '').
+ */
 export const CJENIK_ITEMS: CjenikItem[] = [
   {
     rb: 1,
@@ -149,6 +155,72 @@ export const CJENIK_ITEMS: CjenikItem[] = [
   },
   {
     rb: 11,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 2 kg',
+    slika: '',
+    vrsta: 'Proteinski prah',
+    okus: 'ČOKOLADA',
+    pakiranje: '2 kg',
+    barkod: '5908312873479',
+    aktualnaCijena: 87.00,
+    sidrenaCijena: 87.00,
+  },
+  {
+    rb: 12,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 2 kg',
+    slika: '',
+    vrsta: 'Proteinski prah',
+    okus: 'BANANA',
+    pakiranje: '2 kg',
+    barkod: '5908312873469',
+    aktualnaCijena: 87.00,
+    sidrenaCijena: 87.00,
+  },
+  {
+    rb: 13,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 2 kg',
+    slika: '',
+    vrsta: 'Proteinski prah',
+    okus: 'JAGODA',
+    pakiranje: '2 kg',
+    barkod: '5908312873489',
+    aktualnaCijena: 87.00,
+    sidrenaCijena: 87.00,
+  },
+  {
+    rb: 14,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 33 g',
+    slika: '/images/products/proteincokolada33g.png',
+    vrsta: 'Proteinski prah',
+    okus: 'ČOKOLADA',
+    pakiranje: '33 g',
+    barkod: '5908312873471',
+    aktualnaCijena: 3.35,
+    sidrenaCijena: 3.35,
+  },
+  {
+    rb: 15,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 33 g',
+    slika: '/images/products/proteinbanana33g.png',
+    vrsta: 'Proteinski prah',
+    okus: 'BANANA',
+    pakiranje: '33 g',
+    barkod: '[UPIŠI: EAN banana 33 g]',
+    aktualnaCijena: 3.35,
+    sidrenaCijena: 3.35,
+  },
+  {
+    rb: 16,
+    naziv: 'HONEY BEE POWER WHEY PROTEIN 33 g',
+    slika: '/images/products/proteinjagoda33g.png',
+    vrsta: 'Proteinski prah',
+    okus: 'JAGODA',
+    pakiranje: '33 g',
+    barkod: '[UPIŠI: EAN jagoda 33 g]',
+    aktualnaCijena: 3.35,
+    sidrenaCijena: 3.35,
+  },
+  {
+    rb: 17,
     naziv: 'SHAKER 700ml',
     slika: '/images/products/shaker.png',
     vrsta: 'Shaker',

@@ -116,7 +116,11 @@ export function CjenikClient() {
                     <td className="py-3 pr-3">{item.rb}</td>
                     <td className="py-3 pr-3 font-medium">{item.naziv}</td>
                     <td className="py-2 pr-3 print:hidden">
-                      <Image src={webImage(item.slika)} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                      {item.slika ? (
+                        <Image src={webImage(item.slika)} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                      ) : (
+                        <span className="block h-11 w-11" aria-hidden="true" />
+                      )}
                     </td>
                     <td className="py-3 pr-3">{item.vrsta}</td>
                     <td className="py-3 pr-3">{item.okus}</td>

@@ -506,7 +506,10 @@
     "naranča": "pomarańcza",
     "lješnjak-čokolada": "orzech laskowy z czekoladą",
     "banana-vanilija": "banan z wanilią",
-    "jagoda-šlag": "truskawka ze śmietaną"
+    "jagoda-šlag": "truskawka ze śmietaną",
+    "čokolada": "czekolada",
+    "banana": "banan",
+    "jagoda": "truskawka"
   },
   "calculator": {
     "intro": "Węglowodany na regenerację po bardzo intensywnym lub długotrwałym wysiłku: 4 g na kilogram masy ciała, ze wszystkich źródeł, w dawkach.",
@@ -756,7 +759,7 @@
   },
   "bundles": {
     "title": "Zestawy",
-    "lead": "Gotowe zestawy żeli, izotoników, białka whey i shakera. Smaki wybierasz sam, a zestaw dodajesz do zapytania.",
+    "lead": "Sześć gotowych zestawów żeli, izotoniku, whey i shakera w cenach promocyjnych. Smaki wybierasz sam, a zestaw dodajesz do zapytania.",
     "price": "Cena zestawu",
     "from": "od",
     "cta": "Wybierz smaki",
@@ -779,18 +782,23 @@
     "others": "Inne zestawy",
     "back": "Wszystkie zestawy",
     "homeTitle": "Gotowe zestawy.",
-    "homeLead": "Żele, izotonik, białko whey i shaker w gotowych zestawach. Smaki wybierasz sam.",
+    "homeLead": "Sześć gotowych zestawów w cenach promocyjnych, niektóre z prezentem. Smaki wybierasz sam.",
     "all": "Wszystkie zestawy",
     "coverAlt": "{name}: zawartość zestawu",
     "metaTitle": "Zestawy: żele, izotonik, whey i shaker",
-    "metaDescription": "Gotowe zestawy Honey Bee Power: mały, średni i duży zestaw, zestaw 30 żeli i zestaw niespodzianka. Smaki wybierasz sam, zamówienie przez zapytanie.",
-    "stripLead": "Gotowe zestawy z żelami, izotonikiem, białkiem whey i shakerem. Smaki wybierasz sam.",
+    "metaDescription": "Zestawy Honey Bee Power od 30,00 € do 260,00 €: żele, izotonik, whey 700 g i 2 kg, shaker, niektóre z prezentem. Zamówienie przez zapytanie.",
+    "stripLead": "Sześć gotowych zestawów w cenach promocyjnych. Smaki wybierasz sam.",
     "stripCta": "Zobacz zestawy",
     "priceNote": "Cena zestawu, zamówienie przez zapytanie.",
     "boxNote": "Żele są w pudełkach po 10 sztuk jednego smaku. Wybierz smak dla każdego pudełka.",
     "chosenBoxes": "Wybrano {count} z {total, plural, one {# pudełka} few {# pudełek} many {# pudełek} other {# pudełek}}",
     "remainingBoxes": "Wybierz jeszcze {count, plural, one {# pudełko} few {# pudełka} many {# pudełek} other {# pudełka}}",
-    "gelsCount": "{count} żeli"
+    "gelsCount": "{count} żeli",
+    "gift": "Prezent",
+    "giftFree": "Gratis do zestawu",
+    "separately": "Osobno według cennika: {price}",
+    "separatelyShort": "Osobno: {price}",
+    "saving": "W zestawie płacisz {amount} mniej"
   },
   "gallery": {
     "title": "Galeria",

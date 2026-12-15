@@ -8,7 +8,7 @@ import { getBundle } from '@/lib/bundles-data'
 export async function BundlesStrip({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'bundles' })
   const prefix = locale === 'hr' ? '' : `/${locale}`
-  const covers = ['veliki-paket', 'srednji-paket', 'mali-paket'].map((s) => getBundle(s)!)
+  const covers = ['paket-1', 'paket-2', 'paket-4'].map((s) => getBundle(s)!)
 
   return (
     <section aria-labelledby="strip-title" className="frame pb-10">

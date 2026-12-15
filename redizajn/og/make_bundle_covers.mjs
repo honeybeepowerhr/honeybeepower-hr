@@ -23,12 +23,12 @@ const LAYOUT = {
 }
 
 const BUNDLES = {
-  'mali-paket': ['iso2', 'shaker'],
-  'protein-paket': ['whey', 'shaker'],
-  'srednji-paket': ['iso1', 'whey', 'shaker'],
-  'gel-paket-30': ['gel'],
-  'veliki-paket': ['gel', 'iso1', 'whey', 'shaker'],
-  'paket-iznenadenja': ['gel', 'whey', 'shaker', 'shirt'],
+  'paket-1': ['gel', 'iso1', 'whey', 'shaker'],
+  'paket-2': ['iso1', 'whey', 'shaker'],
+  'paket-3': ['iso2', 'shaker'],
+  'paket-4': ['gel', 'iso2', 'whey', 'shaker'],
+  'paket-5': ['whey2', 'shaker'],
+  'paket-6': ['whey2', 'shaker'],
 }
 
 const png64 = async (file) => `data:image/png;base64,${(await sharp(SRC(file)).png().toBuffer()).toString('base64')}`
@@ -83,6 +83,16 @@ function cellContent(kind, x, y, w, id, k = 1) {
       }
     case 'whey':
       return { field: '#6b4226', art: cutout(P['proteincokolada700g-v3'], cx, cy, 1.0 * k, w, 4) }
+    case 'whey2': {
+      // fotografija pakiranja od 2 kg još ne postoji: natpis umjesto proizvoda
+      const bw = w * 0.56
+      const bh = w * 0.42
+      const fs = (w * 0.15).toFixed(1)
+      return {
+        field: '#6b4226',
+        art: `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bw * 0.16).toFixed(1)}" fill="#fff2cf" stroke="${NAVY}" stroke-width="${(w * 0.012).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(cy - w * 0.02).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">WHEY</text><text x="${cx.toFixed(1)}" y="${(cy + w * 0.14).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">2 kg</text>`,
+      }
+    }
     case 'shaker': {
       const p = P['shaker']
       const s = w * 0.96

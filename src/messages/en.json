@@ -507,7 +507,10 @@
     "naranča": "orange",
     "lješnjak-čokolada": "hazelnut-chocolate",
     "banana-vanilija": "banana-vanilla",
-    "jagoda-šlag": "strawberry-cream"
+    "jagoda-šlag": "strawberry-cream",
+    "čokolada": "chocolate",
+    "banana": "banana",
+    "jagoda": "strawberry"
   },
   "calculator": {
     "intro": "Carbohydrate for recovery after very intensive or long-lasting exercise: 4 g per kilogram of body weight, from all sources, in doses.",
@@ -757,7 +760,7 @@
   },
   "bundles": {
     "title": "Packs",
-    "lead": "Ready-made combinations of gels, isotonic drinks, whey and a shaker. You choose the flavours and add the pack to your enquiry.",
+    "lead": "Six ready-made packs of gels, isotonic drink, whey and shaker at promotional prices. You choose the flavours and add the pack to your enquiry.",
     "price": "Pack price",
     "from": "from",
     "cta": "Choose flavours",
@@ -780,18 +783,23 @@
     "others": "Other packs",
     "back": "All packs",
     "homeTitle": "Ready-made packs.",
-    "homeLead": "Gels, isotonic drink, whey and a shaker in ready-made packs. You choose the flavours.",
+    "homeLead": "Six ready-made packs at promotional prices, some with a gift. You choose the flavours.",
     "all": "All packs",
     "coverAlt": "{name}: pack contents",
     "metaTitle": "Packs: gels, isotonic, whey and shaker",
-    "metaDescription": "Honey Bee Power ready-made packs: small, medium and large pack, gel pack 30 and a surprise pack. Choose your flavours, order by enquiry.",
-    "stripLead": "Ready-made packs with gels, isotonic drink, whey and a shaker. You choose the flavours.",
+    "metaDescription": "Honey Bee Power packs from €30.00 to €260.00: gels, isotonic drink, whey 700 g and 2 kg, shaker, some with a free T-shirt or drawstring backpack. Order by enquiry.",
+    "stripLead": "Six ready-made packs at promotional prices. You choose the flavours.",
     "stripCta": "See the packs",
     "priceNote": "Pack price, order by enquiry.",
     "boxNote": "Gels come in boxes of 10 of the same flavour. Choose a flavour for each box.",
     "chosenBoxes": "Chosen {count} of {total, plural, one {# box} other {# boxes}}",
     "remainingBoxes": "Choose {count, plural, one {# more box} other {# more boxes}}",
-    "gelsCount": "{count} gels"
+    "gelsCount": "{count} gels",
+    "gift": "Gift",
+    "giftFree": "Free with the pack",
+    "separately": "Bought separately at list prices: {price}",
+    "separatelyShort": "Separately: {price}",
+    "saving": "You pay {amount} less in the pack"
   },
   "gallery": {
     "title": "Gallery",

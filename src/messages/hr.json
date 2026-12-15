@@ -506,7 +506,10 @@
     "naranča": "naranča",
     "lješnjak-čokolada": "lješnjak-čokolada",
     "banana-vanilija": "banana-vanilija",
-    "jagoda-šlag": "jagoda-šlag"
+    "jagoda-šlag": "jagoda-šlag",
+    "čokolada": "čokolada",
+    "banana": "banana",
+    "jagoda": "jagoda"
   },
   "calculator": {
     "intro": "Ugljikohidrati za oporavak nakon vrlo intenzivnog ili dugotrajnog napora: 4 g po kilogramu tjelesne težine, iz svih izvora, u dozama.",
@@ -756,7 +759,7 @@
   },
   "bundles": {
     "title": "Paketi",
-    "lead": "Gotove kombinacije gelova, izotonika, wheyja i šejkera. Okuse biraš sam, a paket dodaješ u upit.",
+    "lead": "Šest gotovih paketa gelova, izotonika, wheyja i šejkera po akcijskim cijenama. Okuse biraš sam, a paket dodaješ u upit.",
     "price": "Cijena paketa",
     "from": "od",
     "cta": "Odaberi okuse",
@@ -779,18 +782,23 @@
     "others": "Ostali paketi",
     "back": "Svi paketi",
     "homeTitle": "Gotovi paketi.",
-    "homeLead": "Gelovi, izotonik, whey i šejker u gotovim paketima. Okuse biraš sam.",
+    "homeLead": "Šest gotovih paketa po akcijskim cijenama, uz neke i poklon. Okuse biraš sam.",
     "all": "Svi paketi",
     "coverAlt": "{name}: sadržaj paketa",
     "metaTitle": "Paketi: gelovi, izotonik, whey i šejker",
-    "metaDescription": "Gotovi paketi Honey Bee Power: mali, srednji i veliki paket, gel paket 30 i paket iznenađenja. Okuse biraš sam, kupnja na upit.",
-    "stripLead": "Gotovi paketi s gelovima, izotonikom, wheyjem i šejkerom. Okuse biraš sam.",
+    "metaDescription": "Paketi Honey Bee Power od 30,00 € do 260,00 €: gelovi, izotonik, whey 700 g i 2 kg, šejker, uz poklon majicu ili vrećicu-ruksak. Okuse biraš sam, kupnja na upit.",
+    "stripLead": "Šest gotovih paketa po akcijskim cijenama. Okuse biraš sam.",
     "stripCta": "Pogledaj pakete",
     "priceNote": "Cijena paketa, kupnja na upit.",
     "boxNote": "Gelovi dolaze u kutijama od 10 komada istog okusa. Odaberi okus za svaku kutiju.",
     "chosenBoxes": "Odabrano {count} od {total, plural, one {# kutije} few {# kutije} other {# kutija}}",
     "remainingBoxes": "Još odaberi {count, plural, one {# kutiju} few {# kutije} other {# kutija}}",
-    "gelsCount": "{count} gelova"
+    "gelsCount": "{count} gelova",
+    "gift": "Poklon",
+    "giftFree": "Gratis uz paket",
+    "separately": "Kupljeno pojedinačno po cjeniku: {price}",
+    "separatelyShort": "Pojedinačno: {price}",
+    "saving": "U paketu plaćaš {amount} manje"
   },
   "gallery": {
     "title": "Galerija",
