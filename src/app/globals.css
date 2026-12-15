@@ -1701,6 +1701,10 @@ html {
   display: block;
 }
 
+.hero-cine-depth {
+  display: block;
+}
+
 .hero-cine-item img {
   width: 100%;
   height: auto;

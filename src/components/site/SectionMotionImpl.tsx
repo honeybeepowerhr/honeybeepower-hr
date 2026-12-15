@@ -41,9 +41,9 @@ export function SectionMotionImpl() {
       // pokazivač pomiče proizvode u dubini (samo uz miš)
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
       const layers = [
-        { el: q('.hero-cine-main'), d: 18 },
-        { el: q('.hero-cine-left'), d: -30 },
-        { el: q('.hero-cine-right'), d: -30 },
+        { el: q('.hero-cine-main .hero-cine-depth'), d: 18 },
+        { el: q('.hero-cine-left .hero-cine-depth'), d: -30 },
+        { el: q('.hero-cine-right .hero-cine-depth'), d: -30 },
       ].map(({ el, d }) => ({ d, x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' }) }))
       const onMove = (e: PointerEvent) => {
         const nx = e.clientX / window.innerWidth - 0.5

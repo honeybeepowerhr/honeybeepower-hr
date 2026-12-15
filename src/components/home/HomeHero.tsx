@@ -19,13 +19,13 @@ export async function HomeHero({ locale }: { locale: Locale }) {
 
       <div className="hero-cine-stage" aria-hidden="true">
         <Link href={`${prefix}/proizvodi/honey-bee-power-whey-protein-ljesnjak-cokolada-700g`} tabIndex={-1} className="hero-cine-item hero-cine-left">
-          <Image src="/images/products-web/proteincokolada700g-v3.webp" alt="" width={692} height={1256} sizes="22vw" quality={90} priority />
+          <span className="hero-cine-depth"><Image src="/images/products-web/proteincokolada700g-v3.webp" alt="" width={692} height={1256} sizes="22vw" quality={90} priority /></span>
         </Link>
         <Link href={`${prefix}/proizvodi/honey-bee-power-izotonicki-napitak-limun`} tabIndex={-1} className="hero-cine-item hero-cine-right">
-          <Image src="/images/products-web/isolimun-prednja-v3.webp" alt="" width={928} height={1354} sizes="22vw" quality={90} priority />
+          <span className="hero-cine-depth"><Image src="/images/products-web/isolimun-prednja-v3.webp" alt="" width={928} height={1354} sizes="22vw" quality={90} priority /></span>
         </Link>
         <Link href={`${prefix}/proizvodi/honey-bee-power-energy-gel-naranca`} tabIndex={-1} className="hero-cine-item hero-cine-main">
-          <Image src="/images/products-web/gelnaranca-prednja.webp" alt="" width={795} height={1600} sizes="(min-width: 1024px) 26vw, 50vw" quality={90} priority />
+          <span className="hero-cine-depth"><Image src="/images/products-web/gelnaranca-prednja.webp" alt="" width={795} height={1600} sizes="(min-width: 1024px) 26vw, 50vw" quality={90} priority /></span>
         </Link>
       </div>
 
