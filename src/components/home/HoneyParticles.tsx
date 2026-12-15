@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Zlatne čestice meda koje polako lebde prema gore, s mekim sjajem.
+ * Snijeg u uvodu, samo u blagdanskom razdoblju (klasa `holiday` na <html>); inače ne crta ništa.
  * Lagan 2D canvas: crta se samo dok je uvod vidljiv, a uz „smanji pokrete” ostaje mirna slika.
  */
 export default function HoneyParticles() {
@@ -24,7 +24,7 @@ export default function HoneyParticles() {
     type P = { x: number; y: number; r: number; vy: number; vx: number; a: number; tw: number; hue: number; snow: boolean }
     let ps: P[] = []
 
-    const spawn = (anywhere: boolean, snow = snowy() && Math.random() < 0.45): P => ({
+    const spawn = (anywhere: boolean, snow = true): P => ({
       snow,
       x: Math.random() * w,
       y: anywhere ? Math.random() * h : snow ? -10 : h + 10,
@@ -89,6 +89,7 @@ export default function HoneyParticles() {
       if (visible) raf = requestAnimationFrame(tick)
     }
 
+    if (!snowy()) return
     resize()
     draw()
     const io = new IntersectionObserver(([e]) => {

@@ -176,7 +176,8 @@
     "priceOnEnquiry": "cena na povpraševanje",
     "quantityFor": "Količina: {name}",
     "decrease": "Zmanjšaj količino: {name}",
-    "increase": "Povečaj količino: {name}"
+    "increase": "Povečaj količino: {name}",
+    "holidayHint": "✦ Naročaš za praznike? V sporočilu napiši, do kdaj potrebuješ, in dogovorili se bomo za dostavo."
   },
   "catalogue": {
     "heading": "Vsi izdelki",
@@ -717,6 +718,15 @@
         "bananaVanilija": "Banana-vanilija",
         "jagodaSlag": "Jagoda-smetana"
       }
+    },
+    "gifts": {
+      "kicker": "Praznična darila",
+      "title": "Podari energijo",
+      "lead": "Paketi, ki jim je priloženo darilo: majica, nahrbtna vrečka ali šejker. Za tekača, kolesarja ali ekipo iz fitnesa.",
+      "tag": "Z darilom",
+      "gift": "Darilo",
+      "cta": "Izberi okuse",
+      "note": "Naročiš prek WhatsAppa ali e-pošte; dostavo in plačilo se dogovorimo neposredno s tabo."
     }
   },
   "consent": {

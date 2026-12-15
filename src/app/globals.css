@@ -1696,9 +1696,10 @@ html {
   position: absolute;
   inset: 0;
   z-index: -2;
+  /* zatamnjenje fotografije: tamniji rubovi i dno, malo svjetla iza proizvoda */
   background:
-    radial-gradient(42rem 34rem at 50% 46%, rgb(247 171 18 / 0.34), transparent 70%),
-    radial-gradient(70rem 40rem at 50% 110%, rgb(196 92 8 / 0.28), transparent 70%);
+    radial-gradient(60% 55% at 50% 52%, rgb(13 11 8 / 0.25), rgb(13 11 8 / 0.78) 70%, rgb(13 11 8 / 0.92)),
+    linear-gradient(to bottom, rgb(13 11 8 / 0.55), rgb(13 11 8 / 0.15) 30%, rgb(13 11 8 / 0.6) 62%, #0d0b08 96%);
 }
 
 .hero-cine-stage {
@@ -2268,4 +2269,139 @@ header.sticky {
   .holiday-bauble:nth-child(1) { left: 5% !important; }
   .holiday-bauble:nth-child(3) { left: 90% !important; }
   .holiday-bauble:nth-child(4) { left: 97% !important; }
+}
+
+/* Prava fotografija saća iza uvoda */
+.hero-cine-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  filter: saturate(0.85) brightness(0.62) contrast(1.05);
+}
+
+/* sjena ispod proizvoda, da stoje na podlozi */
+.hero-cine-stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(70vw, 46rem);
+  height: 3.5rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+  z-index: -1;
+}
+
+.hero-cine-credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  margin: 0;
+  font-size: 0.6875rem;
+  color: rgb(244 239 230 / 0.45);
+}
+
+/* Blagdanska sekcija „Pokloni energiju”: ploha zamotana kao poklon (medena vrpca i mašna) */
+.holiday-only {
+  display: none;
+}
+
+.holiday .holiday-only {
+  display: block;
+}
+
+.gift-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  border-radius: 2rem;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(247 171 18 / 0.14), transparent 70%),
+    #1a1510;
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.18);
+}
+
+.gift-ribbon-v,
+.gift-ribbon-h {
+  position: absolute;
+  background: linear-gradient(90deg, #c47f0e, #f7ab12 45%, #ffcf6b 52%, #f7ab12 60%, #c47f0e);
+  opacity: 0.9;
+}
+
+.gift-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  translate: -50% 0;
+}
+
+.gift-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 2.6rem;
+  height: 22px;
+  background: linear-gradient(180deg, #c47f0e, #f7ab12 45%, #ffcf6b 52%, #f7ab12 60%, #c47f0e);
+}
+
+.gift-bow {
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  width: 120px;
+  translate: -50% 0;
+  color: #f7ab12;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  z-index: 2;
+}
+
+/* vrpca ide iza sadržaja: sadržaj ima vlastitu tamnu podlogu */
+.gift-panel > .relative:not(ul) {
+  padding: 1.25rem 1rem;
+  border-radius: 1.25rem;
+  background: rgb(26 21 16 / 0.92);
+}
+
+.gift-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: 1.4rem;
+  background: #241d15;
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.2);
+  text-decoration: none;
+  transition: translate var(--duration-medium) var(--ease-smooth-out), box-shadow var(--duration-medium) ease;
+}
+
+.gift-card:hover {
+  translate: 0 -4px;
+  box-shadow: inset 0 0 0 1.5px var(--color-honey), 0 20px 40px -18px rgb(247 171 18 / 0.45);
+}
+
+.gift-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #120f0a;
+  background: var(--color-honey);
+}
+
+.gift-cta {
+  font-weight: 650;
+  color: var(--color-honey);
+}
+
+.gift-card:hover .gift-cta span {
+  display: inline-block;
+  translate: 3px 0;
+  transition: translate var(--duration-fast) ease;
 }

@@ -176,7 +176,8 @@
     "priceOnEnquiry": "price on enquiry",
     "quantityFor": "Quantity: {name}",
     "decrease": "Decrease quantity: {name}",
-    "increase": "Increase quantity: {name}"
+    "increase": "Increase quantity: {name}",
+    "holidayHint": "✦ Ordering for the holidays? Say in your message when you need it and we will arrange delivery."
   },
   "catalogue": {
     "heading": "All products",
@@ -717,6 +718,15 @@
         "bananaVanilija": "Banana-vanilla",
         "jagodaSlag": "Strawberry-cream"
       }
+    },
+    "gifts": {
+      "kicker": "Holiday gifts",
+      "title": "Give energy",
+      "lead": "Packs that come with a gift on top: a T-shirt, a drawstring bag or a shaker. For a runner, a cyclist or the gym crew.",
+      "tag": "With a gift",
+      "gift": "Gift",
+      "cta": "Choose flavours",
+      "note": "You order via WhatsApp or e-mail; we arrange delivery and payment with you directly."
     }
   },
   "consent": {

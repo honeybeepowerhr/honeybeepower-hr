@@ -176,7 +176,8 @@
     "priceOnEnquiry": "cena na zapytanie",
     "quantityFor": "Ilość: {name}",
     "decrease": "Zmniejsz ilość: {name}",
-    "increase": "Zwiększ ilość: {name}"
+    "increase": "Zwiększ ilość: {name}",
+    "holidayHint": "✦ Zamawiasz na święta? Napisz w wiadomości, na kiedy potrzebujesz, a ustalimy dostawę."
   },
   "catalogue": {
     "heading": "Wszystkie produkty",
@@ -716,6 +717,15 @@
         "bananaVanilija": "Banan-wanilia",
         "jagodaSlag": "Truskawka-śmietanka"
       }
+    },
+    "gifts": {
+      "kicker": "Świąteczne prezenty",
+      "title": "Podaruj energię",
+      "lead": "Zestawy, do których dołączamy prezent: koszulkę, worek-plecak lub shaker. Dla biegacza, rowerzysty albo ekipy z siłowni.",
+      "tag": "Z prezentem",
+      "gift": "Prezent",
+      "cta": "Wybierz smaki",
+      "note": "Zamawiasz przez WhatsApp lub e-mail; dostawę i płatność ustalamy bezpośrednio z tobą."
     }
   },
   "consent": {

@@ -6,8 +6,8 @@ import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
 import { HolidayBaubles } from '@/components/home/HolidayBaubles'
 
 /**
- * Filmski uvod: tamna pozadina sa sjajem meda, zlatne čestice, vrećica gela u središtu
- * (izotonik i whey u pozadini) i golemi naslov preko proizvoda. Bez učitavača.
+ * Uvod: prava fotografija saća u pozadini (potamnjena), proizvodi na sredini s pravom sjenom,
+ * velik naslov. Za blagdane: kuglice, čestitka i snijeg (sami se uključuju po datumu).
  */
 export async function HomeHero({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'home.hero' })
@@ -15,6 +15,9 @@ export async function HomeHero({ locale }: { locale: Locale }) {
 
   return (
     <section aria-labelledby="hero-title" className="hero-cine" id="uvod">
+      <div className="hero-cine-photo" aria-hidden="true">
+        <Image src="/images/found/sace.jpg" alt="" fill priority quality={75} sizes="100vw" className="object-cover" />
+      </div>
       <div className="hero-cine-glow" aria-hidden="true" />
       <HoneyParticlesLoader />
       <HolidayBaubles greeting={t('holiday')} />
@@ -66,6 +69,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
           {t('note')}
         </p>
       </div>
+      <p className="hero-cine-credit">Foto: Vyacheslav Argenberg, CC BY 4.0</p>
     </section>
   )
 }

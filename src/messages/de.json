@@ -176,7 +176,8 @@
     "priceOnEnquiry": "Preis auf Anfrage",
     "quantityFor": "Menge: {name}",
     "decrease": "Menge verringern: {name}",
-    "increase": "Menge erhöhen: {name}"
+    "increase": "Menge erhöhen: {name}",
+    "holidayHint": "✦ Bestellung für die Feiertage? Schreib in deiner Nachricht, bis wann du sie brauchst, dann vereinbaren wir die Lieferung."
   },
   "catalogue": {
     "heading": "Alle Produkte",
@@ -717,6 +718,15 @@
         "bananaVanilija": "Banane-Vanille",
         "jagodaSlag": "Erdbeer-Sahne"
       }
+    },
+    "gifts": {
+      "kicker": "Weihnachtsgeschenke",
+      "title": "Schenk Energie",
+      "lead": "Pakete, zu denen es ein Geschenk gibt: T-Shirt, Turnbeutel oder Shaker. Für Läufer, Radfahrer oder die Crew im Gym.",
+      "tag": "Mit Geschenk",
+      "gift": "Geschenk",
+      "cta": "Sorten wählen",
+      "note": "Du bestellst per WhatsApp oder E-Mail; Lieferung und Zahlung vereinbaren wir direkt mit dir."
     }
   },
   "consent": {

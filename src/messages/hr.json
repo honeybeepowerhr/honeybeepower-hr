@@ -176,7 +176,8 @@
     "priceOnEnquiry": "cijena na upit",
     "quantityFor": "Količina: {name}",
     "decrease": "Smanji količinu: {name}",
-    "increase": "Povećaj količinu: {name}"
+    "increase": "Povećaj količinu: {name}",
+    "holidayHint": "✦ Naručuješ za blagdane? U poruci napiši do kada ti treba, pa ćemo dogovoriti dostavu."
   },
   "catalogue": {
     "heading": "Svi proizvodi",
@@ -716,6 +717,15 @@
         "bananaVanilija": "Banana-vanilija",
         "jagodaSlag": "Jagoda-šlag"
       }
+    },
+    "gifts": {
+      "kicker": "Blagdanski pokloni",
+      "title": "Pokloni energiju",
+      "lead": "Paketi koji uz proizvode dolaze s poklonom: majicom, vrećicom-ruksakom ili šejkerom. Za trkača, biciklista ili ekipu iz teretane.",
+      "tag": "S poklonom",
+      "gift": "Poklon",
+      "cta": "Odaberi okuse",
+      "note": "Naručuješ putem WhatsAppa ili e-maila; dostavu i plaćanje dogovaramo izravno s tobom."
     }
   },
   "consent": {
