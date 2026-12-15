@@ -62,7 +62,7 @@ export default function ProductCarousel({ items, labels }: { items: CarouselItem
           target.current = null
         }
       } else if (!hover && !drag) {
-        angle.current -= 0.0012
+        angle.current -= 0.0005
       }
       layout()
       if (visible) raf = requestAnimationFrame(tick)
