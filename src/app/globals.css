@@ -2206,7 +2206,7 @@ header.sticky {
 
 .holiday-bauble-honey { color: #f7ab12; }
 .holiday-bauble-gold { color: #c98a1b; }
-.holiday-bauble-cream { color: #f4e6c4; }
+.holiday-bauble-cream { color: #e8951a; }
 
 @keyframes bauble-sway {
   0%, 100% { rotate: -4deg; }
