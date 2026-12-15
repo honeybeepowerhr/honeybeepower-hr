@@ -104,7 +104,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
   return (
     <div className="grid-12 gap-y-10">
       <div className="col-span-12 lg:col-span-6">
-        <div className="relative isolate overflow-hidden rounded-[var(--radius)] border-2 border-[color:var(--color-ink)] bg-[color:var(--color-honey)] px-4 py-10 shadow-[0_6px_0_var(--color-ink)] lg:sticky lg:top-24 lg:py-14">
+        <div className="relative isolate overflow-hidden rounded-[var(--radius)]  bg-[color:var(--color-surface-2)] px-4 py-10  lg:sticky lg:top-24 lg:py-14">
           <div aria-hidden="true" className="hex-bg absolute inset-0 -z-10 opacity-80" />
           <BundleVisual option={option} selection={selection} />
         </div>
@@ -196,7 +196,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
                 </div>
               ) : (
                 <>
-                  <ul className="mt-4 divide-y divide-[color:var(--color-line)]">
+                  <ul className="mt-4 space-y-1">
                     {flavours.map((f) => {
                       const pieces = selection[kind]?.[f.id] ?? 0
                       const n = pieces / unit
@@ -267,7 +267,7 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
         <section className="card px-5 py-5" aria-label={t('price')}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">{t('price')}</p>
+              <p className="sr-only">{t('price')}</p>
               <p className="mt-1 font-[family-name:var(--font-display)] text-[length:var(--text-head)] font-black leading-[1.05] tabular">
                 {formatEur(price * packs, locale)}
               </p>

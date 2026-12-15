@@ -69,7 +69,7 @@ export function BundleVisual({ option, selection }: { option: BundleOption; sele
           <li key={slot.kind} className="hive-cell" style={{ ['--x' as string]: x, ['--y' as string]: y, ['--i' as string]: i }}>
             <div className="hive-link">
               <svg className="hive-outline" viewBox="0 0 100 115.47">
-                <polygon points={HEX} fill="none" stroke="#1d2048" strokeWidth="3" strokeLinejoin="round" />
+                <polygon points={HEX} fill="none" stroke="#16140f" strokeWidth="3" strokeLinejoin="round" />
               </svg>
               <span className="hive-hex" style={{ background: field }}>
                 {slot.kind === 'shaker' && <Image src={SHAKER_IMAGE} alt="" fill sizes="220px" className="object-contain p-[6%]" />}

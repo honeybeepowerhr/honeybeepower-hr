@@ -92,7 +92,35 @@ export function CjenikClient() {
           </div>
         </div>
 
-        <div className="mt-8 overflow-x-auto">
+        {/* Mobitel: kartice umjesto široke tablice (ispis i veći zasloni koriste tablicu) */}
+        <ul className="mt-8 space-y-2 md:hidden print:hidden">
+          {filteredItems.length === 0 ? (
+            <li className="py-12 text-center t-body">{t('noResults', { query: searchQuery })}</li>
+          ) : (
+            filteredItems.map((item) => (
+              <li key={item.rb} className="flex gap-3 rounded-[var(--radius-sm)] bg-[color:var(--color-surface)] p-4">
+                {item.slika ? (
+                  <Image src={webImage(item.slika)} alt="" width={48} height={48} className="h-12 w-12 shrink-0 object-contain" />
+                ) : (
+                  <span className="h-12 w-12 shrink-0" aria-hidden="true" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="t-body font-medium leading-snug">{item.naziv}</p>
+                  <p className="mt-1 t-small text-muted">
+                    {item.rb}. · {item.vrsta} · {item.okus !== '-' ? `${item.okus} · ` : ''}{item.pakiranje}
+                  </p>
+                  <p className="t-small text-muted tabular">{t('colBarcode')}: {item.barkod || '—'}</p>
+                  <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 tabular">
+                    <span className="t-lead font-semibold">{item.aktualnaCijena.toFixed(2).replace('.', ',')} €</span>
+                    <span className="t-small text-muted">{t('colAnchorPrice')}: {item.sidrenaCijena.toFixed(2).replace('.', ',')} €</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          )}
+        </ul>
+
+        <div className="mt-8 hidden overflow-x-auto md:block print:block">
           <table className="w-full min-w-[820px] border-collapse text-left t-body tabular print:min-w-full">
             <thead>
               <tr className="border-b-2 border-current">
@@ -112,7 +140,7 @@ export function CjenikClient() {
                 <tr><td colSpan={9} className="py-12 text-center">{t('noResults', { query: searchQuery })}</td></tr>
               ) : (
                 filteredItems.map((item) => (
-                  <tr key={item.barkod} data-reveal className="border-b border-current/15">
+                  <tr key={item.rb} data-reveal className="border-b border-current/15">
                     <td className="py-3 pr-3">{item.rb}</td>
                     <td className="py-3 pr-3 font-medium">{item.naziv}</td>
                     <td className="py-2 pr-3 print:hidden">
@@ -125,7 +153,7 @@ export function CjenikClient() {
                     <td className="py-3 pr-3">{item.vrsta}</td>
                     <td className="py-3 pr-3">{item.okus}</td>
                     <td className="py-3 pr-3">{item.pakiranje}</td>
-                    <td className="py-3 pr-3 t-small">{item.barkod}</td>
+                    <td className="py-3 pr-3 t-small">{item.barkod || '—'}</td>
                     <td className="py-3 pr-3 text-right font-medium">{item.aktualnaCijena.toFixed(2).replace('.', ',')} €</td>
                     <td className="py-3 text-right">{item.sidrenaCijena.toFixed(2).replace('.', ',')} €</td>
                   </tr>

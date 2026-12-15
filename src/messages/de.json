@@ -167,11 +167,11 @@
     "viewProducts": "Produkte ansehen",
     "noImage": "Kein Bild",
     "remove": "Entfernen",
-    "whatsappBtn": "Per WhatsApp senden",
-    "emailBtn": "Per E-Mail senden",
-    "inquiryHint": "Auf der Website wird nichts bezahlt. Wir antworten mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung).",
+    "whatsappBtn": "Per WhatsApp bestellen",
+    "emailBtn": "Anfrage per E-Mail senden",
+    "inquiryHint": "Die Bestellung vereinbarst du direkt mit uns. Die Nachricht enthält Produkte, Geschmäcker, Mengen und Preise; wir antworten mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung). Auf der Website wird nichts bezahlt.",
     "close": "Schließen",
-    "subtotal": "Zwischensumme",
+    "subtotal": "Summe Produkte",
     "partialSubtotal": "Artikel ohne Listenpreis sind nicht enthalten; den Preis bestätigen wir in der Antwort.",
     "priceOnEnquiry": "Preis auf Anfrage",
     "quantityFor": "Menge: {name}",
@@ -536,11 +536,11 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, Isotonic",
-      "after": "und Whey.",
-      "lead": "Energiegels aus Honig, isotonische Getränke und Whey Protein. Hergestellt von APIMAR in Polen, versandt aus Našice von Planet Bio.",
+      "before": "Energie",
+      "after": "aus Honig.",
+      "lead": "Energiegels mit 91–95,5 % Honig, isotonische Getränke und Whey Protein. Hergestellt von APIMAR in Polen, in Kroatien versendet von Planet Bio aus Našice.",
       "cta": "Produkte ansehen",
-      "secondary": "Erholung berechnen",
+      "secondary": "Produkt für dein Training finden",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "Mehrblütenhonig im Gel",
       "statCarbsValue": "29–32,8 g",
@@ -619,7 +619,9 @@
       "play": {
         "verb": "Spiel.",
         "caption": "Eine Handballmannschaft in Honey Bee Power Trikots."
-      }
+      },
+      "title": "Finde das Produkt für deinen Sport",
+      "lead": "Wähle einen Sport und sieh, welche Gels, Isotonik oder Whey passen, mit Anleitungen zur Verwendung."
     },
     "recovery": {
       "title": "Erhol dich."

@@ -17,9 +17,9 @@ const C = 2 * Math.PI * R
 
 const COLORS: Record<ShareKey, string> = {
   honey: 'var(--color-honey)',
-  fruit: '#1d2048',
+  fruit: '#16140f',
   guarana: '#8a2f1a',
-  salt: '#1d2048',
+  salt: '#16140f',
 }
 
 /** Prstenasti grafikon sastava s deklaracije; segmenti se „crtaju” kad uđu na zaslon (GSAP). */

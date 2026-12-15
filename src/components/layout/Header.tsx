@@ -141,7 +141,7 @@ export default function Header() {
             >
               <span>{t('inquiry')}</span>
               <span
-                className="tabular grid h-6 min-w-6 place-items-center rounded-full bg-[#1d2048] px-1.5 text-center text-[0.8125rem] text-[#ffc933] transition-transform duration-300"
+                className="tabular grid h-6 min-w-6 place-items-center rounded-full bg-[#16140f] px-1.5 text-center text-[0.8125rem] text-[#ffc933] transition-transform duration-300"
                 style={{ transform: bump ? 'scale(1.3)' : 'none' }}
                 aria-hidden="true"
               >

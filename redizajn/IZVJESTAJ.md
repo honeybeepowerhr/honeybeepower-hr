@@ -1,3 +1,66 @@
+# Dopuna: paketi 1–6, whey 2 kg i 33 g, premium izgled i naručivanje (15. 12. 2026.)
+
+## Paketi (vlasnikov popis od 15. 12. 2026.)
+
+| Paket | Sadržaj | Cijena | Pojedinačno po cjeniku | Poklon |
+|---|---|---|---|---|
+| Paket 1 | 20 gelova (sort), izotonik 500 g, whey 700 g (sort), šejker | 82,00 € | 96,00 € | majica ili vrećica-ruksak |
+| Paket 2 | izotonik 500 g, whey 700 g, šejker | 52,00 € | 56,00 € | — |
+| Paket 3 | 2 izotonika 500 g, 2 šejkera | 30,00 € | 34,00 € | — |
+| Paket 4 | 30 gelova, 2 izotonika, whey 700 g, šejker | 104,00 € | 124,00 € | majica ili vrećica-ruksak |
+| Paket 5 | 2 × whey 2 kg (banana ili čokolada), šejker | 176,00 € | 183,00 € | majica + ruksak ili 2 ruksaka |
+| Paket 6 | 3 × whey 2 kg (sort), šejker | 260,00 € | 270,00 € | šejker + ruksak |
+
+- Cijena paketa = zbroj akcijskih cijena stavki (gel 1,50, izotonik 7,00, whey 700 g 37,00, whey 2 kg 84,00, šejker 8,00 €); test to provjerava.
+- „Pojedinačno po cjeniku” računa se iz službenog cjenika (gel 2,00, izotonik 8,00, whey 39,00, whey 2 kg 87,00, šejker 9,00 €), pa je ušteda stvarna i točno izračunata. Bez postotaka, odbrojavanja i „ograničeno vrijeme”.
+- Kupac bira okuse (gel u kutijama po 10) i poklon; izbor ide u upit.
+- Stari paketi (mali, protein, srednji, gel 30, veliki, iznenađenja) uklonjeni; njihove adrese trajno (301) vode na najsličniji novi paket. Stare naslovne slike paketa obrisane, nove generira `redizajn/og/make_bundle_covers.mjs`.
+
+**Pitanje za vlasnika:** vrijede li akcijske cijene (gel 1,50, izotonik 7,00 …) i za pojedinačnu kupnju ili samo u paketima? Zasad su samo u paketima; cjenik pojedinačnih proizvoda nije mijenjan.
+
+## Cjenik: whey 2 kg i 33 g
+
+Dodano 6 stavki (r. b. 11–16; šejker je sada 17): whey 2 kg čokolada, banana, jagoda po 87,00 € i whey 33 g čokolada, banana, jagoda po 3,35 €.
+
+**Barkodovi koje treba provjeriti** (EAN-13 kontrolna znamenka):
+
+| Proizvod | Poslani kod | Problem |
+|---|---|---|
+| Whey 2 kg čokolada | 5908312873479 | kontrolna znamenka ne odgovara (ispravno bi završavao na …1) |
+| Whey 2 kg banana | 5908312873469 | kontrolna znamenka ne odgovara (…4) |
+| Whey 2 kg jagoda | 5908312873489 | kontrolna znamenka ne odgovara (…8) |
+| Whey 33 g čokolada | 5908312873471 | ispravan |
+| Whey 33 g banana | 59083128764 | samo 11 znamenki: na stranici „—” |
+| Whey 33 g jagoda | 5908312873471 | isti kod kao čokolada 33 g: na stranici „—” |
+
+Kodovi 2 kg upisani su kako ih je vlasnik poslao. Još nedostaju: fotografija pakiranja od 2 kg (na paketima stoji natpis „Whey 2 kg”) i deklaracija za 2 kg i 33 g (zato nemaju svoje stranice proizvoda). Pitanje: jesu li okusi „čokolada, banana, jagoda” isti kao lješnjak-čokolada, banana-vanilija i jagoda-šlag kod 700 g?
+
+## Naručivanje: isključivo preko kontakta (odluka vlasnika)
+
+Nema plaćanja na stranici (kartice, Stripe, PayPal, checkout). Košarica služi samo za pripremu upita.
+- Poruka za WhatsApp i e-mail sada sadrži naziv, okuse, količinu, pojedinačnu cijenu, iznos stavke i ukupan iznos proizvoda te rečenicu „Molim potvrdu narudžbe, dostave i načina plaćanja.” (prije je slala samo količine).
+- Gumbi: „Naruči putem WhatsAppa” i „Pošalji upit e-mailom”; „Ukupno proizvodi”; jasna napomena da se narudžba, dostava i plaćanje dogovaraju izravno.
+
+## Izgled: „Med i ugljen” (zamjenjuje žarku krem paletu)
+
+Novi brief traži ozbiljan europski izgled, gotovo crnu za kontrast, toplu bijelu podlogu i med samo kao naglasak. Promjena je napravljena preko tokena (`src/app/globals.css`), pa je prešla na sve stranice:
+- podloga `#f6f5f2`, plohe `#ffffff` / `#ebe8e2`, slova i tamne ploče `#16140f`, med `#f5a800` za gumbe i naglaske; navy `#1d2048` i krem `#fff2cf` uklonjeni;
+- uklonjeni crtani obrubi i sjene na gumbima, karticama i naljepnicama, prijelazi boja na poljima okusa, svjetlo koje prati miš na karticama; naslovi bez proširenog reza (Archivo 100 %);
+- naslovnica: uvod „Energija od meda.” s gumbima „Pogledaj proizvode” i „Pronađi proizvod za svoj trening”; uklonjene nakošene naljepnice s brojkama (podatak o medu prešao je u uvodni tekst) i žuta traka sastojaka; tri ploče „Trči. Bori se. Igraj.” zamijenjene sekcijom „Pronađi proizvod za svoj sport” sa šest sportova (vode na postojeće stranice /sport/…); paketi na mobitelu u stupcu umjesto vodoravnog klizanja; kartica paketa je cijela poveznica;
+- traka kolačića je kompaktna kartica u kutu (prije je na mobitelu prekrivala četvrtinu zaslona i gumb za slanje upita u košarici).
+
+**Prijevodi** novih tekstova (paketi, košarica, uvod, sportovi) na en, de, sl, pl čekaju provjeru izvornih govornika.
+
+Dodatno: cjenik na mobitelu prikazuje kartice umjesto široke tablice (tablica ostaje za računalo i ispis); naslovi proizvoda manji (whey se lomio u tri retka); stranica paketa ima kratak opis ispod naslova; na mobitelu je tamni šesterokut u uvodu skriven (prekrivao je naslov).
+
+## Provjereno (15. 12. 2026., lokalno, `next start`)
+
+- `pnpm test`: 147/147 (novi testovi: paketi 1–6, ušteda, pokloni, cjenik 2 kg i 33 g, poruka za WhatsApp s cijenama i zbrojem); `tsc`, `pnpm lint` i `pnpm build:next` prolaze.
+- Skripta u pregledniku na 32 stranice × 320, 375 i 430 px: nigdje vodoravnog pomicanja, točno jedan H1, sve slike imaju alt, ništa ne izlazi preko desnog ruba, nema engleskih izraza (Add to cart, Checkout …) u sučelju.
+- Ručno: Paket 5 (odabir okusa i poklona, dodavanje u upit, sadržaj košarice), snimke naslovnice, cjenika i paketa na 375 px i 1440 px.
+- Inspektor design-taste-frontend: naslovnica s 9 FAIL na 1 FAIL. Preostali FAIL-ovi na naslovnici, popisu proizvoda, paketima i proizvodima su „covered-text”: tekst koji pri skrolanju prođe ispod **kartice kolačića** (vidi se samo dok posjetitelj ne odabere) ili **ljepljive trake „Dodaj u upit”** na stranici proizvoda. Obje su namjerne (privola je zakonska, traka je glavni poziv na narudžbu). Kontakt: „premalo fotografija” (nema slike na stranici kontakta). Upozorenja koja nisu ispravljena: animirani kadar „Sve piše na poleđini” traje 3 zaslona, odabrani fontovi su Archivo i Figtree (ne oni koje predlaže inspektor).
+- **Nije napravljeno:** Lighthouse nije ponovljen nakon ovih promjena; WhatsApp i e-mail nisu stvarno poslani (provjereni su testom poruke, bez otvaranja wa.me); promjene nisu poslane na GitHub ni objavljene.
+
 # Dopuna: uklonjeni Facebook i TikTok (2. 11. 2026.)
 
 Na zahtjev vlasnika (profili više ne postoje) uklonjene su veze na Facebook i TikTok iz podnožja, sa stranice Kontakt i iz strukturiranih podataka organizacije (`sameAs` u `src/lib/seo/schemas.ts`); ostaju Instagram @planet__bio i WhatsApp. `PRODUCT.md` je ažuriran. **Nije mijenjano:** (1) Meta Pixel u `ConsentGatedScripts.tsx` učitava se samo ako je postavljena varijabla okoline `NEXT_PUBLIC_META_PIXEL_ID` i uz pristanak posjetitelja; ako Facebook profil više ne postoji, tu varijablu treba ukloniti u postavkama Cloudflarea (nisam je gledao ni mijenjao). (2) PDF prezentacije u `public/presentations/` (HR, EN, DE, SI) još sadrže stare veze na te mreže, jer su to izvorne datoteke proizvođača.

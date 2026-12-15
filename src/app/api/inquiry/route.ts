@@ -4,6 +4,7 @@ import { sendEmail } from '@/lib/resend/client'
 import { sanityServerClient } from '@/lib/sanity/client'
 import { saveInquiryToBackup } from '@/lib/inquiries-backup'
 import type { InquiryChannel, InquiryItem, InquiryRequestBody } from '@/types'
+import { eur, inquiryTotalCents, priceText } from '@/features/inquiry/whatsapp'
 
 const INQUIRY_RECIPIENT = process.env.INQUIRY_RECIPIENT_EMAIL || 'info@planetbio.hr'
 
@@ -147,9 +148,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const itemsHtml = items
     .map((item) => {
       const details = (item.details ?? []).map((d) => `<li>${esc(d)}</li>`).join('')
-      return `<li>${esc(item.name)}${item.variantLabel ? ` — ${esc(item.variantLabel)}` : ''} × ${item.quantity}${details ? `<ul>${details}</ul>` : ''}</li>`
+      return `<li>${esc(item.name)}${item.variantLabel ? ` — ${esc(item.variantLabel)}` : ''}: ${esc(priceText(item))}${details ? `<ul>${details}</ul>` : ''}</li>`
     })
     .join('')
+  const totalHtml = `<p><strong>Ukupno proizvodi:</strong> ${esc(eur(inquiryTotalCents(items)))}${items.some((i) => i.unitPrice === 0) ? ' (bez stavki s cijenom na upit)' : ''}</p>`
 
   const ownerEmailResult = await sendEmail({
     to: INQUIRY_RECIPIENT,
@@ -161,6 +163,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       <p><strong>Telefon:</strong> ${esc(customer.phone)}</p>
       <p><strong>Stavke:</strong></p>
       <ul>${itemsHtml}</ul>
+      ${totalHtml}
+      <p>Cijene su informativne, iz upita kupca; plaćanje i dostavu dogovarate s kupcem.</p>
       ${notes ? `<p><strong>Napomena:</strong></p><blockquote style="background:#f9f9f9;padding:12px;border-left:4px solid #f59e0b;">${esc(notes)}</blockquote>` : ''}
     `,
   })

@@ -10,8 +10,8 @@ const SRC = (f) => path.join(ROOT, 'public/images/products-web', `${f}.webp`)
 const OUT = path.join(ROOT, 'public/images/bundles')
 fs.mkdirSync(OUT, { recursive: true })
 
-const NAVY = '#1d2048'
-const HONEY = '#ffb800'
+const NAVY = '#16140f'
+const HONEY = '#ebe8e2'
 const SIZE = 900
 
 // Položaji ćelija u jedinicama širine ćelije (šiljasti vrh, okomiti razmak 0,866).
@@ -90,7 +90,7 @@ function cellContent(kind, x, y, w, id, k = 1) {
       const fs = (w * 0.15).toFixed(1)
       return {
         field: '#6b4226',
-        art: `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bw * 0.16).toFixed(1)}" fill="#fff2cf" stroke="${NAVY}" stroke-width="${(w * 0.012).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(cy - w * 0.02).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">WHEY</text><text x="${cx.toFixed(1)}" y="${(cy + w * 0.14).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">2 kg</text>`,
+        art: `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bw * 0.16).toFixed(1)}" fill="#f7f4ee" stroke="${NAVY}" stroke-width="${(w * 0.012).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(cy - w * 0.02).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">WHEY</text><text x="${cx.toFixed(1)}" y="${(cy + w * 0.14).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">2 kg</text>`,
       }
     }
     case 'shaker': {

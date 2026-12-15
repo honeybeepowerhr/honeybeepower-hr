@@ -167,11 +167,11 @@
     "viewProducts": "See the products",
     "noImage": "No image",
     "remove": "Remove",
-    "whatsappBtn": "Send via WhatsApp",
-    "emailBtn": "Send by e-mail",
-    "inquiryHint": "Nothing is paid on the website. We reply with a confirmation, the shipping cost and payment options (cash on delivery or bank transfer).",
+    "whatsappBtn": "Order via WhatsApp",
+    "emailBtn": "Send enquiry by e-mail",
+    "inquiryHint": "You arrange the order directly with us. The message lists products, flavours, quantities and prices; we reply with confirmation, delivery cost and payment method (cash on delivery or bank transfer). Nothing is paid on the site.",
     "close": "Close",
-    "subtotal": "Subtotal",
+    "subtotal": "Products total",
     "partialSubtotal": "Items without a list price are not included; we confirm their price in our reply.",
     "priceOnEnquiry": "price on enquiry",
     "quantityFor": "Quantity: {name}",
@@ -536,11 +536,11 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, isotonic",
-      "after": "and whey.",
-      "lead": "Energy gels made from honey, isotonic drinks and whey protein. Made by APIMAR in Poland, shipped from Našice by Planet Bio.",
+      "before": "Energy",
+      "after": "from honey.",
+      "lead": "Energy gels with 91–95.5% honey, isotonic drinks and whey protein. Made by APIMAR in Poland, shipped in Croatia by Planet Bio from Našice.",
       "cta": "See the products",
-      "secondary": "Calculate recovery",
+      "secondary": "Find a product for your training",
       "statHoneyValue": "91–95.5 %",
       "statHoney": "multiflower honey in the gel",
       "statCarbsValue": "29–32.8 g",
@@ -619,7 +619,9 @@
       "play": {
         "verb": "Play.",
         "caption": "A handball team in Honey Bee Power shirts."
-      }
+      },
+      "title": "Find a product for your sport",
+      "lead": "Pick a sport to see which gels, isotonic drink or whey suit it, with guides on how to use them."
     },
     "recovery": {
       "title": "Recover."

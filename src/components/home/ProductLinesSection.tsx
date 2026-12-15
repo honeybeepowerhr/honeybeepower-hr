@@ -51,7 +51,7 @@ export async function ProductLinesSection({ locale }: { locale: Locale }) {
       <div className="grid-12 items-center gap-y-10">
         <div data-reveal className="col-span-12 sm:col-span-10 sm:col-start-2 lg:col-span-5 lg:col-start-1">
           <LoopVideo
-            className="aspect-square w-full rounded-[var(--radius)] border border-[color:var(--color-line)] bg-surface shadow-[0_40px_120px_-40px_rgb(255_183_27/0.35)]"
+            className="aspect-square w-full rounded-[var(--radius)] bg-surface"
             poster="/images/hero/product-showcase-poster.jpg"
             sources={[
               { src: '/videos/product-showcase.webm', type: 'video/webm' },
@@ -96,17 +96,17 @@ export async function ProductLinesSection({ locale }: { locale: Locale }) {
               <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
                 <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
                   <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.1] tracking-[-0.015em]">
+                    <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.15] tracking-[-0.015em]">
                       {t(`${line.key}.name`)}
                     </h3>
-                    <p className="mt-2 t-body text-muted">{t(`${line.key}.flavours`)}</p>
                   </div>
                   <p data-countup className="font-[family-name:var(--font-display)] text-[length:var(--text-head)] font-black leading-[1.04] tracking-[-0.025em] text-[color:var(--color-honey-text)] tabular">
                     {t(`${line.key}.figure`)}
                   </p>
                 </div>
                 <p className="t-small text-muted -mt-3">{t(`${line.key}.figureNote`)}</p>
-                <div className="mt-auto flex flex-col items-start gap-4 border-t border-[color:var(--color-line)] pt-5">
+                <p className="t-body text-muted">{t(`${line.key}.flavours`)}</p>
+                <div className="mt-auto flex flex-col items-start gap-4 pt-2">
                   <p className="t-lead tabular font-semibold">
                     {line.price !== null ? formatEur(line.price, locale) : null}
                     <span className="ml-2 t-body font-normal text-muted">{t(`${line.key}.priceNote`)}</span>

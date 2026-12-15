@@ -167,11 +167,11 @@
     "viewProducts": "Zobacz produkty",
     "noImage": "Brak zdjęcia",
     "remove": "Usuń",
-    "whatsappBtn": "Wyślij przez WhatsApp",
-    "emailBtn": "Wyślij e-mailem",
-    "inquiryHint": "Na stronie nic się nie płaci. Odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelewem).",
+    "whatsappBtn": "Zamów przez WhatsApp",
+    "emailBtn": "Wyślij zapytanie e-mailem",
+    "inquiryHint": "Zamówienie ustalasz bezpośrednio z nami. Wiadomość zawiera produkty, smaki, ilości i ceny; odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelew). Na stronie nic się nie płaci.",
     "close": "Zamknij",
-    "subtotal": "Suma częściowa",
+    "subtotal": "Suma produktów",
     "partialSubtotal": "Pozycje bez ceny w cenniku nie są wliczone; cenę potwierdzimy w odpowiedzi.",
     "priceOnEnquiry": "cena na zapytanie",
     "quantityFor": "Ilość: {name}",
@@ -535,11 +535,11 @@
   },
   "home": {
     "hero": {
-      "before": "Żel, izotonik",
-      "after": "i whey.",
-      "lead": "Żele energetyczne z miodu, napoje izotoniczne i białko serwatkowe. Produkuje APIMAR z Polski, wysyła z Našic Planet Bio.",
+      "before": "Energia",
+      "after": "z miodu.",
+      "lead": "Żele energetyczne z 91–95,5% miodu, napoje izotoniczne i białko whey. Produkuje je APIMAR w Polsce, w Chorwacji wysyła Planet Bio z Našic.",
       "cta": "Zobacz produkty",
-      "secondary": "Oblicz regenerację",
+      "secondary": "Znajdź produkt na swój trening",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "miodu wielokwiatowego w żelu",
       "statCarbsValue": "29–32,8 g",
@@ -618,7 +618,9 @@
       "play": {
         "verb": "Graj.",
         "caption": "Drużyna piłki ręcznej w koszulkach Honey Bee Power."
-      }
+      },
+      "title": "Znajdź produkt dla swojego sportu",
+      "lead": "Wybierz sport i zobacz, które żele, izotonik lub whey do niego pasują, z poradnikami stosowania."
     },
     "recovery": {
       "title": "Zregeneruj się."

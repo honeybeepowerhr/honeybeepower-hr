@@ -50,12 +50,6 @@ export async function HomeHero({ locale }: { locale: Locale }) {
   const tn = await getTranslations({ locale, namespace: 'nav' })
   const prefix = locale === 'hr' ? '' : `/${locale}`
 
-  // Naljepnice s deklaracije: različite boje i blagi nagibi
-  const stats = [
-    { value: t('statHoneyValue'), label: t('statHoney'), cls: 'bg-[color:var(--color-honey)] text-[#1d2048]', rot: '-2deg' },
-    { value: t('statCarbsValue'), label: t('statCarbs'), cls: 'bg-white text-[#1d2048]', rot: '1.5deg' },
-    { value: t('statIngredientsValue'), label: t('statIngredients'), cls: 'bg-[#e0224f] text-white', rot: '-1deg' },
-  ]
 
   return (
     <section aria-labelledby="hero-title" className="hero">
@@ -81,7 +75,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
               {t('cta')}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </Link>
-            <Link href="#oporavak" className="btn btn-ghost">
+            <Link href="#sport" className="btn btn-ghost">
               {t('secondary')}
             </Link>
           </div>
@@ -99,7 +93,7 @@ export async function HomeHero({ locale }: { locale: Locale }) {
                   <div data-depth={c.depth} className="hive-depth">
                     <Link href={href} aria-label={`${typeLabel}: ${flavour}`} className="hive-link group">
                       <svg className="hive-outline" viewBox="0 0 100 115.47" aria-hidden="true">
-                        <polygon points="50,1.5 98.5,29.5 98.5,86 50,114 1.5,86 1.5,29.5" fill="none" stroke="#1d2048" strokeWidth="3" strokeLinejoin="round" />
+                        <polygon points="50,1.5 98.5,29.5 98.5,86 50,114 1.5,86 1.5,29.5" fill="none" stroke="#16140f" strokeWidth="3" strokeLinejoin="round" />
                       </svg>
                       <span className={`hive-hex ${c.field}`} style={c.field ? undefined : { background: d?.flavourColor }} aria-hidden="true">
                         {c.kind === 'photo' && (
@@ -130,21 +124,6 @@ export async function HomeHero({ locale }: { locale: Locale }) {
           </ul>
         </div>
 
-        <dl className="order-4 col-span-12 mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:mt-8">
-          {stats.map((s) => (
-            <div key={s.label} className="rise" style={{ ['--d' as string]: '360ms' }}>
-              <div className={`sticker ${s.cls}`} style={{ rotate: s.rot }}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="flex items-baseline gap-3">
-                  <span className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.1] tracking-[-0.015em] tabular">
-                    {s.value}
-                  </span>
-                  <span className="t-small font-medium opacity-90" aria-hidden="true">{s.label}</span>
-                </dd>
-              </div>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

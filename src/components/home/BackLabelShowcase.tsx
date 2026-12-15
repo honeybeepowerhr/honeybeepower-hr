@@ -61,14 +61,14 @@ export function BackLabelShowcase({ titleStart, titleEnd, caption, stageLabels, 
         ))}
 
         <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden frame">
-          <h2 id="poledina-title" className="t-display relative z-10 w-full text-center text-[length:var(--text-display)]">
+          <h2 id="poledina-title" className="t-display relative z-10 w-full text-center text-[length:var(--text-head)]">
             <span className="block">{titleStart}</span>
             <span className="sr-only"> {titleEnd}</span>
           </h2>
 
           <div className="relative mt-4 grid w-full grid-cols-1 items-start md:grid-cols-[1fr_auto_1fr] md:gap-8">
             <div className="hidden md:block" />
-            <div className="relative mx-auto aspect-[4/5] w-[70vw] overflow-hidden rounded-[var(--radius)] border border-[color:var(--color-line)] bg-surface shadow-[0_40px_120px_-30px_rgb(255_183_27/0.35)] md:w-[min(30vw,46svh)]">
+            <div className="relative mx-auto aspect-[4/5] w-[70vw] overflow-hidden rounded-[var(--radius)] bg-surface md:w-[min(30vw,46svh)]">
               <Image
                 src="/images/products-web/gelnaranca-zadnja-xl.webp"
                 alt={imageAlt}
@@ -89,7 +89,7 @@ export function BackLabelShowcase({ titleStart, titleEnd, caption, stageLabels, 
 
           <p
             aria-hidden="true"
-            className="t-display relative z-10 mt-3 w-full md:-mt-[0.28em] text-center text-[length:var(--text-display)]"
+            className="t-display relative z-10 mt-4 w-full text-center text-[length:var(--text-head)]"
           >
             {titleEnd}
           </p>

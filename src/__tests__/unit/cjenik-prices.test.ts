@@ -24,6 +24,8 @@ describe('Službeni cjenik (ispravljen po vlasniku)', () => {
 
   it('redni brojevi su uzastopni, a barkodovi jedinstveni', () => {
     expect(CJENIK_ITEMS.map((i) => i.rb)).toEqual(CJENIK_ITEMS.map((_, i) => i + 1))
-    expect(new Set(CJENIK_ITEMS.map((i) => i.barkod)).size).toBe(CJENIK_ITEMS.length)
+    const codes = CJENIK_ITEMS.map((i) => i.barkod).filter(Boolean)
+    expect(new Set(codes).size).toBe(codes.length)
+    for (const c of codes) expect(c).toMatch(/^\d{13}$/)
   })
 })

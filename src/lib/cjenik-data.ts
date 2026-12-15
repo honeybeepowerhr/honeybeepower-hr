@@ -5,6 +5,7 @@ export interface CjenikItem {
   vrsta: string
   okus: string
   pakiranje: string
+  /** EAN-13; prazno ako vlasnik još nije poslao ispravan kod */
   barkod: string
   aktualnaCijena: number
   sidrenaCijena: number
@@ -40,7 +41,8 @@ export const LEGAL_ENTITY: LegalEntityInfo = {
  * Whey 2 kg i 33 g dodani 15. 12. 2026. prema vlasnikovoj poruci (cijene 87,00 € i 3,35 €).
  * Barkodovi su prepisani kako ih je vlasnik poslao; vidi redizajn/IZVJESTAJ.md (provjera EAN-13):
  * 2 kg kodovi ne prolaze kontrolnu znamenku, banana 33 g ima 11 znamenki, jagoda 33 g ponavlja kod čokolade 33 g.
- * Fotografija pakiranja od 2 kg još ne postoji (slika: '').
+ * Neispravni kodovi banane i jagode 33 g ostavljeni su prazni (na stranici „—”) dok vlasnik ne pošalje ispravne;
+ * oznake [UPIŠI] se po odluci vlasnika ne prikazuju. Fotografija pakiranja od 2 kg još ne postoji (slika: '').
  */
 export const CJENIK_ITEMS: CjenikItem[] = [
   {
@@ -204,7 +206,7 @@ export const CJENIK_ITEMS: CjenikItem[] = [
     vrsta: 'Proteinski prah',
     okus: 'BANANA',
     pakiranje: '33 g',
-    barkod: '[UPIŠI: EAN banana 33 g]',
+    barkod: '',
     aktualnaCijena: 3.35,
     sidrenaCijena: 3.35,
   },
@@ -215,7 +217,7 @@ export const CJENIK_ITEMS: CjenikItem[] = [
     vrsta: 'Proteinski prah',
     okus: 'JAGODA',
     pakiranje: '33 g',
-    barkod: '[UPIŠI: EAN jagoda 33 g]',
+    barkod: '',
     aktualnaCijena: 3.35,
     sidrenaCijena: 3.35,
   },

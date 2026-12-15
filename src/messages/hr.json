@@ -167,11 +167,11 @@
     "viewProducts": "Pogledaj proizvode",
     "noImage": "Nema slike",
     "remove": "Ukloni",
-    "whatsappBtn": "Pošalji WhatsAppom",
-    "emailBtn": "Pošalji e-mailom",
-    "inquiryHint": "Ništa se ne plaća na stranici. Javljamo se s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman).",
+    "whatsappBtn": "Naruči putem WhatsAppa",
+    "emailBtn": "Pošalji upit e-mailom",
+    "inquiryHint": "Narudžbu dogovaraš izravno s nama. Poruka sadrži proizvode, okuse, količine i cijene; nakon slanja javljamo se s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman). Na stranici se ništa ne plaća.",
     "close": "Zatvori",
-    "subtotal": "Međuzbroj",
+    "subtotal": "Ukupno proizvodi",
     "partialSubtotal": "Proizvodi bez cijene u cjeniku nisu uračunati; cijenu potvrđujemo u odgovoru.",
     "priceOnEnquiry": "cijena na upit",
     "quantityFor": "Količina: {name}",
@@ -535,11 +535,11 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, izotonik",
-      "after": "i whey.",
-      "lead": "Energetski gelovi od meda, izotonični napitci i whey protein. Proizvodi ih APIMAR iz Poljske, a iz Našica šalje Planet Bio.",
+      "before": "Energija",
+      "after": "od meda.",
+      "lead": "Energetski gelovi s 91–95,5 % meda, izotonični napitci i whey protein. Proizvodi ih APIMAR iz Poljske, a u Hrvatskoj ih iz Našica šalje Planet Bio.",
       "cta": "Pogledaj proizvode",
-      "secondary": "Izračunaj oporavak",
+      "secondary": "Pronađi proizvod za svoj trening",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "višecvjetnog meda u gelu",
       "statCarbsValue": "29–32,8 g",
@@ -618,7 +618,9 @@
       "play": {
         "verb": "Igraj.",
         "caption": "Rukometna ekipa u dresovima Honey Bee Power."
-      }
+      },
+      "title": "Pronađi proizvod za svoj sport",
+      "lead": "Odaberi sport i pogledaj koji gelovi, izotonik ili whey mu odgovaraju, uz vodiče kako ih koristiti."
     },
     "recovery": {
       "title": "Oporavi se."

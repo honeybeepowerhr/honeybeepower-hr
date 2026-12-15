@@ -18,6 +18,7 @@ export async function BundleCard({ bundle, locale, priority = false }: { bundle:
 
   return (
     <article className="card pack-card" data-tilt="4">
+      <Link href={`${prefix}/paketi/${bundle.slug}`} className="flex h-full flex-1 flex-col">
       <div className="pack-cover">
         <Image
           src={bundle.cover}
@@ -30,10 +31,9 @@ export async function BundleCard({ bundle, locale, priority = false }: { bundle:
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.1] tracking-[-0.015em]">
-          <Link href={`${prefix}/paketi/${bundle.slug}`} className="after:absolute after:inset-0 after:z-10">
-            {name}
-          </Link>
+          {name}
         </h3>
+        <p className="mt-1 t-body">{bundle.tagline[locale]}</p>
         <ul className="mt-3 space-y-1 t-small text-muted">
           {cardLines(bundle, locale).map((line) => (
             <li key={line}>{line}</li>
@@ -62,6 +62,7 @@ export async function BundleCard({ bundle, locale, priority = false }: { bundle:
           </span>
         </div>
       </div>
+      </Link>
     </article>
   )
 }

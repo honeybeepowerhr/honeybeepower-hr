@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 /*
- * Honey Bee Power, redizajn 2026, drugi smjer: „Noćni med”.
+ * Honey Bee Power, redizajn 2026, treći smjer (15. 12. 2026.): „Med i ugljen”.
+ * Topla bijela podloga, gotovo crna slova i tamne plohe, med samo kao naglasak,
+ * boje okusa s pakiranja. Ravni gumbi i kartice bez crtanih sjena i prijelaza boja.
+ * Prethodni smjer: „Noćni med”.
  * Topla crna podloga, krem tekst, jedan naglasak (jantar meda) i boje okusa
  * s pakiranja (limun, naranča, malina). Motiv šesterokuta uzet je s vrećice.
  * Naslovi: Archivo (široka, teška), tekst: Figtree. Sve boje idu kroz tokene.
  */
 
 @theme {
-  --color-ground: #fff2cf;
+  --color-ground: #f6f5f2;
   --color-surface: #ffffff;
-  --color-surface-2: #ffe49a;
-  --color-ink: #1d2048;
-  --color-muted: #5b5e82;
-  --color-honey: #ffb800;
-  --color-honey-text: #a35200;
-  --color-honey-ink: #1d2048;
+  --color-surface-2: #ebe8e2;
+  --color-ink: #16140f;
+  --color-muted: #5f5a50;
+  --color-honey: #f5a800;
+  --color-honey-text: #8f5400;
+  --color-honey-ink: #16140f;
   --color-lemon: #ffe14a;
   --color-orange: #ff8a1e;
   --color-raspberry: #e0224f;
   --color-alert: #c4122f;
-  --color-line: rgb(29 32 72 / 0.18);
+  --color-line: rgb(22 20 15 / 0.14);
 
   --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --font-text: var(--font-figtree), "Figtree", system-ui, sans-serif;
@@ -60,7 +63,7 @@
   --blur-small: 2px;
 
   /* Šesterokuti s pakiranja kao tanka mreža */
-  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%231d2048' stroke-opacity='.09' stroke-width='1.1'/%3E%3C/svg%3E");
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%2316140f' stroke-opacity='.05' stroke-width='1.1'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -100,8 +103,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.012em;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -193,8 +196,8 @@ button {
 .t-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: 900;
-  font-stretch: 118%;
+  font-weight: 800;
+  font-stretch: 100%;
   letter-spacing: -0.022em;
   line-height: 1.02;
 }
@@ -203,7 +206,7 @@ button {
   font-family: var(--font-display);
   font-size: var(--text-head);
   font-weight: 800;
-  font-stretch: 112%;
+  font-stretch: 100%;
   letter-spacing: -0.018em;
   line-height: 1.08;
 }
@@ -288,7 +291,7 @@ button {
 }
 
 .btn:hover {
-  --btn-bg: #2f3470;
+  --btn-bg: #34302a;
 }
 
 .btn:active {
@@ -297,33 +300,11 @@ button {
 
 .btn-honey {
   --btn-bg: var(--color-honey);
-  --btn-fg: #1d2048;
-  border: 2px solid #1d2048;
-  box-shadow: 0 4px 0 #1d2048;
+  --btn-fg: #16140f;
 }
 
 .btn-honey:hover {
-  --btn-bg: #ffc933;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #1d2048;
-}
-
-.btn-honey:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #1d2048;
-}
-
-.on-ink .btn-honey {
-  border-color: #fff2cf;
-  box-shadow: 0 4px 0 #fff2cf;
-}
-
-.on-ink .btn-honey:hover {
-  box-shadow: 0 6px 0 #fff2cf;
-}
-
-.on-ink .btn-honey:active {
-  box-shadow: 0 1px 0 #fff2cf;
+  --btn-bg: #ffb81f;
 }
 
 .btn-ghost {
@@ -380,14 +361,14 @@ button {
 .theme-dark,
 .on-ink,
 .sticky-buy {
-  --color-ground: #1d2048;
-  --color-surface: #292d63;
-  --color-surface-2: #343a7c;
-  --color-ink: #fff2cf;
-  --color-muted: #c0c3e6;
-  --color-honey-text: #ffc933;
-  --color-line: rgb(255 242 207 / 0.2);
-  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23ffb800' stroke-opacity='.14' stroke-width='1.1'/%3E%3C/svg%3E");
+  --color-ground: #16140f;
+  --color-surface: #221f19;
+  --color-surface-2: #2d2922;
+  --color-ink: #f7f4ee;
+  --color-muted: #bdb6a8;
+  --color-honey-text: #ffbf3a;
+  --color-line: rgb(247 244 238 / 0.16);
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23f5a800' stroke-opacity='.07' stroke-width='1.1'/%3E%3C/svg%3E");
 }
 
 /* Boja malina: ploča s bijelim tekstom */
@@ -405,9 +386,7 @@ button {
 .on-ink {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(60rem 30rem at 85% -10%, rgb(255 184 0 / 0.2), transparent 60%),
-    var(--color-ground);
+  background: var(--color-ground);
   color: var(--color-ink);
 }
 
@@ -432,10 +411,8 @@ button {
 /* Kartica */
 .card {
   position: relative;
-  border: 2px solid var(--color-ink);
   border-radius: var(--radius);
   background: var(--color-surface);
-  box-shadow: 0 6px 0 var(--color-ink);
   overflow: hidden;
 }
 
@@ -453,27 +430,27 @@ button {
 }
 
 .card:hover::before {
-  opacity: 1;
+  opacity: 0;
 }
 
 .field-lemon {
-  background: radial-gradient(circle at 50% 35%, #ffe95a, var(--color-lemon) 60%);
-  color: #1d2048;
+  background: var(--color-lemon);
+  color: #16140f;
 }
 
 .field-orange {
-  background: radial-gradient(circle at 50% 35%, #ffb04d, var(--color-orange) 60%);
-  color: #1d2048;
+  background: var(--color-orange);
+  color: #16140f;
 }
 
 .field-raspberry {
-  background: radial-gradient(circle at 50% 35%, #ef5878, var(--color-raspberry) 62%);
+  background: var(--color-raspberry);
   color: #fff;
 }
 
 .field-honey {
-  background: radial-gradient(circle at 50% 35%, #ffe08a, var(--color-honey) 62%);
-  color: #1d2048;
+  background: var(--color-honey);
+  color: #16140f;
 }
 
 .field-surface {
@@ -505,18 +482,14 @@ button {
   width: min(62vw, 56rem);
   aspect-ratio: 1 / 1.1547;
   transform: translateY(-50%) rotate(8deg);
-  background: var(--color-honey);
+  background: var(--color-ink);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  box-shadow: inset 0 0 0 1px rgb(29 32 72 / 0.2);
 }
 
 @media (max-width: 1023px) {
+  /* na mobitelu bi tamni šesterokut prekrio naslov i tekst */
   .hero::after {
-    top: 38%;
-    right: auto;
-    left: 50%;
-    width: 112vw;
-    transform: translate(-50%, -50%) rotate(8deg);
+    display: none;
   }
 }
 
@@ -635,8 +608,8 @@ button {
   white-space: nowrap;
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  background: #1d2048;
-  color: #fff2cf;
+  background: #16140f;
+  color: #f7f4ee;
   font-size: var(--text-small);
   font-weight: 650;
   opacity: 0;
@@ -773,8 +746,8 @@ button {
 
 .stage-word {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
+  font-weight: 800;
+  font-stretch: 100%;
   font-size: min(34cqw, calc(118cqw / var(--len)));
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -944,7 +917,7 @@ button {
   padding: 0.6rem 0.6rem 0.6rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: rgb(29 32 72 / 0.97);
+  background: rgb(22 20 15 / 0.97);
   color: var(--color-ink);
   box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.85);
   transform: translateY(170%);
@@ -967,6 +940,11 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   display: none;
 }
 
+/* dok je traka kolačića otvorena, gumb „na vrh” se ne prikazuje (isti kut) */
+body:has(.consent-bar) .hive-top {
+  display: none;
+}
+
 /* Poveznice na sportove */
 .sport-pill {
   display: inline-flex;
@@ -979,7 +957,7 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   font-family: var(--font-display);
   font-size: var(--text-lead);
   font-weight: 800;
-  font-stretch: 108%;
+  font-stretch: 100%;
   letter-spacing: -0.01em;
   transition: background-color 250ms ease, color 250ms ease, transform 400ms var(--ease-out-expo), border-color 250ms ease;
 }
@@ -1038,17 +1016,17 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   height: 3.25rem;
   place-items: center;
   margin-top: -1.6rem;
-  border: 2px solid #fff2cf;
+  border: 2px solid #f7f4ee;
   border-radius: 50%;
-  background: rgb(29 32 72 / 0.8);
-  color: #fff2cf;
+  background: rgb(22 20 15 / 0.8);
+  color: #f7f4ee;
   font-size: 1.4rem;
   transition: background-color 150ms ease, color 150ms ease, transform 250ms var(--ease-out-expo);
 }
 
 .gallery-nav:hover {
   background: var(--color-honey);
-  color: #1d2048;
+  color: #16140f;
 }
 
 .gallery-prev {
@@ -1141,7 +1119,7 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   pointer-events: none;
   opacity: 0;
   transition: opacity 400ms ease;
-  filter: drop-shadow(0 6px 5px rgb(29 32 72 / 0.25));
+  filter: drop-shadow(0 6px 5px rgb(22 20 15 / 0.25));
 }
 
 .bee[data-on='1'] {
@@ -1235,13 +1213,13 @@ html.lenis-on {
   margin: auto;
   width: 58%;
   height: 46%;
-  border: 2px solid #1d2048;
+  border: 2px solid #16140f;
   border-radius: 18% / 24%;
-  background: #fff2cf;
-  color: #1d2048;
+  background: #f7f4ee;
+  color: #16140f;
   font-family: var(--font-display);
   font-size: clamp(0.8rem, 2.4vw, 1.25rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.05;
   text-align: center;
 }
@@ -1252,15 +1230,14 @@ html.lenis-on {
   bottom: 10%;
   z-index: 6;
   padding: 0.2rem 0.65rem;
-  border: 2px solid #1d2048;
+  border: 2px solid #16140f;
   border-radius: 999px;
-  background: #fff2cf;
-  color: #1d2048;
+  background: #f7f4ee;
+  color: #16140f;
   font-family: var(--font-display);
   font-size: var(--text-small);
   font-weight: 800;
   line-height: 1.3;
-  box-shadow: 0 3px 0 #1d2048;
 }
 
 /* Okus se promijenio: slika uskoči */
@@ -1294,8 +1271,7 @@ html.lenis-on {
 .flavour-chip[aria-checked='true'],
 .flavour-chip[aria-selected='true'] {
   background: var(--chip, var(--color-honey));
-  box-shadow: 0 4px 0 var(--color-ink);
-  color: var(--chip-ink, #1d2048);
+  color: var(--chip-ink, #16140f);
 }
 
 .flavour-dot {
@@ -1326,7 +1302,7 @@ html.lenis-on {
 
 .step-btn:hover:not(:disabled) {
   background: var(--color-honey);
-  color: #1d2048;
+  color: #16140f;
 }
 
 .step-btn:active:not(:disabled) {
@@ -1349,8 +1325,8 @@ html.lenis-on {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-bottom: 2px solid var(--color-ink);
-  background: var(--color-honey);
+
+  background: var(--color-surface-2);
 }
 
 .pack-card .pack-cover img {
@@ -1365,15 +1341,12 @@ html.lenis-on {
 .sticker {
   display: block;
   padding: 0.9rem 1.25rem;
-  border: 2px solid #1d2048;
   border-radius: 1rem;
-  box-shadow: 0 5px 0 #1d2048;
   transition: transform 400ms var(--ease-out-expo), box-shadow 300ms ease;
 }
 
 .sticker:hover {
-  transform: translateY(-4px) rotate(0.6deg);
-  box-shadow: 0 9px 0 #1d2048;
+  transform: none;
 }
 
 .hive-outline {
@@ -1390,15 +1363,12 @@ html.lenis-on {
 .sticker {
   display: block;
   padding: 0.9rem 1.25rem;
-  border: 2px solid #1d2048;
   border-radius: 1rem;
-  box-shadow: 0 5px 0 #1d2048;
   transition: transform 400ms var(--ease-out-expo), box-shadow 300ms ease;
 }
 
 .sticker:hover {
-  transform: translateY(-4px) rotate(0.6deg);
-  box-shadow: 0 9px 0 #1d2048;
+  transform: none;
 }
 
 .hive-outline {
@@ -1753,13 +1723,12 @@ html {
   .consent-bar {
     position: fixed;
     z-index: 80;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: var(--gutter);
-    max-width: 46rem;
-    margin-inline: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: 23rem;
+    margin-left: auto;
+    border-radius: 1rem;
     box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
     animation: rise 0.7s var(--ease-out-expo) 0.8s both;
   }
