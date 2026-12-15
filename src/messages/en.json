@@ -547,7 +547,8 @@
       "statCarbs": "carbohydrates in a 40 g gel",
       "statIngredientsValue": "3–4",
       "statIngredients": "ingredients, nothing else",
-      "pouchesLabel": "Gel flavours"
+      "pouchesLabel": "Gel flavours",
+      "scroll": "Scroll"
     },
     "ingredients": {
       "title": "Three or four ingredients.",
@@ -679,6 +680,19 @@
       "a5": "We ship from Našice, usually within 1–3 working days of confirming the order.",
       "q6": "Who makes Honey Bee Power?",
       "a6": "P.P.H. APIMAR in Baranów, Poland. Planet Bio in Našice is the distributor for Croatia."
+    },
+    "chapters": {
+      "label": "Chapters",
+      "uvod": "Intro",
+      "sastav": "Ingredients",
+      "poledina": "Label",
+      "proizvodi": "Products",
+      "paketi": "Packs",
+      "sport": "Sport",
+      "oporavak": "Recovery",
+      "prica": "Story",
+      "cijene": "Prices",
+      "pitanja": "FAQ"
     }
   },
   "consent": {

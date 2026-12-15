@@ -547,7 +547,8 @@
       "statCarbs": "Kohlenhydrate im 40-g-Gel",
       "statIngredientsValue": "3–4",
       "statIngredients": "Zutaten, sonst nichts",
-      "pouchesLabel": "Gel-Sorten"
+      "pouchesLabel": "Gel-Sorten",
+      "scroll": "Scrollen"
     },
     "ingredients": {
       "title": "Drei oder vier Zutaten.",
@@ -679,6 +680,19 @@
       "a5": "Wir versenden aus Našice, meist innerhalb von 1–3 Werktagen nach Bestätigung.",
       "q6": "Wer stellt Honey Bee Power her?",
       "a6": "P.P.H. APIMAR aus Baranów in Polen. Planet Bio aus Našice ist der Vertriebspartner für Kroatien."
+    },
+    "chapters": {
+      "label": "Kapitel",
+      "uvod": "Start",
+      "sastav": "Zutaten",
+      "poledina": "Etikett",
+      "proizvodi": "Produkte",
+      "paketi": "Pakete",
+      "sport": "Sport",
+      "oporavak": "Erholung",
+      "prica": "Geschichte",
+      "cijene": "Preise",
+      "pitanja": "Fragen"
     }
   },
   "consent": {

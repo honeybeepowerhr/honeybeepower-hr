@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'public/images/bundles')
 fs.mkdirSync(OUT, { recursive: true })
 
 const NAVY = '#16140f'
-const HONEY = '#ebe8e2'
+const HONEY = '#1a1611'
 const SIZE = 900
 
 // Položaji ćelija u jedinicama širine ćelije (šiljasti vrh, okomiti razmak 0,866).
@@ -136,7 +136,7 @@ for (const [slug, kinds] of Object.entries(BUNDLES)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
   <defs>
     <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="${(w * 0.05).toFixed(1)}" stdDeviation="${(w * 0.04).toFixed(1)}" flood-color="#000" flood-opacity="0.38"/></filter>
-    <pattern id="hexbg" width="56" height="98" patternUnits="userSpaceOnUse"><path d="M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0" fill="none" stroke="${NAVY}" stroke-opacity=".1" stroke-width="1.4"/></pattern>
+    <pattern id="hexbg" width="56" height="98" patternUnits="userSpaceOnUse"><path d="M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0" fill="none" stroke="#f7ab12" stroke-opacity=".08" stroke-width="1.4"/></pattern>
     ${cells.map((c, i) => `<clipPath id="c${i}"><polygon points="${hexPoints(c.x + w * 0.03 + sw / 2, c.y + w * 0.03 + sw / 2, w * 0.94 - sw)}"/></clipPath>`).join('')}
   </defs>
   <rect width="${SIZE}" height="${SIZE}" fill="${HONEY}"/>

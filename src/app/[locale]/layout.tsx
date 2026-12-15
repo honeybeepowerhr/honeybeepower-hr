@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Archivo, Figtree } from 'next/font/google'
+import { Archivo, Figtree, Saira_Condensed } from 'next/font/google'
 import { locales } from '@/features/i18n/config'
 import type { Locale } from '@/types'
 import Header from '@/components/layout/Header'
@@ -21,6 +21,14 @@ const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
   axes: ['wdth'],
   variable: '--font-archivo',
+  display: 'swap',
+})
+
+// Naslovi velikim slovima: Saira Condensed (uski, tehnički rez, po uzoru na Corn Revolution).
+const saira = Saira_Condensed({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700'],
+  variable: '--font-saira',
   display: 'swap',
 })
 
@@ -93,7 +101,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const tFooter = await getTranslations({ locale, namespace: 'footer' })
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${figtree.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${saira.variable} ${figtree.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_INLINE_SCRIPT }} />
       </head>

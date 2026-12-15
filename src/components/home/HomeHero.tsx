@@ -2,128 +2,56 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
-import { getDeclaration } from '@/lib/declarations'
-import { HexFieldLoader } from '@/components/home/HexFieldLoader'
-
-type CellKind = 'cutout' | 'photo'
-
-interface Cell {
-  slug: string
-  type: 'gel' | 'iso' | 'whey'
-  /** položaj u jedinicama širine ćelije (košnica od sedam ćelija) */
-  x: number
-  y: number
-  src: string
-  w: number
-  h: number
-  kind: CellKind
-  field: string
-  /** nagib proizvoda u ćeliji */
-  rot: string
-  /** koliko proizvod strši izvan šesterokuta (postotak visine ćelije) */
-  size: number
-  /** dubina za paralaksu miša */
-  depth: number
-}
+import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
 
 /**
- * Sedam ćelija: gel naranča u sredini, oko njega ostali gelovi, izotonici i whey.
- * Proizvodi s prozirnom pozadinom (gelovi, izotonici) strše preko ruba šesterokuta;
- * whey ima fotografiju s bijelom pozadinom pa stoji unutar ćelije.
- */
-const CELLS: Cell[] = [
-  { slug: 'honey-bee-power-energy-gel-naranca', type: 'gel', x: 1, y: 0.866, src: '/images/products-web/gelnaranca-prednja.webp', w: 795, h: 1600, kind: 'cutout', field: 'field-orange', rot: '-3deg', size: 112, depth: 1.5 },
-  { slug: 'honey-bee-power-energy-gel-malina', type: 'gel', x: 0, y: 0.866, src: '/images/products-web/gelmalina-prednja.webp', w: 778, h: 1600, kind: 'cutout', field: 'field-raspberry', rot: '-11deg', size: 100, depth: 0.9 },
-  { slug: 'honey-bee-power-energy-gel-limun', type: 'gel', x: 2, y: 0.866, src: '/images/products-web/gellimun-prednja.webp', w: 748, h: 1600, kind: 'cutout', field: 'field-lemon', rot: '9deg', size: 100, depth: 0.9 },
-  { slug: 'honey-bee-power-izotonicki-napitak-naranca', type: 'iso', x: 0.5, y: 0, src: '/images/products-web/isonaranca-prednja-v3.webp', w: 946, h: 1370, kind: 'cutout', field: 'field-orange', rot: '-5deg', size: 96, depth: 0.6 },
-  { slug: 'honey-bee-power-whey-protein-ljesnjak-cokolada-700g', type: 'whey', x: 1.5, y: 0, src: '/images/products-web/proteincokolada700g-v3.webp', w: 692, h: 1256, kind: 'cutout', field: '', rot: '4deg', size: 100, depth: 0.5 },
-  { slug: 'honey-bee-power-izotonicki-napitak-limun', type: 'iso', x: 0.5, y: 1.732, src: '/images/products-web/isolimun-prednja-v3.webp', w: 928, h: 1354, kind: 'cutout', field: 'field-lemon', rot: '5deg', size: 96, depth: 0.7 },
-  { slug: 'honey-bee-power-whey-protein-jagoda-slag-700g', type: 'whey', x: 1.5, y: 1.732, src: '/images/products-web/proteinjagodaslag700g-v3.webp', w: 716, h: 1300, kind: 'cutout', field: '', rot: '-4deg', size: 100, depth: 0.8 },
-]
-
-/**
- * Uvod: cijeli asortiman kao košnica. Ćelije lebde, prate miš i svaka vodi na svoj proizvod.
+ * Filmski uvod: tamna pozadina sa sjajem meda, zlatne čestice, vrećica gela u središtu
+ * (izotonik i whey u pozadini) i golemi naslov preko proizvoda. Bez učitavača.
  */
 export async function HomeHero({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'home.hero' })
-  const tp = await getTranslations({ locale, namespace: 'home.products' })
-  const tn = await getTranslations({ locale, namespace: 'nav' })
   const prefix = locale === 'hr' ? '' : `/${locale}`
 
-
   return (
-    <section aria-labelledby="hero-title" className="hero">
-      <HexFieldLoader />
-      <div className="frame grid-12 min-h-[calc(100svh-var(--header-h))] content-center items-center gap-y-8 pb-10 pt-6 lg:gap-y-6 lg:pb-14">
-        <h1
-          id="hero-title"
-          data-hero-title
-          className="t-display col-span-12 text-[length:clamp(2.75rem,0.9rem+7vw,6.6rem)] leading-[1.04] text-center lg:col-span-7 lg:row-start-1 lg:self-end lg:text-left"
-        >
-          <span className="rise block">{t('before')}</span>
-          <span className="rise hero-accent block pb-[0.08em]" style={{ ['--d' as string]: '90ms' }}>
-            {t('after')}
-          </span>
-        </h1>
+    <section aria-labelledby="hero-title" className="hero-cine" id="uvod">
+      <div className="hero-cine-glow" aria-hidden="true" />
+      <HoneyParticlesLoader />
 
-        <div className="order-3 col-span-12 flex flex-col items-center text-center lg:order-none lg:col-span-7 lg:row-start-2 lg:items-start lg:self-start lg:text-left">
-          <p className="rise t-lead max-w-[32ch] text-ink/80" style={{ ['--d' as string]: '200ms' }}>
-            {t('lead')}
-          </p>
-          <div className="rise mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-4 lg:justify-start" style={{ ['--d' as string]: '280ms' }}>
-            <Link href={`${prefix}/proizvodi`} className="btn btn-honey">
-              {t('cta')}
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
-            <Link href="#sport" className="btn btn-ghost">
-              {t('secondary')}
-            </Link>
-          </div>
+      <div className="hero-cine-stage" aria-hidden="true">
+        <Link href={`${prefix}/proizvodi/honey-bee-power-whey-protein-ljesnjak-cokolada-700g`} tabIndex={-1} className="hero-cine-item hero-cine-left">
+          <Image src="/images/products-web/proteincokolada700g-v3.webp" alt="" width={692} height={1256} sizes="22vw" quality={90} priority />
+        </Link>
+        <Link href={`${prefix}/proizvodi/honey-bee-power-izotonicki-napitak-limun`} tabIndex={-1} className="hero-cine-item hero-cine-right">
+          <Image src="/images/products-web/isolimun-prednja-v3.webp" alt="" width={928} height={1354} sizes="22vw" quality={90} priority />
+        </Link>
+        <Link href={`${prefix}/proizvodi/honey-bee-power-energy-gel-naranca`} tabIndex={-1} className="hero-cine-item hero-cine-main">
+          <Image src="/images/products-web/gelnaranca-prednja.webp" alt="" width={795} height={1600} sizes="(min-width: 1024px) 26vw, 50vw" quality={90} priority />
+        </Link>
+      </div>
+
+      <h1 id="hero-title" className="hero-cine-title" data-hero-title>
+        <span className="rise block">{t('before')}</span>{' '}
+        <span className="rise block text-[color:var(--color-honey)]" style={{ ['--d' as string]: '120ms' }}>
+          {t('after')}
+        </span>
+      </h1>
+
+      <div className="hero-cine-foot frame">
+        <p className="rise t-body max-w-[44ch] text-[color:var(--color-muted)]" style={{ ['--d' as string]: '260ms' }}>
+          {t('lead')}
+        </p>
+        <div className="rise flex flex-wrap items-center gap-3" style={{ ['--d' as string]: '340ms' }}>
+          <Link href={`${prefix}/proizvodi`} className="btn btn-honey">
+            {t('cta')}
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="#sport" className="btn btn-ghost">
+            {t('secondary')}
+          </Link>
         </div>
-
-        <div className="order-2 col-span-12 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
-          <ul aria-label={tn('products')} className="hive" data-hive>
-            {CELLS.map((c, n) => {
-              const d = getDeclaration(c.slug)
-              const flavour = d?.flavour[locale] ?? ''
-              const typeLabel = tp(`${c.type}.cta`)
-              const href = `${prefix}/proizvodi/${c.slug}`
-              return (
-                <li key={c.slug} className="hive-cell" style={{ ['--x' as string]: c.x, ['--y' as string]: c.y, ['--i' as string]: n }}>
-                  <div data-depth={c.depth} className="hive-depth">
-                    <Link href={href} aria-label={`${typeLabel}: ${flavour}`} className="hive-link group">
-                      <svg className="hive-outline" viewBox="0 0 100 115.47" aria-hidden="true">
-                        <polygon points="50,1.5 98.5,29.5 98.5,86 50,114 1.5,86 1.5,29.5" fill="none" stroke="#16140f" strokeWidth="3" strokeLinejoin="round" />
-                      </svg>
-                      <span className={`hive-hex ${c.field}`} style={c.field ? undefined : { background: d?.flavourColor }} aria-hidden="true">
-                        {c.kind === 'photo' && (
-                          <Image src={c.src} alt="" fill sizes="(min-width: 1024px) 14vw, 30vw" className="object-contain p-[6%]" priority={n < 3} />
-                        )}
-                      </span>
-                      {c.kind === 'cutout' && (
-                        <Image
-                          src={c.src}
-                          alt=""
-                          width={c.w}
-                          height={c.h}
-                          sizes="(min-width: 1024px) 12vw, 28vw"
-                          priority={n < 3}
-                          quality={90}
-                          className="hive-img"
-                          style={{ ['--r' as string]: c.rot, ['--s' as string]: `${c.size}%` }}
-                        />
-                      )}
-                      <span className="hive-label" aria-hidden="true">
-                        <span className="opacity-70">{typeLabel}</span> {flavour}
-                      </span>
-                    </Link>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-
+        <a href="#sastav" className="hero-cine-scroll" aria-label={t('scroll')}>
+          <span aria-hidden="true">{t('scroll')}</span>
+        </a>
       </div>
     </section>
   )

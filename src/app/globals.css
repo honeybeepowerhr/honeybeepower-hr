@@ -11,21 +11,21 @@
  */
 
 @theme {
-  --color-ground: #f6f5f2;
-  --color-surface: #ffffff;
-  --color-surface-2: #ebe8e2;
-  --color-ink: #16140f;
-  --color-muted: #5f5a50;
-  --color-honey: #f5a800;
-  --color-honey-text: #8f5400;
-  --color-honey-ink: #16140f;
+  --color-ground: #0d0b08;
+  --color-surface: #1a1611;
+  --color-surface-2: #241f18;
+  --color-ink: #f4efe6;
+  --color-muted: #b3aa9a;
+  --color-honey: #f7ab12;
+  --color-honey-text: #ffbd3d;
+  --color-honey-ink: #120f0a;
   --color-lemon: #ffe14a;
   --color-orange: #ff8a1e;
   --color-raspberry: #e0224f;
   --color-alert: #c4122f;
-  --color-line: rgb(22 20 15 / 0.14);
+  --color-line: rgb(244 239 230 / 0.14);
 
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-saira), "Saira Condensed", var(--font-archivo), system-ui, sans-serif;
   --font-text: var(--font-figtree), "Figtree", system-ui, sans-serif;
 
   --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -63,8 +63,8 @@
   --blur-small: 2px;
 
   /* Šesterokuti s pakiranja kao tanka mreža */
-  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%2316140f' stroke-opacity='.05' stroke-width='1.1'/%3E%3C/svg%3E");
-  color-scheme: light;
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23f7ab12' stroke-opacity='.05' stroke-width='1.1'/%3E%3C/svg%3E");
+  color-scheme: dark;
 }
 
 @layer base {
@@ -102,7 +102,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 800;
+  text-transform: uppercase;
+  font-weight: 700;
   font-stretch: 100%;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -196,19 +197,21 @@ button {
 .t-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 100%;
-  letter-spacing: -0.022em;
-  line-height: 1.02;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .t-head {
   font-family: var(--font-display);
   font-size: var(--text-head);
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: 100%;
-  letter-spacing: -0.018em;
-  line-height: 1.08;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
 }
 
 .t-lead {
@@ -291,7 +294,7 @@ button {
 }
 
 .btn:hover {
-  --btn-bg: #34302a;
+  --btn-bg: #ffffff;
 }
 
 .btn:active {
@@ -300,11 +303,11 @@ button {
 
 .btn-honey {
   --btn-bg: var(--color-honey);
-  --btn-fg: #16140f;
+  --btn-fg: #120f0a;
 }
 
 .btn-honey:hover {
-  --btn-bg: #ffb81f;
+  --btn-bg: #ffc34a;
 }
 
 .btn-ghost {
@@ -361,13 +364,13 @@ button {
 .theme-dark,
 .on-ink,
 .sticky-buy {
-  --color-ground: #16140f;
-  --color-surface: #221f19;
-  --color-surface-2: #2d2922;
-  --color-ink: #f7f4ee;
-  --color-muted: #bdb6a8;
-  --color-honey-text: #ffbf3a;
-  --color-line: rgb(247 244 238 / 0.16);
+  --color-ground: #15110c;
+  --color-surface: #211b14;
+  --color-surface-2: #2c251b;
+  --color-ink: #f4efe6;
+  --color-muted: #b3aa9a;
+  --color-honey-text: #ffbd3d;
+  --color-line: rgb(244 239 230 / 0.14);
   --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23f5a800' stroke-opacity='.07' stroke-width='1.1'/%3E%3C/svg%3E");
 }
 
@@ -1725,4 +1728,268 @@ html {
     box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
     animation: rise 0.7s var(--ease-out-expo) 0.8s both;
   }
+}
+
+
+/* ─── Filmski uvod (smjer „Košnica u noći”, 15. 12. 2026., po uzoru na Corn Revolution) ─── */
+
+.hero-cine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--color-ground);
+}
+
+/* sjaj meda iza proizvoda (jedini dopušteni prijelaz boje: svjetlo, ne ukras na plohi) */
+.hero-cine-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(42rem 34rem at 50% 46%, rgb(247 171 18 / 0.34), transparent 70%),
+    radial-gradient(70rem 40rem at 50% 110%, rgb(196 92 8 / 0.28), transparent 70%);
+}
+
+.hero-cine-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-cine-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+}
+
+.hero-cine-item img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.65));
+}
+
+.hero-cine-main {
+  width: min(24vw, 21rem);
+  translate: -50% -52%;
+  rotate: -6deg;
+  animation: cine-float 7s ease-in-out infinite;
+}
+
+.hero-cine-left,
+.hero-cine-right {
+  width: min(17vw, 15rem);
+  opacity: 0.55;
+}
+
+.hero-cine-left {
+  translate: calc(-50% - min(24vw, 22rem)) -38%;
+  rotate: -12deg;
+  animation: cine-float 9s ease-in-out -2s infinite;
+}
+
+.hero-cine-right {
+  translate: calc(-50% + min(24vw, 22rem)) -40%;
+  rotate: 10deg;
+  animation: cine-float 8s ease-in-out -4s infinite;
+}
+
+@keyframes cine-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.hero-cine-title {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  margin: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 1rem + 11.5vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: rgb(244 239 230 / 0.94);
+  text-shadow: 0 10px 60px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-cine-title span {
+    display: inline;
+  }
+}
+
+.hero-cine-foot {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 2.25rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-cine-scroll {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(244 239 230 / 0.35);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.hero-cine-scroll:hover {
+  color: var(--color-honey);
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+}
+
+@media (max-width: 1023px) {
+  .hero-cine {
+    grid-template-rows: auto 1fr auto;
+  }
+  .hero-cine-title {
+    grid-row: 1;
+    padding-top: 2rem;
+  }
+  .hero-cine-stage {
+    position: relative;
+    grid-row: 2;
+    min-height: 52svh;
+  }
+  .hero-cine-main {
+    width: min(42vw, 15rem);
+  }
+  .hero-cine-left,
+  .hero-cine-right {
+    width: min(30vw, 11rem);
+  }
+  .hero-cine-left {
+    translate: calc(-50% - 34vw) -42%;
+  }
+  .hero-cine-right {
+    translate: calc(-50% + 34vw) -44%;
+  }
+  .hero-cine-foot {
+    grid-row: 3;
+  }
+  .hero-cine-scroll {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cine-item {
+    animation: none;
+  }
+}
+
+/* Kazalo poglavlja uz desni rub */
+.chapter-nav {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  z-index: 30;
+  translate: 0 -50%;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .chapter-nav {
+    display: block;
+  }
+}
+
+.chapter-nav ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.chapter-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity var(--duration-fast) ease, translate var(--duration-fast) var(--ease-smooth-out);
+}
+
+.chapter-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(244 239 230 / 0.45);
+  transition: background var(--duration-fast) ease;
+}
+
+.chapter-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+  scale: 0;
+  transition: scale var(--duration-medium) var(--ease-smooth-out);
+}
+
+.chapter-nav a[aria-current] .chapter-name,
+.chapter-nav a:hover .chapter-name {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.chapter-nav a[aria-current] .chapter-dot {
+  background: var(--color-honey);
+}
+
+.chapter-nav a[aria-current] .chapter-dot::after {
+  scale: 1;
+}
+
+/* Svijetlo zaglavlje: tamnoplavi logo ostaje u izvornim bojama (odluka vlasnika, 15. 12. 2026.) */
+.header-light {
+  --color-ground: #f6f3ec;
+  --color-surface: #ffffff;
+  --color-surface-2: #ebe6dc;
+  --color-ink: #16140f;
+  --color-muted: #5f5a50;
+  --color-honey-text: #8f5400;
+  --color-line: rgb(22 20 15 / 0.14);
+  color: var(--color-ink);
+  color-scheme: light;
+}
+
+.header-light .btn:not(.btn-honey) {
+  --btn-bg: #16140f;
+  --btn-fg: #f6f3ec;
 }

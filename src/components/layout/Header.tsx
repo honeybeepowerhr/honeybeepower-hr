@@ -98,8 +98,8 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-          scrolled || menuOpen ? 'border-[color:var(--color-line)] bg-ground' : 'border-transparent bg-ground/60'
+        className={`header-light sticky top-0 z-40 border-b bg-ground transition-[border-color,box-shadow] duration-300 ${
+          scrolled || menuOpen ? 'border-[color:var(--color-line)] shadow-[0_8px_30px_rgb(0_0_0/0.25)]' : 'border-transparent'
         }`}
       >
         <div className={`frame flex items-center gap-2 sm:gap-4 transition-[height] duration-300 ${scrolled ? 'h-[3.75rem]' : 'h-[var(--header-h)]'}`}>

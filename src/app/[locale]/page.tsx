@@ -17,6 +17,7 @@ import { ClubsCta } from '@/components/home/ClubsCta'
 import { RecoveryCalculator } from '@/components/site/RecoveryCalculator'
 import { FaqList } from '@/components/site/FaqList'
 import { SectionMotion } from '@/components/site/SectionMotion'
+import ChapterNav from '@/components/home/ChapterNav'
 
 export const revalidate = 3600
 
@@ -102,6 +103,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd schema={faqSchema} />
       <SectionMotion />
 
+      <ChapterNav
+        label={t('chapters.label')}
+        chapters={(['uvod', 'sastav', 'poledina', 'proizvodi', 'paketi', 'sport', 'oporavak', 'prica', 'cijene', 'pitanja'] as const).map((id) => ({ id, name: t(`chapters.${id}`) }))}
+      />
       <HomeHero locale={locale} />
       <IngredientsSection locale={locale} />
       <BackLabelShowcase
@@ -123,7 +128,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <TrackGallery locale={locale} />
       <PriceListSection locale={locale} />
       <ClubsCta locale={locale} />
-      <section className="frame section" aria-labelledby="pitanja-title">
+      <section className="frame section" aria-labelledby="pitanja-title" id="pitanja">
         <FaqList id="pitanja-title" title={t('faq.title')} items={faq} />
       </section>
     </>

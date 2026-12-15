@@ -547,7 +547,8 @@
       "statCarbs": "ogljikovih hidratov v gelu 40 g",
       "statIngredientsValue": "3–4",
       "statIngredients": "sestavine, nič drugega",
-      "pouchesLabel": "Okusi gela"
+      "pouchesLabel": "Okusi gela",
+      "scroll": "Podrsaj"
     },
     "ingredients": {
       "title": "Tri ali štiri sestavine.",
@@ -679,6 +680,19 @@
       "a5": "Pošiljamo iz Našic, običajno v 1–3 delovnih dneh po potrditvi naročila.",
       "q6": "Kdo izdeluje Honey Bee Power?",
       "a6": "P.P.H. APIMAR iz Baranówa na Poljskem. Planet Bio iz Našic je distributer za Hrvaško."
+    },
+    "chapters": {
+      "label": "Poglavja",
+      "uvod": "Uvod",
+      "sastav": "Sestava",
+      "poledina": "Hrbtna stran",
+      "proizvodi": "Izdelki",
+      "paketi": "Paketi",
+      "sport": "Šport",
+      "oporavak": "Regeneracija",
+      "prica": "Zgodba",
+      "cijene": "Cene",
+      "pitanja": "Vprašanja"
     }
   },
   "consent": {

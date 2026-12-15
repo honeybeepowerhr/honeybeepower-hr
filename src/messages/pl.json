@@ -546,7 +546,8 @@
       "statCarbs": "węglowodanów w żelu 40 g",
       "statIngredientsValue": "3–4",
       "statIngredients": "składniki, nic więcej",
-      "pouchesLabel": "Smaki żelu"
+      "pouchesLabel": "Smaki żelu",
+      "scroll": "Przewiń"
     },
     "ingredients": {
       "title": "Trzy lub cztery składniki.",
@@ -678,6 +679,19 @@
       "a5": "Wysyłamy z Našic, zwykle w ciągu 1–3 dni roboczych od potwierdzenia zamówienia.",
       "q6": "Kto produkuje Honey Bee Power?",
       "a6": "P.P.H. APIMAR z Baranowa w Polsce. Planet Bio z Našic jest dystrybutorem w Chorwacji."
+    },
+    "chapters": {
+      "label": "Rozdziały",
+      "uvod": "Start",
+      "sastav": "Skład",
+      "poledina": "Etykieta",
+      "proizvodi": "Produkty",
+      "paketi": "Zestawy",
+      "sport": "Sport",
+      "oporavak": "Regeneracja",
+      "prica": "Historia",
+      "cijene": "Ceny",
+      "pitanja": "Pytania"
     }
   },
   "consent": {
