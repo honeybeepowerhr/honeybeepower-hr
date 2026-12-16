@@ -46,10 +46,12 @@ export function HolidayGarland() {
           </filter>
         </defs>
 
-        {/* vrpca: tamnija sjena + medena nit */}
-        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="4" transform="translate(0 2)" />
-        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#b9831f" strokeWidth="2.2" />
-        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#ffd27a" strokeOpacity="0.55" strokeWidth="0.8" strokeDasharray="2 5" />
+        {/* jelova grana: sjena, gusto zelje u tri sloja iglica, zlatna nit po sredini */}
+        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#000" strokeOpacity="0.4" strokeWidth="14" transform="translate(0 3)" />
+        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#14432b" strokeWidth="13" strokeLinecap="round" />
+        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#1f5c3b" strokeWidth="10" strokeDasharray="1.5 3" />
+        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#2e7a4f" strokeWidth="6" strokeDasharray="1 4" strokeDashoffset="2" />
+        <path d={`M0,${TOP} ${path}`} fill="none" stroke="#d9a63a" strokeOpacity="0.9" strokeWidth="1.2" strokeDasharray="10 6" />
 
         {/* lampice */}
         {lights.map((p, i) => (
