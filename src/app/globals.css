@@ -2422,12 +2422,10 @@ header.sticky {
 
 .holiday .holiday-page-deco {
   display: block;
-  position: absolute;
-  top: var(--header-h);
-  left: 0;
-  right: 0;
-  height: 0;
+  position: relative;
   z-index: 30;
+  height: clamp(4.75rem, 7vw, 6rem);
+  margin-bottom: -1rem;
   pointer-events: none;
 }
 
@@ -2436,29 +2434,32 @@ header.sticky {
   display: none;
 }
 
-/* na podstranicama samo dvije male kuglice uz same rubove, izvan teksta */
-.holiday-page-deco .holiday-bauble {
-  scale: 0.55;
+.holiday-garland {
+  height: 100%;
 }
 
-.holiday-page-deco .holiday-bauble:nth-child(2),
-.holiday-page-deco .holiday-bauble:nth-child(3),
-.holiday-page-deco .holiday-bauble:nth-child(5) {
-  display: none;
+.hg-bauble {
+  animation: hg-sway 4.6s ease-in-out infinite;
 }
 
-.holiday-page-deco .holiday-bauble:nth-child(1) {
-  left: 1.1% !important;
+.hg-light {
+  animation: hg-twinkle 2.4s ease-in-out infinite;
 }
 
-.holiday-page-deco .holiday-bauble:nth-child(4) {
-  left: 98.6% !important;
+@keyframes hg-sway {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
 }
 
-@media (max-width: 1279px) {
-  .holiday .holiday-page-deco {
-    display: none;
-  }
+@keyframes hg-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* topli medeni sjaj na vrhu svake podstranice */
+.holiday body:not(:has(.hero-cine)) #main-content {
+  background:
+    radial-gradient(70rem 26rem at 50% 0%, rgb(247 171 18 / 0.13), transparent 70%) no-repeat;
 }
 
 .holiday-footer-greeting {
