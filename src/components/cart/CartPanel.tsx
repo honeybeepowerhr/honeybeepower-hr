@@ -62,6 +62,7 @@ export function CartPanel() {
                   </p>
                   {items.some((i) => i.unitPrice === 0) && <p className="t-small">{t('partialSubtotal')}</p>}
                   <p className="t-small">{t('inquiryHint')}</p>
+                  <p className="holiday-only t-small rounded-xl bg-[color:var(--color-honey)]/10 px-3 py-2 text-[color:var(--color-honey-text)]">{t('holidayHint')}</p>
                   <div className="grid gap-2">
                     <button type="button" onClick={() => setChannel('whatsapp')} className="btn btn-honey">
                       {t('whatsappBtn')}

@@ -1,31 +1,34 @@
 @import "tailwindcss";
 
 /*
- * Honey Bee Power, redizajn 2026, drugi smjer: „Noćni med”.
+ * Honey Bee Power, redizajn 2026, treći smjer (15. 12. 2026.): „Med i ugljen”.
+ * Topla bijela podloga, gotovo crna slova i tamne plohe, med samo kao naglasak,
+ * boje okusa s pakiranja. Ravni gumbi i kartice bez crtanih sjena i prijelaza boja.
+ * Prethodni smjer: „Noćni med”.
  * Topla crna podloga, krem tekst, jedan naglasak (jantar meda) i boje okusa
  * s pakiranja (limun, naranča, malina). Motiv šesterokuta uzet je s vrećice.
  * Naslovi: Archivo (široka, teška), tekst: Figtree. Sve boje idu kroz tokene.
  */
 
 @theme {
-  --color-ground: #fff2cf;
-  --color-surface: #ffffff;
-  --color-surface-2: #ffe49a;
-  --color-ink: #1d2048;
-  --color-muted: #5b5e82;
-  --color-honey: #ffb800;
-  --color-honey-text: #a35200;
-  --color-honey-ink: #1d2048;
+  --color-ground: #0d0b08;
+  --color-surface: #1a1611;
+  --color-surface-2: #241f18;
+  --color-ink: #f4efe6;
+  --color-muted: #d3cabb;
+  --color-honey: #f7ab12;
+  --color-honey-text: #ffbd3d;
+  --color-honey-ink: #120f0a;
   --color-lemon: #ffe14a;
   --color-orange: #ff8a1e;
   --color-raspberry: #e0224f;
   --color-alert: #c4122f;
-  --color-line: rgb(29 32 72 / 0.18);
+  --color-line: rgb(244 239 230 / 0.14);
 
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-saira), "Saira Condensed", var(--font-archivo), system-ui, sans-serif;
   --font-text: var(--font-figtree), "Figtree", system-ui, sans-serif;
 
-  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-small: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
   --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --text-lead: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
   --text-sub: clamp(1.6rem, 1.1rem + 1.7vw, 2.9rem);
@@ -60,8 +63,8 @@
   --blur-small: 2px;
 
   /* Šesterokuti s pakiranja kao tanka mreža */
-  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%231d2048' stroke-opacity='.09' stroke-width='1.1'/%3E%3C/svg%3E");
-  color-scheme: light;
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23f7ab12' stroke-opacity='.05' stroke-width='1.1'/%3E%3C/svg%3E");
+  color-scheme: dark;
 }
 
 @layer base {
@@ -99,9 +102,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -193,19 +197,21 @@ button {
 .t-display {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: 900;
-  font-stretch: 118%;
-  letter-spacing: -0.022em;
-  line-height: 1.02;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .t-head {
   font-family: var(--font-display);
   font-size: var(--text-head);
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.018em;
-  line-height: 1.08;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-transform: uppercase;
 }
 
 .t-lead {
@@ -267,7 +273,7 @@ button {
   justify-content: center;
   gap: 0.6em;
   min-height: 3.5rem;
-  padding: 0 1.75rem;
+  padding: 0 1.85rem;
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-text);
@@ -288,7 +294,7 @@ button {
 }
 
 .btn:hover {
-  --btn-bg: #2f3470;
+  --btn-bg: #ffffff;
 }
 
 .btn:active {
@@ -297,44 +303,37 @@ button {
 
 .btn-honey {
   --btn-bg: var(--color-honey);
-  --btn-fg: #1d2048;
-  border: 2px solid #1d2048;
-  box-shadow: 0 4px 0 #1d2048;
+  --btn-fg: #120f0a;
+  box-shadow: 0 10px 30px -8px rgb(247 171 18 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 .btn-honey:hover {
-  --btn-bg: #ffc933;
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 #1d2048;
+  box-shadow: 0 16px 40px -10px rgb(247 171 18 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.4);
 }
 
-.btn-honey:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #1d2048;
+.btn-lg {
+  min-height: 3.875rem;
+  padding: 0 2.1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
 }
 
-.on-ink .btn-honey {
-  border-color: #fff2cf;
-  box-shadow: 0 4px 0 #fff2cf;
-}
-
-.on-ink .btn-honey:hover {
-  box-shadow: 0 6px 0 #fff2cf;
-}
-
-.on-ink .btn-honey:active {
-  box-shadow: 0 1px 0 #fff2cf;
+.btn-honey:hover {
+  --btn-bg: #ffc34a;
 }
 
 .btn-ghost {
-  --btn-bg: transparent;
-  --btn-fg: currentColor;
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  --btn-bg: rgb(244 239 230 / 0.06);
+  --btn-fg: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px rgb(244 239 230 / 0.5);
+  backdrop-filter: blur(6px);
 }
 
 .btn-ghost:hover {
-  --btn-bg: var(--color-ink);
-  --btn-fg: var(--color-ground);
+  --btn-bg: rgb(247 171 18 / 0.12);
+  --btn-fg: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
 }
 
 .on-honey .btn {
@@ -380,14 +379,14 @@ button {
 .theme-dark,
 .on-ink,
 .sticky-buy {
-  --color-ground: #1d2048;
-  --color-surface: #292d63;
-  --color-surface-2: #343a7c;
-  --color-ink: #fff2cf;
-  --color-muted: #c0c3e6;
-  --color-honey-text: #ffc933;
-  --color-line: rgb(255 242 207 / 0.2);
-  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23ffb800' stroke-opacity='.14' stroke-width='1.1'/%3E%3C/svg%3E");
+  --color-ground: #15110c;
+  --color-surface: #211b14;
+  --color-surface-2: #2c251b;
+  --color-ink: #f4efe6;
+  --color-muted: #d3cabb;
+  --color-honey-text: #ffbd3d;
+  --color-line: rgb(244 239 230 / 0.14);
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0' fill='none' stroke='%23f5a800' stroke-opacity='.07' stroke-width='1.1'/%3E%3C/svg%3E");
 }
 
 /* Boja malina: ploča s bijelim tekstom */
@@ -405,9 +404,7 @@ button {
 .on-ink {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(60rem 30rem at 85% -10%, rgb(255 184 0 / 0.2), transparent 60%),
-    var(--color-ground);
+  background: var(--color-ground);
   color: var(--color-ink);
 }
 
@@ -432,10 +429,8 @@ button {
 /* Kartica */
 .card {
   position: relative;
-  border: 2px solid var(--color-ink);
   border-radius: var(--radius);
   background: var(--color-surface);
-  box-shadow: 0 6px 0 var(--color-ink);
   overflow: hidden;
 }
 
@@ -453,27 +448,27 @@ button {
 }
 
 .card:hover::before {
-  opacity: 1;
+  opacity: 0;
 }
 
 .field-lemon {
-  background: radial-gradient(circle at 50% 35%, #ffe95a, var(--color-lemon) 60%);
-  color: #1d2048;
+  background: var(--color-lemon);
+  color: #16140f;
 }
 
 .field-orange {
-  background: radial-gradient(circle at 50% 35%, #ffb04d, var(--color-orange) 60%);
-  color: #1d2048;
+  background: var(--color-orange);
+  color: #16140f;
 }
 
 .field-raspberry {
-  background: radial-gradient(circle at 50% 35%, #ef5878, var(--color-raspberry) 62%);
+  background: var(--color-raspberry);
   color: #fff;
 }
 
 .field-honey {
-  background: radial-gradient(circle at 50% 35%, #ffe08a, var(--color-honey) 62%);
-  color: #1d2048;
+  background: var(--color-honey);
+  color: #16140f;
 }
 
 .field-surface {
@@ -505,18 +500,14 @@ button {
   width: min(62vw, 56rem);
   aspect-ratio: 1 / 1.1547;
   transform: translateY(-50%) rotate(8deg);
-  background: var(--color-honey);
+  background: var(--color-ink);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  box-shadow: inset 0 0 0 1px rgb(29 32 72 / 0.2);
 }
 
 @media (max-width: 1023px) {
+  /* na mobitelu bi tamni šesterokut prekrio naslov i tekst */
   .hero::after {
-    top: 38%;
-    right: auto;
-    left: 50%;
-    width: 112vw;
-    transform: translate(-50%, -50%) rotate(8deg);
+    display: none;
   }
 }
 
@@ -635,8 +626,8 @@ button {
   white-space: nowrap;
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  background: #1d2048;
-  color: #fff2cf;
+  background: #16140f;
+  color: #f7f4ee;
   font-size: var(--text-small);
   font-weight: 650;
   opacity: 0;
@@ -655,12 +646,6 @@ button {
 .hive-link:focus-visible .hive-label {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hive-link {
-    animation: none;
-  }
 }
 
 .pouch-link:hover .pouch {
@@ -773,8 +758,8 @@ button {
 
 .stage-word {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
+  font-weight: 800;
+  font-stretch: 100%;
   font-size: min(34cqw, calc(118cqw / var(--len)));
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -855,37 +840,14 @@ button {
   50% { transform: translateY(-0.9rem) rotate(0.8deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stage-float,
-  .stage-floathex {
-    animation: none;
-  }
-}
-
-/* Zlatni sjaj preko velike brojke */
+/* Velika brojka: puna boja (zlatni sjaj preko slova uklonjen 15. 12. 2026.) */
 .foil-text {
-  background-image: linear-gradient(100deg, var(--color-ink) 0%, var(--color-ink) 38%, var(--color-honey) 50%, var(--color-ink) 62%, var(--color-ink) 100%);
-  background-size: 250% 100%;
-  background-position: 120% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: foil 5.5s ease-in-out 1.2s infinite;
+  color: var(--color-ink);
 }
 
 @keyframes foil {
   0% { background-position: 120% 0; }
   45%, 100% { background-position: -20% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .foil-text {
-    animation: none;
-    background-image: none;
-    color: var(--color-ink);
-    -webkit-text-fill-color: currentColor;
-  }
 }
 
 /* Povećalo na deklaraciji i prikaz u punoj veličini */
@@ -944,7 +906,7 @@ button {
   padding: 0.6rem 0.6rem 0.6rem 0.7rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
-  background: rgb(29 32 72 / 0.97);
+  background: rgb(22 20 15 / 0.97);
   color: var(--color-ink);
   box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.85);
   transform: translateY(170%);
@@ -967,6 +929,11 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   display: none;
 }
 
+/* dok je traka kolačića otvorena, gumb „na vrh” se ne prikazuje (isti kut) */
+body:has(.consent-bar) .hive-top {
+  display: none;
+}
+
 /* Poveznice na sportove */
 .sport-pill {
   display: inline-flex;
@@ -979,7 +946,7 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   font-family: var(--font-display);
   font-size: var(--text-lead);
   font-weight: 800;
-  font-stretch: 108%;
+  font-stretch: 100%;
   letter-spacing: -0.01em;
   transition: background-color 250ms ease, color 250ms ease, transform 400ms var(--ease-out-expo), border-color 250ms ease;
 }
@@ -1038,17 +1005,17 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
   height: 3.25rem;
   place-items: center;
   margin-top: -1.6rem;
-  border: 2px solid #fff2cf;
+  border: 2px solid #f7f4ee;
   border-radius: 50%;
-  background: rgb(29 32 72 / 0.8);
-  color: #fff2cf;
+  background: rgb(22 20 15 / 0.8);
+  color: #f7f4ee;
   font-size: 1.4rem;
   transition: background-color 150ms ease, color 150ms ease, transform 250ms var(--ease-out-expo);
 }
 
 .gallery-nav:hover {
   background: var(--color-honey);
-  color: #1d2048;
+  color: #16140f;
 }
 
 .gallery-prev {
@@ -1130,38 +1097,10 @@ body:has(.sticky-buy[data-show='1']) .hive-top {
 }
 
 /* Pčelica koja lebdi za pokazivačem */
-.bee {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 35;
-  width: 38px;
-  height: 32px;
-  margin: -16px 0 0 -19px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  filter: drop-shadow(0 6px 5px rgb(29 32 72 / 0.25));
-}
 
-.bee[data-on='1'] {
-  opacity: 1;
-}
 
-.bee-wing {
-  transform-box: fill-box;
-  transform-origin: 70% 90%;
-  animation: bee-flap 0.11s linear infinite alternate;
-}
 
-.bee-wing:nth-of-type(2) {
-  animation-delay: -0.05s;
-}
 
-@keyframes bee-flap {
-  from { transform: rotate(0deg) scaleY(1); }
-  to { transform: rotate(-12deg) scaleY(0.4); }
-}
 
 /* Svjetlo koje prati miš */
 .cursor-glow {
@@ -1226,21 +1165,40 @@ html.lenis-on {
   animation-delay: calc(var(--i) * 70ms);
 }
 
+.bvis-tub {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  z-index: 5;
+  margin: auto;
+  width: 58%;
+  height: 46%;
+  border: 2px solid #16140f;
+  border-radius: 18% / 24%;
+  background: #f7f4ee;
+  color: #16140f;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2.4vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+}
+
 .bvis-badge {
   position: absolute;
   right: 4%;
   bottom: 10%;
   z-index: 6;
   padding: 0.2rem 0.65rem;
-  border: 2px solid #1d2048;
+  border: 2px solid #16140f;
   border-radius: 999px;
-  background: #fff2cf;
-  color: #1d2048;
+  background: #f7f4ee;
+  color: #16140f;
   font-family: var(--font-display);
   font-size: var(--text-small);
   font-weight: 800;
   line-height: 1.3;
-  box-shadow: 0 3px 0 #1d2048;
 }
 
 /* Okus se promijenio: slika uskoči */
@@ -1274,8 +1232,7 @@ html.lenis-on {
 .flavour-chip[aria-checked='true'],
 .flavour-chip[aria-selected='true'] {
   background: var(--chip, var(--color-honey));
-  box-shadow: 0 4px 0 var(--color-ink);
-  color: var(--chip-ink, #1d2048);
+  color: var(--chip-ink, #16140f);
 }
 
 .flavour-dot {
@@ -1306,7 +1263,7 @@ html.lenis-on {
 
 .step-btn:hover:not(:disabled) {
   background: var(--color-honey);
-  color: #1d2048;
+  color: #16140f;
 }
 
 .step-btn:active:not(:disabled) {
@@ -1329,8 +1286,8 @@ html.lenis-on {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-bottom: 2px solid var(--color-ink);
-  background: var(--color-honey);
+
+  background: var(--color-surface-2);
 }
 
 .pack-card .pack-cover img {
@@ -1345,15 +1302,12 @@ html.lenis-on {
 .sticker {
   display: block;
   padding: 0.9rem 1.25rem;
-  border: 2px solid #1d2048;
   border-radius: 1rem;
-  box-shadow: 0 5px 0 #1d2048;
   transition: transform 400ms var(--ease-out-expo), box-shadow 300ms ease;
 }
 
 .sticker:hover {
-  transform: translateY(-4px) rotate(0.6deg);
-  box-shadow: 0 9px 0 #1d2048;
+  transform: none;
 }
 
 .hive-outline {
@@ -1370,15 +1324,12 @@ html.lenis-on {
 .sticker {
   display: block;
   padding: 0.9rem 1.25rem;
-  border: 2px solid #1d2048;
   border-radius: 1rem;
-  box-shadow: 0 5px 0 #1d2048;
   transition: transform 400ms var(--ease-out-expo), box-shadow 300ms ease;
 }
 
 .sticker:hover {
-  transform: translateY(-4px) rotate(0.6deg);
-  box-shadow: 0 9px 0 #1d2048;
+  transform: none;
 }
 
 .hive-outline {
@@ -1404,12 +1355,6 @@ html.lenis-on {
 
 .ticker:hover {
   animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker {
-    animation: none;
-  }
 }
 
 /* ─── Česta pitanja ──────────────────────────────────────────────────── */
@@ -1454,16 +1399,6 @@ html.lenis-on {
 }
 
 /* ─── Ulazak elemenata (GSAP postavlja početno stanje; bez JS sve je vidljivo) */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 
 /* ─── Raspon (range) za kalkulator ───────────────────────────────────── */
 
@@ -1733,14 +1668,917 @@ html {
   .consent-bar {
     position: fixed;
     z-index: 80;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: var(--gutter);
-    max-width: 46rem;
-    margin-inline: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: 23rem;
+    margin-left: auto;
+    border-radius: 1rem;
     box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
     animation: rise 0.7s var(--ease-out-expo) 0.8s both;
   }
+}
+
+/* ─── Filmski uvod (smjer „Košnica u noći”, 15. 12. 2026., po uzoru na Corn Revolution) ─── */
+
+.hero-cine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--color-ground);
+}
+
+/* sjaj meda iza proizvoda (jedini dopušteni prijelaz boje: svjetlo, ne ukras na plohi) */
+.hero-cine-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  /* zatamnjenje fotografije: tamniji rubovi i dno, malo svjetla iza proizvoda */
+  background:
+    radial-gradient(60% 55% at 50% 52%, rgb(13 11 8 / 0.25), rgb(13 11 8 / 0.78) 70%, rgb(13 11 8 / 0.92)),
+    linear-gradient(to bottom, rgb(13 11 8 / 0.55), rgb(13 11 8 / 0.15) 30%, rgb(13 11 8 / 0.6) 62%, #0d0b08 96%);
+}
+
+.hero-cine-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-cine-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+}
+
+.hero-cine-depth {
+  display: block;
+}
+
+.hero-cine-item img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.65));
+}
+
+.hero-cine-main {
+  width: min(24vw, 21rem);
+  translate: -50% -44%;
+  rotate: -6deg;
+  animation: cine-float 7s ease-in-out infinite;
+}
+
+.hero-cine-left,
+.hero-cine-right {
+  width: min(17vw, 15rem);
+}
+
+.hero-cine-left img,
+.hero-cine-right img {
+  opacity: 0.55;
+}
+
+.hero-cine-left {
+  translate: calc(-50% - min(24vw, 22rem)) -38%;
+  rotate: -12deg;
+  animation: cine-float 9s ease-in-out -2s infinite;
+}
+
+.hero-cine-right {
+  translate: calc(-50% + min(24vw, 22rem)) -40%;
+  rotate: 10deg;
+  animation: cine-float 8s ease-in-out -4s infinite;
+}
+
+@keyframes cine-float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -14px; }
+}
+
+/* ulazak proizvoda u uvodu: izranjaju iz tame (na omotaču, da GSAP može mijenjati sliku pri skrolanju) */
+.hero-cine-main { animation: cine-in 1.6s var(--ease-out-expo) both, cine-float 7s ease-in-out 1.6s infinite; }
+.hero-cine-left { animation: cine-in 1.6s var(--ease-out-expo) 0.25s both, cine-float 9s ease-in-out -2s infinite; }
+.hero-cine-right { animation: cine-in 1.6s var(--ease-out-expo) 0.4s both, cine-float 8s ease-in-out -4s infinite; }
+
+@keyframes cine-in {
+  from { opacity: 0; filter: blur(14px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* Prijelaz između stranica */
+header.sticky {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.45s var(--ease-out-expo) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.75s var(--ease-out-expo) both;
+}
+
+@keyframes vt-out {
+  to { opacity: 0; transform: scale(0.97) translateY(-2%); filter: blur(4px); }
+}
+
+@keyframes vt-in {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(6%); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+
+.hero-cine-title {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  margin: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 1rem + 11.5vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: rgb(244 239 230 / 0.94);
+  text-shadow: 0 10px 60px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-cine-title span {
+    display: inline;
+  }
+}
+
+.hero-cine-foot {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 2.25rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-cine-scroll {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(244 239 230 / 0.35);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.hero-cine-scroll:hover {
+  color: var(--color-honey);
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+}
+
+
+/* Kazalo poglavlja uz desni rub */
+.chapter-nav {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  z-index: 30;
+  translate: 0 -50%;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .chapter-nav {
+    display: block;
+  }
+}
+
+.chapter-nav ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.chapter-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity var(--duration-fast) ease, translate var(--duration-fast) var(--ease-smooth-out);
+}
+
+.chapter-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(244 239 230 / 0.45);
+  transition: background var(--duration-fast) ease;
+}
+
+.chapter-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+  scale: 0;
+  transition: scale var(--duration-medium) var(--ease-smooth-out);
+}
+
+.chapter-nav a[aria-current] .chapter-name,
+.chapter-nav a:hover .chapter-name {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.chapter-nav a[aria-current] .chapter-dot {
+  background: var(--color-honey);
+}
+
+.chapter-nav a[aria-current] .chapter-dot::after {
+  scale: 1;
+}
+
+/* Vrteći krug proizvoda na naslovnici */
+.ring-wrap {
+  margin-top: 2.5rem;
+}
+
+.ring-stage {
+  position: relative;
+  height: clamp(22rem, 52vw, 36rem);
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ring-stage:active {
+  cursor: grabbing;
+}
+
+.ring-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(90%, 70rem);
+  height: 28%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(247 171 18 / 0.3), transparent);
+  filter: blur(10px);
+}
+
+.ring-list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.ring-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(6rem, 13vw, 11rem);
+  will-change: transform, opacity;
+}
+
+.ring-link {
+  display: block;
+  border-radius: 1rem;
+  outline-offset: 6px;
+}
+
+.ring-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 30px rgb(0 0 0 / 0.6));
+  transition: scale var(--duration-medium) var(--ease-smooth-out);
+  -webkit-user-drag: none;
+}
+
+.ring-link:hover .ring-img {
+  scale: 1.06;
+}
+
+.ring-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.ring-info {
+  display: grid;
+  min-width: 15rem;
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ring-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.ring-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--color-line);
+  font-size: 1.2rem;
+  transition: box-shadow var(--duration-fast) ease, color var(--duration-fast) ease, scale var(--duration-fast) ease;
+}
+
+.ring-arrow:hover {
+  color: var(--color-honey);
+  box-shadow: inset 0 0 0 1.5px var(--color-honey);
+}
+
+.ring-arrow:active {
+  scale: 0.94;
+}
+
+/* Sekcije stoje iznad čestica meda koje lebde kroz cijelu naslovnicu */
+#main-content > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Uvod: čitljiv tekst ispod proizvoda (tamna podloga iza teksta), činjenice s deklaracije */
+.hero-cine-foot::before {
+  content: '';
+  position: absolute;
+  inset: -6rem 0 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, rgb(13 11 8 / 0.82) 38%, rgb(13 11 8 / 0.95));
+  pointer-events: none;
+}
+
+.hero-cine-lead {
+  max-width: 40ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.hero-cine-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.25rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.hero-cine-facts dd {
+  display: grid;
+  margin: 0;
+  justify-items: center;
+}
+
+.hero-cine-fact-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-honey);
+}
+
+.hero-cine-fact-label {
+  margin-top: 0.3rem;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.hero-cine-note {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+/* Uvod složen u retke (naslov, proizvodi, tekst i gumbi) da sve stane na prvi zaslon */
+.hero-cine {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.hero-cine-title {
+  grid-row: 1;
+  padding-top: clamp(1.25rem, 3svh, 2.5rem);
+  font-size: clamp(3.6rem, 1rem + 9.5vw, 11rem);
+  line-height: 0.84;
+  color: #fffaf0;
+}
+
+/* „od meda.” kao glavni naglasak: puna medena boja i topli sjaj iza slova */
+.hero-cine-accent {
+  color: var(--color-honey);
+  text-shadow:
+    0 0 28px rgb(247 171 18 / 0.55),
+    0 0 90px rgb(247 140 18 / 0.45);
+}
+
+.hero-cine-stage {
+  position: relative;
+  grid-row: 2;
+  min-height: clamp(13rem, 30svh, 22rem);
+}
+
+.hero-cine-main {
+  width: clamp(6rem, 15svh, 11.5rem);
+}
+
+.hero-cine-left,
+.hero-cine-right {
+  width: clamp(5.5rem, 13svh, 10rem);
+}
+
+.hero-cine-left {
+  translate: calc(-50% - clamp(7.5rem, 22vw, 20rem)) -42%;
+}
+
+.hero-cine-right {
+  translate: calc(-50% + clamp(7.5rem, 22vw, 20rem)) -44%;
+}
+
+.hero-cine-foot {
+  grid-row: 3;
+  gap: 1rem;
+  padding-bottom: clamp(1.5rem, 4svh, 2.5rem);
+}
+
+.hero-cine-scroll {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .hero-cine-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .hero-cine-fact-value {
+    font-size: 1.45rem;
+  }
+  .hero-cine-fact-label {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+
+
+/* ─── Blagdanski izgled (16. 12. 2026. – 15. 1. 2027., uključuje ga HolidaySeason) ─── */
+.holiday-baubles,
+.holiday-greeting {
+  display: none;
+}
+
+.holiday .holiday-baubles {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.holiday-bauble {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.15);
+  transform-origin: 50% calc(var(--len) * -1);
+  translate: -50% var(--len);
+  animation: bauble-sway 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.5)) drop-shadow(0 0 18px rgb(247 171 18 / 0.25));
+}
+
+/* nit od vrha zaslona do kuglice */
+.holiday-bauble::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: var(--len);
+  background: linear-gradient(to bottom, rgb(247 171 18 / 0), rgb(247 171 18 / 0.7));
+}
+
+.holiday-bauble-honey { color: #f7ab12; }
+.holiday-bauble-gold { color: #c98a1b; }
+.holiday-bauble-cream { color: #e8951a; }
+
+@keyframes bauble-sway {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+
+.holiday .holiday-greeting {
+  display: block;
+  position: absolute;
+  top: clamp(0.75rem, 2svh, 1.25rem);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-honey);
+  background: rgb(247 171 18 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.35);
+}
+
+.holiday .hero-cine-title {
+  padding-top: clamp(3.25rem, 7svh, 4.5rem);
+}
+
+/* niz lampica ispod zaglavlja, na svim stranicama */
+.holiday header.sticky::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, #ffd36b 0 2.6px, rgb(247 171 18 / 0.5) 3.4px, transparent 7px) 0 0 / 46px 14px repeat-x,
+    radial-gradient(circle at 50% 45%, #fff3d6 0 2.2px, rgb(255 243 214 / 0.4) 3px, transparent 6px) 23px 0 / 46px 14px repeat-x;
+  animation: lights-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes lights-twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 639px) {
+  .holiday-bauble:nth-child(2),
+  .holiday-bauble:nth-child(5) {
+    display: none;
+  }
+  /* manje i bliže rubu, da ne prekrivaju naslov */
+  .holiday-bauble {
+    scale: 0.55;
+  }
+  .holiday-bauble:nth-child(1) { left: 5% !important; }
+  .holiday-bauble:nth-child(3) { left: 90% !important; }
+  .holiday-bauble:nth-child(4) { left: 97% !important; }
+}
+
+/* Prava fotografija saća iza uvoda */
+.hero-cine-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  filter: saturate(0.85) brightness(0.62) contrast(1.05);
+}
+
+/* sjena ispod proizvoda, da stoje na podlozi */
+.hero-cine-stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(70vw, 46rem);
+  height: 3.5rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+  z-index: -1;
+}
+
+.hero-cine-credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  z-index: 3;
+  margin: 0;
+  font-size: 0.6875rem;
+  color: rgb(244 239 230 / 0.45);
+}
+
+/* Blagdanska sekcija „Pokloni energiju”: ploha zamotana kao poklon (medena vrpca i mašna) */
+.holiday-only {
+  display: none;
+}
+
+.holiday .holiday-only {
+  display: block;
+}
+
+.gift-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  border-radius: 2rem;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(247 171 18 / 0.14), transparent 70%),
+    #1a1510;
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.18);
+}
+
+.gift-ribbon-v,
+.gift-ribbon-h {
+  position: absolute;
+  background: linear-gradient(90deg, #c47f0e, #f7ab12 45%, #ffcf6b 52%, #f7ab12 60%, #c47f0e);
+  opacity: 0.9;
+}
+
+.gift-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  translate: -50% 0;
+}
+
+.gift-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 2.6rem;
+  height: 22px;
+  background: linear-gradient(180deg, #c47f0e, #f7ab12 45%, #ffcf6b 52%, #f7ab12 60%, #c47f0e);
+}
+
+.gift-bow {
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  width: 120px;
+  translate: -50% 0;
+  color: #f7ab12;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  z-index: 2;
+}
+
+/* vrpca ide iza sadržaja: sadržaj ima vlastitu tamnu podlogu */
+.gift-panel > .relative:not(ul) {
+  padding: 1.25rem 1rem;
+  border-radius: 1.25rem;
+  background: rgb(26 21 16 / 0.92);
+}
+
+.gift-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 0.75rem 0.75rem 1.1rem;
+  border-radius: 1.4rem;
+  background: #241d15;
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.2);
+  text-decoration: none;
+  transition: translate var(--duration-medium) var(--ease-smooth-out), box-shadow var(--duration-medium) ease;
+}
+
+.gift-card:hover {
+  translate: 0 -4px;
+  box-shadow: inset 0 0 0 1.5px var(--color-honey), 0 20px 40px -18px rgb(247 171 18 / 0.45);
+}
+
+.gift-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #120f0a;
+  background: var(--color-honey);
+}
+
+.gift-cta {
+  font-weight: 650;
+  color: var(--color-honey);
+}
+
+.gift-card:hover .gift-cta span {
+  display: inline-block;
+  translate: 3px 0;
+  transition: translate var(--duration-fast) ease;
+}
+
+/* ─── Blagdanski izgled na svim stranicama ─── */
+.holiday-snow-layer,
+.holiday-page-deco {
+  display: none;
+}
+
+.holiday .holiday-snow-layer {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.holiday .holiday-page-deco {
+  display: block;
+  position: relative;
+  z-index: 30;
+  height: clamp(4.75rem, 7vw, 6rem);
+  margin-bottom: -1rem;
+  pointer-events: none;
+}
+
+/* naslovnica ima svoje kuglice u uvodu */
+.holiday body:has(.hero-cine) .holiday-page-deco {
+  display: none;
+}
+
+.holiday-garland {
+  height: 100%;
+}
+
+.hg-bauble {
+  animation: hg-sway 4.6s ease-in-out infinite;
+}
+
+.hg-light {
+  animation: hg-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes hg-sway {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
+}
+
+@keyframes hg-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* topli medeni sjaj na vrhu svake podstranice */
+.holiday body:not(:has(.hero-cine)) #main-content {
+  background:
+    radial-gradient(70rem 26rem at 50% 0%, rgb(247 171 18 / 0.13), transparent 70%) no-repeat;
+}
+
+.holiday-footer-greeting {
+  margin: 0;
+  padding: 0.9rem var(--gutter);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #120f0a;
+  background:
+    linear-gradient(90deg, #c47f0e, #f7ab12 30%, #ffcf6b 50%, #f7ab12 70%, #c47f0e);
+}
+
+.holiday .holiday-footer-greeting {
+  display: block;
+}
+
+.holiday-gift-idea {
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  color: var(--color-ink);
+  background: rgb(247 171 18 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.3);
+}
+
+.holiday .holiday-gift-idea {
+  display: block;
+}
+
+/* medena vrpca preko kuta naslovne slike paketa s poklonom */
+.pack-cover {
+  position: relative;
+}
+
+.gift-corner {
+  position: absolute;
+  top: 1.1rem;
+  right: -2.6rem;
+  z-index: 2;
+  width: 10rem;
+  padding: 0.35rem 0;
+  rotate: 40deg;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #120f0a;
+  background: linear-gradient(90deg, #c47f0e, #f7ab12 35%, #ffcf6b 50%, #f7ab12 65%, #c47f0e);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+}
+
+.holiday .gift-corner {
+  display: block;
+}
+
+/* ─── Blagdanska zelena (boja jele) po cijeloj stranici ─── */
+html.holiday {
+  --color-ground: #08140f;
+  --color-surface: #0f2219;
+  --color-surface-2: #163024;
+  --color-line: rgb(214 236 222 / 0.14);
+}
+
+html.holiday .theme-dark,
+html.holiday .on-ink,
+html.holiday .sticky-buy {
+  --color-ground: #0b1a13;
+  --color-surface: #12271d;
+  --color-surface-2: #193428;
+  --color-line: rgb(214 236 222 / 0.14);
+}
+
+/* uvod: fotografija saća ostaje, rubovi prelaze u zelenu */
+html.holiday .hero-cine-glow {
+  background:
+    radial-gradient(60% 55% at 50% 52%, rgb(8 20 15 / 0.2), rgb(8 20 15 / 0.78) 70%, rgb(8 20 15 / 0.94)),
+    linear-gradient(to bottom, rgb(8 20 15 / 0.55), rgb(8 20 15 / 0.12) 30%, rgb(8 20 15 / 0.6) 62%, #08140f 96%);
+}
+
+html.holiday .hero-cine-foot::before {
+  background: linear-gradient(to bottom, transparent, rgb(8 20 15 / 0.82) 38%, rgb(8 20 15 / 0.96));
+}
+
+/* podstranice: medeni sjaj + zeleni ton na vrhu */
+html.holiday body:not(:has(.hero-cine)) #main-content {
+  background:
+    radial-gradient(70rem 26rem at 50% 0%, rgb(247 171 18 / 0.12), transparent 70%) no-repeat,
+    radial-gradient(90rem 40rem at 50% 0%, rgb(34 92 60 / 0.35), transparent 75%) no-repeat;
+}
+
+/* „Pokloni energiju”: zeleni papir, zlatna vrpca */
+html.holiday .gift-panel {
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(247 171 18 / 0.12), transparent 70%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 14px, transparent 14px 28px),
+    #0f2a1d;
+}
+
+html.holiday .gift-panel > .relative:not(ul) {
+  background: rgb(15 42 29 / 0.94);
+}
+
+html.holiday .gift-card {
+  background: #12301f;
+}
+
+/* čestitka iznad podnožja: zelena traka sa zlatnim slovima */
+html.holiday .holiday-footer-greeting {
+  color: #ffd27a;
+  background:
+    linear-gradient(90deg, transparent, rgb(247 171 18 / 0.18), transparent),
+    #143d28;
+  border-top: 2px solid #c98a1b;
+  border-bottom: 2px solid #c98a1b;
+}
+
+/* napomena o poklonu na stranici proizvoda */
+html.holiday .holiday-gift-idea {
+  background: rgb(34 92 60 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(247 171 18 / 0.3);
 }

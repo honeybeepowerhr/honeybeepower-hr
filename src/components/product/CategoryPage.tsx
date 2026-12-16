@@ -112,7 +112,7 @@ export async function CategoryPage({ category, locale }: { category: string; loc
           <h1 id="cat-title" className="t-display mt-6 max-w-[11ch]">{l(copy.title, locale)}</h1>
           <p className="mt-8 t-lead measure">{l(copy.lead, locale)}</p>
         </div>
-        <div className={`relative col-span-12 aspect-square overflow-hidden rounded-[var(--radius)] border-2 border-[color:var(--color-ink)] sm:col-span-8 sm:col-start-5 lg:col-span-5 ${copy.field ?? 'bg-white'}`}>
+        <div className={`relative col-span-12 aspect-square overflow-hidden rounded-[var(--radius)]  sm:col-span-8 sm:col-start-5 lg:col-span-5 ${copy.field ?? 'bg-white'}`}>
           <Image src={copy.image} alt="" fill priority quality={90} sizes="(min-width: 1024px) 40vw, 70vw" className={copy.field ? 'object-contain p-[7%] drop-shadow-[0_24px_28px_rgb(0_0_0/0.3)]' : 'object-cover'} />
         </div>
       </section>

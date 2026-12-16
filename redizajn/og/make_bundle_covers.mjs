@@ -10,8 +10,8 @@ const SRC = (f) => path.join(ROOT, 'public/images/products-web', `${f}.webp`)
 const OUT = path.join(ROOT, 'public/images/bundles')
 fs.mkdirSync(OUT, { recursive: true })
 
-const NAVY = '#1d2048'
-const HONEY = '#ffb800'
+const NAVY = '#16140f'
+const HONEY = '#1a1611'
 const SIZE = 900
 
 // Položaji ćelija u jedinicama širine ćelije (šiljasti vrh, okomiti razmak 0,866).
@@ -23,12 +23,12 @@ const LAYOUT = {
 }
 
 const BUNDLES = {
-  'mali-paket': ['iso2', 'shaker'],
-  'protein-paket': ['whey', 'shaker'],
-  'srednji-paket': ['iso1', 'whey', 'shaker'],
-  'gel-paket-30': ['gel'],
-  'veliki-paket': ['gel', 'iso1', 'whey', 'shaker'],
-  'paket-iznenadenja': ['gel', 'whey', 'shaker', 'shirt'],
+  'paket-1': ['gel', 'iso1', 'whey', 'shaker'],
+  'paket-2': ['iso1', 'whey', 'shaker'],
+  'paket-3': ['iso2', 'shaker'],
+  'paket-4': ['gel', 'iso2', 'whey', 'shaker'],
+  'paket-5': ['whey2', 'shaker'],
+  'paket-6': ['whey2', 'shaker'],
 }
 
 const png64 = async (file) => `data:image/png;base64,${(await sharp(SRC(file)).png().toBuffer()).toString('base64')}`
@@ -83,6 +83,16 @@ function cellContent(kind, x, y, w, id, k = 1) {
       }
     case 'whey':
       return { field: '#6b4226', art: cutout(P['proteincokolada700g-v3'], cx, cy, 1.0 * k, w, 4) }
+    case 'whey2': {
+      // fotografija pakiranja od 2 kg još ne postoji: natpis umjesto proizvoda
+      const bw = w * 0.56
+      const bh = w * 0.42
+      const fs = (w * 0.15).toFixed(1)
+      return {
+        field: '#6b4226',
+        art: `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(cy - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bw * 0.16).toFixed(1)}" fill="#f7f4ee" stroke="${NAVY}" stroke-width="${(w * 0.012).toFixed(1)}"/><text x="${cx.toFixed(1)}" y="${(cy - w * 0.02).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">WHEY</text><text x="${cx.toFixed(1)}" y="${(cy + w * 0.14).toFixed(1)}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${NAVY}" text-anchor="middle">2 kg</text>`,
+      }
+    }
     case 'shaker': {
       const p = P['shaker']
       const s = w * 0.96
@@ -126,7 +136,7 @@ for (const [slug, kinds] of Object.entries(BUNDLES)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
   <defs>
     <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="${(w * 0.05).toFixed(1)}" stdDeviation="${(w * 0.04).toFixed(1)}" flood-color="#000" flood-opacity="0.38"/></filter>
-    <pattern id="hexbg" width="56" height="98" patternUnits="userSpaceOnUse"><path d="M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0" fill="none" stroke="${NAVY}" stroke-opacity=".1" stroke-width="1.4"/></pattern>
+    <pattern id="hexbg" width="56" height="98" patternUnits="userSpaceOnUse"><path d="M28 0 56 16v34L28 66 0 50V16zM28 66v32M0 50 28 66M56 50 28 66M0 16V0M56 16V0" fill="none" stroke="#f7ab12" stroke-opacity=".08" stroke-width="1.4"/></pattern>
     ${cells.map((c, i) => `<clipPath id="c${i}"><polygon points="${hexPoints(c.x + w * 0.03 + sw / 2, c.y + w * 0.03 + sw / 2, w * 0.94 - sw)}"/></clipPath>`).join('')}
   </defs>
   <rect width="${SIZE}" height="${SIZE}" fill="${HONEY}"/>

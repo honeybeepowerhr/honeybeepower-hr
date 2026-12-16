@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata({
     locale,
     path: `/paketi/${slug}`,
-    title: bundle.name[locale].slice(0, 44),
+    title: `${bundle.name[locale]}: ${bundle.tagline[locale]}`.slice(0, 60),
     description: cut(`${bundle.name[locale]}: ${cardLines(bundle, locale).join(' · ')}. ${price}.`),
     image: '/images/og/proizvodi.jpg',
   })
@@ -95,7 +95,10 @@ export default async function BundlePage({ params }: PageProps) {
           </ol>
         </nav>
         <div className="mt-6 grid-12 items-end gap-y-4">
-          <h1 id="bundle-title" className="t-display col-span-12 lg:col-span-7">{name}</h1>
+          <div className="col-span-12 lg:col-span-7">
+            <h1 id="bundle-title" className="t-display">{name}</h1>
+            <p className="mt-3 t-lead">{bundle.tagline[locale]}</p>
+          </div>
           <ul className="col-span-12 space-y-1 t-body text-muted lg:col-span-5">
             {cardLines(bundle, locale).map((line) => (
               <li key={line}>{line}</li>

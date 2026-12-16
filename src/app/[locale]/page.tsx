@@ -5,7 +5,6 @@ import type { Locale } from '@/types'
 import { SITE_URL, buildAlternates } from '@/lib/seo/site'
 import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/seo/schemas'
 import { HomeHero } from '@/components/home/HomeHero'
-import { IngredientTicker } from '@/components/home/IngredientTicker'
 import { IngredientsSection } from '@/components/home/IngredientsSection'
 import { BackLabelShowcase } from '@/components/home/BackLabelShowcase'
 import { ProductLinesSection } from '@/components/home/ProductLinesSection'
@@ -18,6 +17,9 @@ import { ClubsCta } from '@/components/home/ClubsCta'
 import { RecoveryCalculator } from '@/components/site/RecoveryCalculator'
 import { FaqList } from '@/components/site/FaqList'
 import { SectionMotion } from '@/components/site/SectionMotion'
+import ChapterNav from '@/components/home/ChapterNav'
+import { ProductRingSection } from '@/components/home/ProductRingSection'
+import { HolidayGifts } from '@/components/home/HolidayGifts'
 
 export const revalidate = 3600
 
@@ -103,8 +105,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd schema={faqSchema} />
       <SectionMotion />
 
+      <ChapterNav
+        label={t('chapters.label')}
+        chapters={(['uvod', 'kolekcija', 'sastav', 'poledina', 'proizvodi', 'paketi', 'sport', 'oporavak', 'prica', 'cijene', 'pitanja'] as const).map((id) => ({ id, name: t(`chapters.${id}`) }))}
+      />
       <HomeHero locale={locale} />
-      <IngredientTicker locale={locale} />
+      <ProductRingSection locale={locale} />
+      <HolidayGifts locale={locale} />
       <IngredientsSection locale={locale} />
       <BackLabelShowcase
         titleStart={t('back.titleStart')}
@@ -117,7 +124,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <BundlesSection locale={locale} />
       <SportPanels locale={locale} />
       <section id="oporavak" aria-labelledby="oporavak-title" className="frame section">
-        <div className="on-ink overflow-hidden rounded-[2rem] border border-[color:var(--color-line)] px-5 py-12 md:px-12 md:py-16">
+        <div className="on-ink overflow-hidden rounded-[2rem] px-5 py-12 md:px-12 md:py-16">
           <RecoveryCalculator headingId="oporavak-title" heading={t('recovery.title')} />
         </div>
       </section>
@@ -125,7 +132,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <TrackGallery locale={locale} />
       <PriceListSection locale={locale} />
       <ClubsCta locale={locale} />
-      <section className="frame section" aria-labelledby="pitanja-title">
+      <section className="frame section" aria-labelledby="pitanja-title" id="pitanja">
         <FaqList id="pitanja-title" title={t('faq.title')} items={faq} />
       </section>
     </>

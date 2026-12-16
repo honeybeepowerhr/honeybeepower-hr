@@ -24,8 +24,6 @@ export function LoopVideo({ sources, poster, label, pauseLabel, playLabel, class
     const video = ref.current
     if (!video) return
     video.muted = true
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !userPaused.current) {

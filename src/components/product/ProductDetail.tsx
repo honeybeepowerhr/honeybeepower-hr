@@ -146,7 +146,7 @@ export async function ProductDetail({ product, locale }: { product: ProductSumma
           </nav>
 
           <div>
-            <h1 id="product-title" className="t-head max-w-[14ch]">{shortName}</h1>
+            <h1 id="product-title" className="max-w-[18ch] font-[family-name:var(--font-display)] text-[length:clamp(2rem,1.3rem+2.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.02em]">{shortName}</h1>
             <p className="mt-4 t-body">
               {l(KIND_LABEL[kind], locale)} · {decl ? decl.flavour[locale] : flavourOf(product)} ·{' '}
               {sizeLabel(variant.size)}
@@ -179,6 +179,13 @@ export async function ProductDetail({ product, locale }: { product: ProductSumma
               imageSrc={front}
             />
             <p className="t-small measure">{t('orderNote')}</p>
+            <p className="holiday-only holiday-gift-idea t-small">
+              <span aria-hidden="true">✦ </span>
+              {t('giftIdea')}{' '}
+              <Link href={`${prefix}/paketi`} className="link font-semibold">
+                {t('giftIdeaLink')}
+              </Link>
+            </p>
           </div>
         </div>
 
@@ -369,7 +376,7 @@ export async function ProductDetail({ product, locale }: { product: ProductSumma
             return (
               <li key={p.slug}>
                 <Link href={`${prefix}/proizvodi/${p.slug}`} data-tilt="5" className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] shadow-[0_24px_50px_-24px_rgb(0_0_0/0.8)]" style={{ background: photoFieldFor(d) }}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)]" style={{ background: photoFieldFor(d) }}>
                     <Image
                       src={webImage(p.mainImage.asset._ref)}
                       alt=""

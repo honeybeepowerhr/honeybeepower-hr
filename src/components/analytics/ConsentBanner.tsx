@@ -45,18 +45,18 @@ export function ConsentBanner() {
 
   return (
     <section aria-label={t('label')} className="consent-bar on-ink">
-      <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="flex flex-col gap-3 px-4 py-3.5">
         <p className="t-small measure">
           {t('text')}{' '}
           <Link href={`${prefix}/politika-privatnosti`} className="link">
             {t('more')}
           </Link>
         </p>
-        <div className="flex flex-wrap gap-2 sm:shrink-0 sm:flex-nowrap">
-          <button type="button" onClick={() => decide('denied')} className="btn btn-ghost min-h-11 flex-1 px-4 sm:flex-none">
+        <div className="flex gap-2">
+          <button type="button" onClick={() => decide('denied')} className="btn btn-ghost min-h-11 flex-1 px-3 t-small">
             {t('necessary')}
           </button>
-          <button type="button" onClick={() => decide('granted')} className="btn btn-honey min-h-11 flex-1 px-4 sm:flex-none">
+          <button type="button" onClick={() => decide('granted')} className="btn btn-honey min-h-11 flex-1 px-3 t-small">
             {t('acceptAll')}
           </button>
         </div>

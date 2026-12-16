@@ -23,10 +23,13 @@ const HEX = '50,1.5 98.5,29.5 98.5,86 50,114 1.5,86 1.5,29.5'
 function cutouts(kind: FlavourKind, selection: Selection) {
   const present = FLAVOURS[kind]
     .map((f) => ({ f, n: selection[kind]?.[f.id] ?? 0 }))
-    .filter((x) => x.n > 0)
+    .filter((x) => x.n > 0 && x.f.image)
     .sort((a, b) => b.n - a.n)
     .slice(0, 3)
-  if (present.length === 0) return { items: [], color: '#ffffff' }
+  if (present.length === 0) {
+    const first = FLAVOURS[kind].find((f) => (selection[kind]?.[f.id] ?? 0) > 0)
+    return { items: [], color: first ? flavourColor(kind, first.id) : '#ffffff' }
+  }
   const color = flavourColor(kind, present[0].f.id)
   const big = kind === 'gel' ? 112 : kind === 'whey' ? 104 : 100
   const small = kind === 'gel' ? 94 : 80
@@ -58,28 +61,24 @@ export function BundleVisual({ option, selection }: { option: BundleOption; sele
     <ul className="bvis" style={{ ['--cols' as string]: cols, ['--rows' as string]: rows }} aria-hidden="true">
       {slots.map((slot: BundleSlot, i) => {
         const [x, y] = pos[i]
-        const isFlavour = slot.kind === 'gel' || slot.kind === 'iso' || slot.kind === 'whey'
+        const isFlavour = slot.kind !== 'shaker'
         const cut = isFlavour ? cutouts(slot.kind as FlavourKind, selection) : null
-        const field = cut ? cut.color : slot.kind === 'shirt' ? '#e0224f' : '#ffffff'
+        const field = cut ? cut.color : '#ffffff'
 
         return (
           <li key={slot.kind} className="hive-cell" style={{ ['--x' as string]: x, ['--y' as string]: y, ['--i' as string]: i }}>
             <div className="hive-link">
               <svg className="hive-outline" viewBox="0 0 100 115.47">
-                <polygon points={HEX} fill="none" stroke="#1d2048" strokeWidth="3" strokeLinejoin="round" />
+                <polygon points={HEX} fill="none" stroke="#16140f" strokeWidth="3" strokeLinejoin="round" />
               </svg>
               <span className="hive-hex" style={{ background: field }}>
                 {slot.kind === 'shaker' && <Image src={SHAKER_IMAGE} alt="" fill sizes="220px" className="object-contain p-[6%]" />}
-                {slot.kind === 'shirt' && (
-                  <svg viewBox="0 0 100 100" className="absolute inset-[22%] h-[56%] w-[56%]">
-                    <path d="M30 12 10 24l8 16 10-5v53h44V35l10 5 8-16-20-12c-4 8-36 8-40 0Z" fill="#ffffff" stroke="#1d2048" strokeWidth="3" strokeLinejoin="round" />
-                  </svg>
-                )}
+                {slot.kind === 'whey2' && <span className="bvis-tub">Whey<br />2 kg</span>}
               </span>
               {cut?.items.map((it) => (
                 <Image
                   key={`${slot.kind}-${it.f.id}`}
-                  src={it.f.image}
+                  src={it.f.image!}
                   alt=""
                   width={Math.round(1000 * it.f.ratio)}
                   height={1000}

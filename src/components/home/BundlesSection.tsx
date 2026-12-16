@@ -25,11 +25,10 @@ export async function BundlesSection({ locale }: { locale: Locale }) {
       </div>
 
       <ul
-        data-lenis-prevent-x
-        className="-mx-[var(--gutter)] mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-8 pt-1 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-2 lg:grid-cols-3"
+        className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
       >
         {BUNDLES.map((b, i) => (
-          <li key={b.slug} data-reveal className="w-[78%] shrink-0 snap-center sm:w-auto">
+          <li key={b.slug} data-reveal>
             <BundleCard bundle={b} locale={locale} priority={i < 2} />
           </li>
         ))}

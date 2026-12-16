@@ -23,7 +23,6 @@ export default function ProductStage({ src, alt, ratio, field, ink, word }: Prop
   useEffect(() => {
     const el = root.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
     let visible = true
     let tx = 0

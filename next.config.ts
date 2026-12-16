@@ -13,7 +13,14 @@ const MOVED: Array<[string, string]> = [
   ['/vodici/uloga-bjelancevina-i-meda-u-brzem-oporavku-nakon-treninga', '/vodici/protein-nakon-treninga'],
   ['/koliko-gelova-trebam', '/oporavak-nakon-treninga'],
   // paket izotonika sa shakerom zamijenjen je paketima (isti sadržaj: 2 izotonika + šejker)
-  ['/proizvodi/honey-bee-power-izotonicki-napitak-paket-limun-naranca-shaker', '/paketi/mali-paket'],
+  ['/proizvodi/honey-bee-power-izotonicki-napitak-paket-limun-naranca-shaker', '/paketi/paket-3'],
+  // paketi od 15. 12. 2026.: stari nazivi vode na najsličniji novi paket (vidi OLD_BUNDLE_SLUGS)
+  ['/paketi/mali-paket', '/paketi/paket-3'],
+  ['/paketi/protein-paket', '/paketi/paket-2'],
+  ['/paketi/srednji-paket', '/paketi/paket-2'],
+  ['/paketi/gel-paket-30', '/paketi/paket-4'],
+  ['/paketi/veliki-paket', '/paketi/paket-1'],
+  ['/paketi/paket-iznenadenja', '/paketi/paket-1'],
 ]
 
 const nextConfig: NextConfig = {

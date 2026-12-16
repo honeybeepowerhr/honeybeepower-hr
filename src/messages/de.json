@@ -167,16 +167,17 @@
     "viewProducts": "Produkte ansehen",
     "noImage": "Kein Bild",
     "remove": "Entfernen",
-    "whatsappBtn": "Per WhatsApp senden",
-    "emailBtn": "Per E-Mail senden",
-    "inquiryHint": "Auf der Website wird nichts bezahlt. Wir antworten mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung).",
+    "whatsappBtn": "Per WhatsApp bestellen",
+    "emailBtn": "Anfrage per E-Mail senden",
+    "inquiryHint": "Die Bestellung vereinbarst du direkt mit uns. Die Nachricht enthält Produkte, Geschmäcker, Mengen und Preise; wir antworten mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung). Auf der Website wird nichts bezahlt.",
     "close": "Schließen",
-    "subtotal": "Zwischensumme",
+    "subtotal": "Summe Produkte",
     "partialSubtotal": "Artikel ohne Listenpreis sind nicht enthalten; den Preis bestätigen wir in der Antwort.",
     "priceOnEnquiry": "Preis auf Anfrage",
     "quantityFor": "Menge: {name}",
     "decrease": "Menge verringern: {name}",
-    "increase": "Menge erhöhen: {name}"
+    "increase": "Menge erhöhen: {name}",
+    "holidayHint": "✦ Bestellung für die Feiertage? Schreib in deiner Nachricht, bis wann du sie brauchst, dann vereinbaren wir die Lieferung."
   },
   "catalogue": {
     "heading": "Alle Produkte",
@@ -207,7 +208,8 @@
     "siteNav": "Seiten",
     "backToTop": "Nach oben",
     "contactLead": "Fragen und Bestellungen",
-    "distributor": "Vertrieb in Kroatien"
+    "distributor": "Vertrieb in Kroatien",
+    "holiday": "Frohe Feiertage und ein starkes 2027. Danke, dass du mit uns trainierst."
   },
   "contactPage": {
     "badge": "Kontaktieren Sie uns",
@@ -507,7 +509,10 @@
     "naranča": "Orange",
     "lješnjak-čokolada": "Haselnuss-Schokolade",
     "banana-vanilija": "Banane-Vanille",
-    "jagoda-šlag": "Erdbeere-Sahne"
+    "jagoda-šlag": "Erdbeere-Sahne",
+    "čokolada": "Schokolade",
+    "banana": "Banane",
+    "jagoda": "Erdbeere"
   },
   "calculator": {
     "intro": "Kohlenhydrate zur Erholung nach sehr intensiver oder langer Belastung: 4 g pro Kilogramm Körpergewicht, aus allen Quellen, in Dosen.",
@@ -533,18 +538,21 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, Isotonic",
-      "after": "und Whey.",
-      "lead": "Energiegels aus Honig, isotonische Getränke und Whey Protein. Hergestellt von APIMAR in Polen, versandt aus Našice von Planet Bio.",
+      "before": "Energie",
+      "after": "aus Honig.",
+      "lead": "Energiegele aus Honig und Frucht, isotonische Getränke und Whey-Protein für alle, die trainieren. Kurze Zutatenliste, alles steht auf dem Etikett.",
       "cta": "Produkte ansehen",
-      "secondary": "Erholung berechnen",
+      "secondary": "Produkt für dein Training finden",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "Mehrblütenhonig im Gel",
       "statCarbsValue": "29–32,8 g",
       "statCarbs": "Kohlenhydrate im 40-g-Gel",
       "statIngredientsValue": "3–4",
       "statIngredients": "Zutaten, sonst nichts",
-      "pouchesLabel": "Gel-Sorten"
+      "pouchesLabel": "Gel-Sorten",
+      "scroll": "Scrollen",
+      "note": "Du bestellst per WhatsApp oder E-Mail; Lieferung und Zahlung vereinbaren wir direkt mit dir.",
+      "holiday": "Frohe Feiertage und ein starkes 2027"
     },
     "ingredients": {
       "title": "Drei oder vier Zutaten.",
@@ -616,7 +624,9 @@
       "play": {
         "verb": "Spiel.",
         "caption": "Eine Handballmannschaft in Honey Bee Power Trikots."
-      }
+      },
+      "title": "Finde das Produkt für deinen Sport",
+      "lead": "Wähle einen Sport und sieh, welche Gels, Isotonik oder Whey passen, mit Anleitungen zur Verwendung."
     },
     "recovery": {
       "title": "Erhol dich."
@@ -674,6 +684,50 @@
       "a5": "Wir versenden aus Našice, meist innerhalb von 1–3 Werktagen nach Bestätigung.",
       "q6": "Wer stellt Honey Bee Power her?",
       "a6": "P.P.H. APIMAR aus Baranów in Polen. Planet Bio aus Našice ist der Vertriebspartner für Kroatien."
+    },
+    "chapters": {
+      "label": "Kapitel",
+      "uvod": "Start",
+      "sastav": "Zutaten",
+      "poledina": "Etikett",
+      "proizvodi": "Produkte",
+      "paketi": "Pakete",
+      "sport": "Sport",
+      "oporavak": "Erholung",
+      "prica": "Geschichte",
+      "cijene": "Preise",
+      "pitanja": "Fragen",
+      "kolekcija": "Sortiment"
+    },
+    "ring": {
+      "title": "Das ganze Sortiment",
+      "lead": "Alle Einzelprodukte an einem Ort. Dreh den Ring und klick auf das gewünschte Produkt.",
+      "prev": "Vorheriges Produkt",
+      "next": "Nächstes Produkt",
+      "hint": "Ziehen zum Drehen · klicken für Details",
+      "onRequest": "Preis auf Anfrage",
+      "kind": {
+        "gel": "Energiegel",
+        "iso": "Isotonisches Getränk",
+        "whey": "Whey-Protein"
+      },
+      "flavour": {
+        "naranca": "Orange",
+        "limun": "Zitrone",
+        "malina": "Himbeere",
+        "ljesnjakCokolada": "Haselnuss-Schokolade",
+        "bananaVanilija": "Banane-Vanille",
+        "jagodaSlag": "Erdbeer-Sahne"
+      }
+    },
+    "gifts": {
+      "kicker": "Weihnachtsgeschenke",
+      "title": "Schenk Energie",
+      "lead": "Pakete, zu denen es ein Geschenk gibt: T-Shirt, Turnbeutel oder Shaker. Für Läufer, Radfahrer oder die Crew im Gym.",
+      "tag": "Mit Geschenk",
+      "gift": "Geschenk",
+      "cta": "Sorten wählen",
+      "note": "Du bestellst per WhatsApp oder E-Mail; Lieferung und Zahlung vereinbaren wir direkt mit dir."
     }
   },
   "consent": {
@@ -753,11 +807,13 @@
     "zoomOpen": "Etikett in voller Größe öffnen",
     "zoomClose": "Schließen",
     "compositionLabel": "Zusammensetzung nach Anteil",
-    "pricePerPack": "pro Schachtel mit 10 Gels"
+    "pricePerPack": "pro Schachtel mit 10 Gels",
+    "giftIdea": "Suchst du ein Geschenk für jemanden, der trainiert? Zu den Paketen gibt es T-Shirt, Turnbeutel oder Shaker.",
+    "giftIdeaLink": "Pakete ansehen"
   },
   "bundles": {
     "title": "Pakete",
-    "lead": "Fertige Kombinationen aus Gels, isotonischen Getränken, Whey und Shaker. Die Sorten wählst du selbst, das Paket legst du in die Anfrage.",
+    "lead": "Sechs fertige Pakete mit Gels, isotonischem Getränk, Whey und Shaker zu Aktionspreisen. Du wählst die Geschmäcker und legst das Paket in die Anfrage.",
     "price": "Paketpreis",
     "from": "ab",
     "cta": "Sorten wählen",
@@ -780,18 +836,24 @@
     "others": "Weitere Pakete",
     "back": "Alle Pakete",
     "homeTitle": "Fertige Pakete.",
-    "homeLead": "Gels, isotonisches Getränk, Whey und Shaker in fertigen Paketen. Die Sorten wählst du selbst.",
+    "homeLead": "Sechs fertige Pakete zu Aktionspreisen, einige mit Geschenk. Du wählst die Geschmäcker.",
     "all": "Alle Pakete",
     "coverAlt": "{name}: Paketinhalt",
     "metaTitle": "Pakete: Gels, Isotonic, Whey und Shaker",
-    "metaDescription": "Fertige Honey Bee Power Pakete: kleines, mittleres und großes Paket, Gel-Paket 30 und Überraschungspaket. Sorten selbst wählen, Bestellung per Anfrage.",
-    "stripLead": "Fertige Pakete mit Gels, isotonischem Getränk, Whey und Shaker. Die Sorten wählst du selbst.",
+    "metaDescription": "Honey Bee Power Pakete von 30,00 € bis 260,00 €: Gels, isotonisches Getränk, Whey 700 g und 2 kg, Shaker, teils mit T-Shirt oder Turnbeutel gratis. Bestellung per Anfrage.",
+    "stripLead": "Sechs fertige Pakete zu Aktionspreisen. Du wählst die Geschmäcker.",
     "stripCta": "Pakete ansehen",
     "priceNote": "Paketpreis, Bestellung per Anfrage.",
     "boxNote": "Gels gibt es in Schachteln zu 10 Stück derselben Sorte. Wähle für jede Schachtel eine Sorte.",
     "chosenBoxes": "{count} von {total, plural, one {# Schachtel} other {# Schachteln}} gewählt",
     "remainingBoxes": "Noch {count, plural, one {# Schachtel} other {# Schachteln}} wählen",
-    "gelsCount": "{count} Gels"
+    "gelsCount": "{count} Gels",
+    "gift": "Geschenk",
+    "giftFree": "Gratis zum Paket",
+    "separately": "Einzeln laut Preisliste: {price}",
+    "separatelyShort": "Einzeln: {price}",
+    "saving": "Im Paket zahlst du {amount} weniger",
+    "giftBadge": "Mit Geschenk"
   },
   "gallery": {
     "title": "Galerie",

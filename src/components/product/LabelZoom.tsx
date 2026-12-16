@@ -69,7 +69,7 @@ export default function LabelZoom({ src, zoomSrc, ratio, alt, hint, openLabel, c
         onPointerMove={move}
         onPointerLeave={() => setLens(null)}
         aria-label={openLabel}
-        className="relative block w-full cursor-zoom-in overflow-hidden rounded-[var(--radius)] border-2 border-[color:var(--color-ink)] bg-white shadow-[0_6px_0_var(--color-ink)]"
+        className="relative block w-full cursor-zoom-in overflow-hidden rounded-[var(--radius)]  bg-white "
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} width={1000} height={Math.round(1000 / ratio)} loading="lazy" decoding="async" className="block h-auto w-full" />

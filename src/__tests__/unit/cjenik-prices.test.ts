@@ -13,13 +13,19 @@ describe('Službeni cjenik (ispravljen po vlasniku)', () => {
     expect(price('Shaker', '700 ml')).toEqual([9])
   })
 
-  it('malih proteina od 33 g više nema u ponudi', () => {
-    expect(CJENIK_ITEMS.some((i) => i.vrsta === 'Proteinski prah' && i.pakiranje === '33 g')).toBe(false)
-    expect(CJENIK_ITEMS).toHaveLength(11)
+  it('whey 2 kg (87,00 €) i 33 g (3,35 €) u okusima čokolada, banana, jagoda (vlasnik, 15. 12. 2026.)', () => {
+    expect(price('Proteinski prah', '2 kg')).toEqual([87])
+    expect(price('Proteinski prah', '33 g')).toEqual([3.35])
+    for (const pak of ['2 kg', '33 g']) {
+      expect(CJENIK_ITEMS.filter((i) => i.pakiranje === pak).map((i) => i.okus)).toEqual(['ČOKOLADA', 'BANANA', 'JAGODA'])
+    }
+    expect(CJENIK_ITEMS).toHaveLength(17)
   })
 
   it('redni brojevi su uzastopni, a barkodovi jedinstveni', () => {
     expect(CJENIK_ITEMS.map((i) => i.rb)).toEqual(CJENIK_ITEMS.map((_, i) => i + 1))
-    expect(new Set(CJENIK_ITEMS.map((i) => i.barkod)).size).toBe(CJENIK_ITEMS.length)
+    const codes = CJENIK_ITEMS.map((i) => i.barkod).filter(Boolean)
+    expect(new Set(codes).size).toBe(codes.length)
+    for (const c of codes) expect(c).toMatch(/^\d{13}$/)
   })
 })

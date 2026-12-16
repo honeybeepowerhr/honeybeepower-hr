@@ -104,7 +104,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
                   setOpen(i)
                 }}
                 aria-label={`${t('view')}: ${it.alt}`}
-                className="photo group block w-full cursor-zoom-in border-2 border-[color:var(--color-ink)]"
+                className="photo group block w-full cursor-zoom-in "
               >
                 <Image src={it.src} alt={it.alt} width={it.w} height={it.h} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw" className="h-auto w-full" />
               </button>
@@ -122,7 +122,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
                   setOpen(i)
                 }}
                 aria-label={`${t('view')}: ${it.alt}`}
-                className="photo group relative block aspect-square w-full cursor-zoom-in border-2 border-[color:var(--color-ink)]"
+                className="photo group relative block aspect-square w-full cursor-zoom-in "
                 style={{ background: it.bg }}
               >
                 <Image src={it.src} alt={it.alt} fill sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw" className="object-contain p-[8%]" />
@@ -178,7 +178,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
             <figure className="gallery-figure" onClick={(e) => e.stopPropagation()}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img key={current.id} src={current.full} alt={current.alt} className="gallery-img" style={current.bg ? { background: current.bg, padding: '2rem' } : undefined} />
-              <figcaption className="mt-4 text-center t-small text-[#fff2cf]">
+              <figcaption className="mt-4 text-center t-small text-[#f7f4ee]">
                 {current.alt} · <span className="tabular">{(open as number) + 1} / {items.length}</span>
               </figcaption>
             </figure>

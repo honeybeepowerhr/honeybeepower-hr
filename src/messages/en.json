@@ -167,16 +167,17 @@
     "viewProducts": "See the products",
     "noImage": "No image",
     "remove": "Remove",
-    "whatsappBtn": "Send via WhatsApp",
-    "emailBtn": "Send by e-mail",
-    "inquiryHint": "Nothing is paid on the website. We reply with a confirmation, the shipping cost and payment options (cash on delivery or bank transfer).",
+    "whatsappBtn": "Order via WhatsApp",
+    "emailBtn": "Send enquiry by e-mail",
+    "inquiryHint": "You arrange the order directly with us. The message lists products, flavours, quantities and prices; we reply with confirmation, delivery cost and payment method (cash on delivery or bank transfer). Nothing is paid on the site.",
     "close": "Close",
-    "subtotal": "Subtotal",
+    "subtotal": "Products total",
     "partialSubtotal": "Items without a list price are not included; we confirm their price in our reply.",
     "priceOnEnquiry": "price on enquiry",
     "quantityFor": "Quantity: {name}",
     "decrease": "Decrease quantity: {name}",
-    "increase": "Increase quantity: {name}"
+    "increase": "Increase quantity: {name}",
+    "holidayHint": "✦ Ordering for the holidays? Say in your message when you need it and we will arrange delivery."
   },
   "catalogue": {
     "heading": "All products",
@@ -207,7 +208,8 @@
     "siteNav": "Pages",
     "backToTop": "Back to top",
     "contactLead": "Questions and orders",
-    "distributor": "distributor for Croatia"
+    "distributor": "distributor for Croatia",
+    "holiday": "Happy holidays and a great 2027. Thank you for training with us."
   },
   "contactPage": {
     "badge": "Get in touch",
@@ -507,7 +509,10 @@
     "naranča": "orange",
     "lješnjak-čokolada": "hazelnut-chocolate",
     "banana-vanilija": "banana-vanilla",
-    "jagoda-šlag": "strawberry-cream"
+    "jagoda-šlag": "strawberry-cream",
+    "čokolada": "chocolate",
+    "banana": "banana",
+    "jagoda": "strawberry"
   },
   "calculator": {
     "intro": "Carbohydrate for recovery after very intensive or long-lasting exercise: 4 g per kilogram of body weight, from all sources, in doses.",
@@ -533,18 +538,21 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, isotonic",
-      "after": "and whey.",
-      "lead": "Energy gels made from honey, isotonic drinks and whey protein. Made by APIMAR in Poland, shipped from Našice by Planet Bio.",
+      "before": "Energy",
+      "after": "from honey.",
+      "lead": "Energy gels made from honey and fruit, isotonic drinks and whey protein for everyone who trains. A short ingredient list, everything stated on the label.",
       "cta": "See the products",
-      "secondary": "Calculate recovery",
+      "secondary": "Find a product for your training",
       "statHoneyValue": "91–95.5 %",
       "statHoney": "multiflower honey in the gel",
       "statCarbsValue": "29–32.8 g",
       "statCarbs": "carbohydrates in a 40 g gel",
       "statIngredientsValue": "3–4",
       "statIngredients": "ingredients, nothing else",
-      "pouchesLabel": "Gel flavours"
+      "pouchesLabel": "Gel flavours",
+      "scroll": "Scroll",
+      "note": "You order via WhatsApp or e-mail, and we arrange delivery and payment with you directly.",
+      "holiday": "Happy holidays and a great 2027"
     },
     "ingredients": {
       "title": "Three or four ingredients.",
@@ -616,7 +624,9 @@
       "play": {
         "verb": "Play.",
         "caption": "A handball team in Honey Bee Power shirts."
-      }
+      },
+      "title": "Find a product for your sport",
+      "lead": "Pick a sport to see which gels, isotonic drink or whey suit it, with guides on how to use them."
     },
     "recovery": {
       "title": "Recover."
@@ -674,6 +684,50 @@
       "a5": "We ship from Našice, usually within 1–3 working days of confirming the order.",
       "q6": "Who makes Honey Bee Power?",
       "a6": "P.P.H. APIMAR in Baranów, Poland. Planet Bio in Našice is the distributor for Croatia."
+    },
+    "chapters": {
+      "label": "Chapters",
+      "uvod": "Intro",
+      "sastav": "Ingredients",
+      "poledina": "Label",
+      "proizvodi": "Products",
+      "paketi": "Packs",
+      "sport": "Sport",
+      "oporavak": "Recovery",
+      "prica": "Story",
+      "cijene": "Prices",
+      "pitanja": "FAQ",
+      "kolekcija": "Range"
+    },
+    "ring": {
+      "title": "The whole range",
+      "lead": "Every single product in one place. Spin the ring and click the one you want.",
+      "prev": "Previous product",
+      "next": "Next product",
+      "hint": "Drag to spin · click for details",
+      "onRequest": "Price on request",
+      "kind": {
+        "gel": "Energy gel",
+        "iso": "Isotonic drink",
+        "whey": "Whey protein"
+      },
+      "flavour": {
+        "naranca": "Orange",
+        "limun": "Lemon",
+        "malina": "Raspberry",
+        "ljesnjakCokolada": "Hazelnut-chocolate",
+        "bananaVanilija": "Banana-vanilla",
+        "jagodaSlag": "Strawberry-cream"
+      }
+    },
+    "gifts": {
+      "kicker": "Holiday gifts",
+      "title": "Give energy",
+      "lead": "Packs that come with a gift on top: a T-shirt, a drawstring bag or a shaker. For a runner, a cyclist or the gym crew.",
+      "tag": "With a gift",
+      "gift": "Gift",
+      "cta": "Choose flavours",
+      "note": "You order via WhatsApp or e-mail; we arrange delivery and payment with you directly."
     }
   },
   "consent": {
@@ -753,11 +807,13 @@
     "zoomOpen": "Open the label at full size",
     "zoomClose": "Close",
     "compositionLabel": "Composition by share",
-    "pricePerPack": "per box of 10 gels"
+    "pricePerPack": "per box of 10 gels",
+    "giftIdea": "Looking for a gift for someone who trains? Packs come with a T-shirt, a drawstring bag or a shaker.",
+    "giftIdeaLink": "See the packs"
   },
   "bundles": {
     "title": "Packs",
-    "lead": "Ready-made combinations of gels, isotonic drinks, whey and a shaker. You choose the flavours and add the pack to your enquiry.",
+    "lead": "Six ready-made packs of gels, isotonic drink, whey and shaker at promotional prices. You choose the flavours and add the pack to your enquiry.",
     "price": "Pack price",
     "from": "from",
     "cta": "Choose flavours",
@@ -780,18 +836,24 @@
     "others": "Other packs",
     "back": "All packs",
     "homeTitle": "Ready-made packs.",
-    "homeLead": "Gels, isotonic drink, whey and a shaker in ready-made packs. You choose the flavours.",
+    "homeLead": "Six ready-made packs at promotional prices, some with a gift. You choose the flavours.",
     "all": "All packs",
     "coverAlt": "{name}: pack contents",
     "metaTitle": "Packs: gels, isotonic, whey and shaker",
-    "metaDescription": "Honey Bee Power ready-made packs: small, medium and large pack, gel pack 30 and a surprise pack. Choose your flavours, order by enquiry.",
-    "stripLead": "Ready-made packs with gels, isotonic drink, whey and a shaker. You choose the flavours.",
+    "metaDescription": "Honey Bee Power packs from €30.00 to €260.00: gels, isotonic drink, whey 700 g and 2 kg, shaker, some with a free T-shirt or drawstring backpack. Order by enquiry.",
+    "stripLead": "Six ready-made packs at promotional prices. You choose the flavours.",
     "stripCta": "See the packs",
     "priceNote": "Pack price, order by enquiry.",
     "boxNote": "Gels come in boxes of 10 of the same flavour. Choose a flavour for each box.",
     "chosenBoxes": "Chosen {count} of {total, plural, one {# box} other {# boxes}}",
     "remainingBoxes": "Choose {count, plural, one {# more box} other {# more boxes}}",
-    "gelsCount": "{count} gels"
+    "gelsCount": "{count} gels",
+    "gift": "Gift",
+    "giftFree": "Free with the pack",
+    "separately": "Bought separately at list prices: {price}",
+    "separatelyShort": "Separately: {price}",
+    "saving": "You pay {amount} less in the pack",
+    "giftBadge": "With a gift"
   },
   "gallery": {
     "title": "Gallery",

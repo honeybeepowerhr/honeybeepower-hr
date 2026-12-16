@@ -167,16 +167,17 @@
     "viewProducts": "Zobacz produkty",
     "noImage": "Brak zdjęcia",
     "remove": "Usuń",
-    "whatsappBtn": "Wyślij przez WhatsApp",
-    "emailBtn": "Wyślij e-mailem",
-    "inquiryHint": "Na stronie nic się nie płaci. Odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelewem).",
+    "whatsappBtn": "Zamów przez WhatsApp",
+    "emailBtn": "Wyślij zapytanie e-mailem",
+    "inquiryHint": "Zamówienie ustalasz bezpośrednio z nami. Wiadomość zawiera produkty, smaki, ilości i ceny; odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelew). Na stronie nic się nie płaci.",
     "close": "Zamknij",
-    "subtotal": "Suma częściowa",
+    "subtotal": "Suma produktów",
     "partialSubtotal": "Pozycje bez ceny w cenniku nie są wliczone; cenę potwierdzimy w odpowiedzi.",
     "priceOnEnquiry": "cena na zapytanie",
     "quantityFor": "Ilość: {name}",
     "decrease": "Zmniejsz ilość: {name}",
-    "increase": "Zwiększ ilość: {name}"
+    "increase": "Zwiększ ilość: {name}",
+    "holidayHint": "✦ Zamawiasz na święta? Napisz w wiadomości, na kiedy potrzebujesz, a ustalimy dostawę."
   },
   "catalogue": {
     "heading": "Wszystkie produkty",
@@ -207,7 +208,8 @@
     "siteNav": "Strony",
     "backToTop": "Do góry",
     "contactLead": "Pytania i zamówienia",
-    "distributor": "dystrybutor w Chorwacji"
+    "distributor": "dystrybutor w Chorwacji",
+    "holiday": "Wesołych Świąt i udanego roku 2027. Dziękujemy, że trenujesz z nami."
   },
   "contactPage": {
     "badge": "Skontaktuj się z nami",
@@ -506,7 +508,10 @@
     "naranča": "pomarańcza",
     "lješnjak-čokolada": "orzech laskowy z czekoladą",
     "banana-vanilija": "banan z wanilią",
-    "jagoda-šlag": "truskawka ze śmietaną"
+    "jagoda-šlag": "truskawka ze śmietaną",
+    "čokolada": "czekolada",
+    "banana": "banan",
+    "jagoda": "truskawka"
   },
   "calculator": {
     "intro": "Węglowodany na regenerację po bardzo intensywnym lub długotrwałym wysiłku: 4 g na kilogram masy ciała, ze wszystkich źródeł, w dawkach.",
@@ -532,18 +537,21 @@
   },
   "home": {
     "hero": {
-      "before": "Żel, izotonik",
-      "after": "i whey.",
-      "lead": "Żele energetyczne z miodu, napoje izotoniczne i białko serwatkowe. Produkuje APIMAR z Polski, wysyła z Našic Planet Bio.",
+      "before": "Energia",
+      "after": "z miodu.",
+      "lead": "Żele energetyczne z miodu i owoców, napoje izotoniczne i białko whey dla wszystkich, którzy trenują. Krótki skład, wszystko jest na etykiecie.",
       "cta": "Zobacz produkty",
-      "secondary": "Oblicz regenerację",
+      "secondary": "Znajdź produkt na swój trening",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "miodu wielokwiatowego w żelu",
       "statCarbsValue": "29–32,8 g",
       "statCarbs": "węglowodanów w żelu 40 g",
       "statIngredientsValue": "3–4",
       "statIngredients": "składniki, nic więcej",
-      "pouchesLabel": "Smaki żelu"
+      "pouchesLabel": "Smaki żelu",
+      "scroll": "Przewiń",
+      "note": "Zamawiasz przez WhatsApp lub e-mail, a dostawę i płatność ustalamy bezpośrednio z tobą.",
+      "holiday": "Wesołych Świąt i udanego roku 2027"
     },
     "ingredients": {
       "title": "Trzy lub cztery składniki.",
@@ -615,7 +623,9 @@
       "play": {
         "verb": "Graj.",
         "caption": "Drużyna piłki ręcznej w koszulkach Honey Bee Power."
-      }
+      },
+      "title": "Znajdź produkt dla swojego sportu",
+      "lead": "Wybierz sport i zobacz, które żele, izotonik lub whey do niego pasują, z poradnikami stosowania."
     },
     "recovery": {
       "title": "Zregeneruj się."
@@ -673,6 +683,50 @@
       "a5": "Wysyłamy z Našic, zwykle w ciągu 1–3 dni roboczych od potwierdzenia zamówienia.",
       "q6": "Kto produkuje Honey Bee Power?",
       "a6": "P.P.H. APIMAR z Baranowa w Polsce. Planet Bio z Našic jest dystrybutorem w Chorwacji."
+    },
+    "chapters": {
+      "label": "Rozdziały",
+      "uvod": "Start",
+      "sastav": "Skład",
+      "poledina": "Etykieta",
+      "proizvodi": "Produkty",
+      "paketi": "Zestawy",
+      "sport": "Sport",
+      "oporavak": "Regeneracja",
+      "prica": "Historia",
+      "cijene": "Ceny",
+      "pitanja": "Pytania",
+      "kolekcija": "Oferta"
+    },
+    "ring": {
+      "title": "Cała oferta",
+      "lead": "Wszystkie pojedyncze produkty w jednym miejscu. Zakręć kołem i kliknij wybrany produkt.",
+      "prev": "Poprzedni produkt",
+      "next": "Następny produkt",
+      "hint": "Przeciągnij, aby obrócić · kliknij po szczegóły",
+      "onRequest": "Cena na zapytanie",
+      "kind": {
+        "gel": "Żel energetyczny",
+        "iso": "Napój izotoniczny",
+        "whey": "Białko whey"
+      },
+      "flavour": {
+        "naranca": "Pomarańcza",
+        "limun": "Cytryna",
+        "malina": "Malina",
+        "ljesnjakCokolada": "Orzech laskowy-czekolada",
+        "bananaVanilija": "Banan-wanilia",
+        "jagodaSlag": "Truskawka-śmietanka"
+      }
+    },
+    "gifts": {
+      "kicker": "Świąteczne prezenty",
+      "title": "Podaruj energię",
+      "lead": "Zestawy, do których dołączamy prezent: koszulkę, worek-plecak lub shaker. Dla biegacza, rowerzysty albo ekipy z siłowni.",
+      "tag": "Z prezentem",
+      "gift": "Prezent",
+      "cta": "Wybierz smaki",
+      "note": "Zamawiasz przez WhatsApp lub e-mail; dostawę i płatność ustalamy bezpośrednio z tobą."
     }
   },
   "consent": {
@@ -752,11 +806,13 @@
     "zoomOpen": "Otwórz etykietę w pełnym rozmiarze",
     "zoomClose": "Zamknij",
     "compositionLabel": "Skład według udziału",
-    "pricePerPack": "za pudełko z 10 żelami"
+    "pricePerPack": "za pudełko z 10 żelami",
+    "giftIdea": "Szukasz prezentu dla kogoś, kto trenuje? Do zestawów dołączamy koszulkę, worek-plecak lub shaker.",
+    "giftIdeaLink": "Zobacz zestawy"
   },
   "bundles": {
     "title": "Zestawy",
-    "lead": "Gotowe zestawy żeli, izotoników, białka whey i shakera. Smaki wybierasz sam, a zestaw dodajesz do zapytania.",
+    "lead": "Sześć gotowych zestawów żeli, izotoniku, whey i shakera w cenach promocyjnych. Smaki wybierasz sam, a zestaw dodajesz do zapytania.",
     "price": "Cena zestawu",
     "from": "od",
     "cta": "Wybierz smaki",
@@ -779,18 +835,24 @@
     "others": "Inne zestawy",
     "back": "Wszystkie zestawy",
     "homeTitle": "Gotowe zestawy.",
-    "homeLead": "Żele, izotonik, białko whey i shaker w gotowych zestawach. Smaki wybierasz sam.",
+    "homeLead": "Sześć gotowych zestawów w cenach promocyjnych, niektóre z prezentem. Smaki wybierasz sam.",
     "all": "Wszystkie zestawy",
     "coverAlt": "{name}: zawartość zestawu",
     "metaTitle": "Zestawy: żele, izotonik, whey i shaker",
-    "metaDescription": "Gotowe zestawy Honey Bee Power: mały, średni i duży zestaw, zestaw 30 żeli i zestaw niespodzianka. Smaki wybierasz sam, zamówienie przez zapytanie.",
-    "stripLead": "Gotowe zestawy z żelami, izotonikiem, białkiem whey i shakerem. Smaki wybierasz sam.",
+    "metaDescription": "Zestawy Honey Bee Power od 30,00 € do 260,00 €: żele, izotonik, whey 700 g i 2 kg, shaker, niektóre z prezentem. Zamówienie przez zapytanie.",
+    "stripLead": "Sześć gotowych zestawów w cenach promocyjnych. Smaki wybierasz sam.",
     "stripCta": "Zobacz zestawy",
     "priceNote": "Cena zestawu, zamówienie przez zapytanie.",
     "boxNote": "Żele są w pudełkach po 10 sztuk jednego smaku. Wybierz smak dla każdego pudełka.",
     "chosenBoxes": "Wybrano {count} z {total, plural, one {# pudełka} few {# pudełek} many {# pudełek} other {# pudełek}}",
     "remainingBoxes": "Wybierz jeszcze {count, plural, one {# pudełko} few {# pudełka} many {# pudełek} other {# pudełka}}",
-    "gelsCount": "{count} żeli"
+    "gelsCount": "{count} żeli",
+    "gift": "Prezent",
+    "giftFree": "Gratis do zestawu",
+    "separately": "Osobno według cennika: {price}",
+    "separatelyShort": "Osobno: {price}",
+    "saving": "W zestawie płacisz {amount} mniej",
+    "giftBadge": "Z prezentem"
   },
   "gallery": {
     "title": "Galeria",

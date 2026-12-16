@@ -53,7 +53,7 @@ export async function IngredientsSection({ locale }: { locale: Locale }) {
                   {t('carbs', { value: formatNumber(d.perServing!.carbohydrates, locale) })}
                 </p>
                 <div
-                  className="mt-7 flex h-5 w-full gap-[3px] overflow-hidden rounded-full border-2 border-[#1d2048] bg-white/60"
+                  className="mt-7 flex h-5 w-full gap-[3px] overflow-hidden rounded-full bg-white/60"
                   role="img"
                   aria-label={shares
                     .map((s) => `${t(`part.${s.key}`)} ${formatNumber(s.pct, locale)} %`)
@@ -67,14 +67,14 @@ export async function IngredientsSection({ locale }: { locale: Locale }) {
                       style={{
                         width: `${s.pct}%`,
                         minWidth: s.pct < 2 ? '0.5rem' : undefined,
-                        background: s.key === 'fruit' ? '#1d2048' : SEGMENT_BG[s.key],
+                        background: s.key === 'fruit' ? '#16140f' : SEGMENT_BG[s.key],
                       }}
                     />
                   ))}
                 </div>
                 <ul className="mt-5 space-y-1.5 t-small tabular" aria-hidden="true">
                   {shares.map((s) => (
-                    <li key={s.key} className="flex items-baseline justify-between gap-4 border-b border-current/25 pb-1.5 last:border-0">
+                    <li key={s.key} className="flex items-baseline justify-between gap-4 pb-1">
                       <span className="opacity-85">
                         {s.key === 'fruit' ? t('fruitOf', { fruit: d.flavour[locale].toLowerCase() }) : t(`part.${s.key}`)}
                       </span>

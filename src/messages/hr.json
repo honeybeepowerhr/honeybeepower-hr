@@ -167,16 +167,17 @@
     "viewProducts": "Pogledaj proizvode",
     "noImage": "Nema slike",
     "remove": "Ukloni",
-    "whatsappBtn": "Pošalji WhatsAppom",
-    "emailBtn": "Pošalji e-mailom",
-    "inquiryHint": "Ništa se ne plaća na stranici. Javljamo se s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman).",
+    "whatsappBtn": "Naruči putem WhatsAppa",
+    "emailBtn": "Pošalji upit e-mailom",
+    "inquiryHint": "Narudžbu dogovaraš izravno s nama. Poruka sadrži proizvode, okuse, količine i cijene; nakon slanja javljamo se s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman). Na stranici se ništa ne plaća.",
     "close": "Zatvori",
-    "subtotal": "Međuzbroj",
+    "subtotal": "Ukupno proizvodi",
     "partialSubtotal": "Proizvodi bez cijene u cjeniku nisu uračunati; cijenu potvrđujemo u odgovoru.",
     "priceOnEnquiry": "cijena na upit",
     "quantityFor": "Količina: {name}",
     "decrease": "Smanji količinu: {name}",
-    "increase": "Povećaj količinu: {name}"
+    "increase": "Povećaj količinu: {name}",
+    "holidayHint": "✦ Naručuješ za blagdane? U poruci napiši do kada ti treba, pa ćemo dogovoriti dostavu."
   },
   "catalogue": {
     "heading": "Svi proizvodi",
@@ -207,7 +208,8 @@
     "siteNav": "Stranice",
     "backToTop": "Na vrh",
     "contactLead": "Pitanja i narudžbe",
-    "distributor": "distributer za Hrvatsku"
+    "distributor": "distributer za Hrvatsku",
+    "holiday": "Sretni blagdani i uspješna 2027. Hvala što treniraš s nama."
   },
   "contactPage": {
     "badge": "Kontaktirajte nas",
@@ -506,7 +508,10 @@
     "naranča": "naranča",
     "lješnjak-čokolada": "lješnjak-čokolada",
     "banana-vanilija": "banana-vanilija",
-    "jagoda-šlag": "jagoda-šlag"
+    "jagoda-šlag": "jagoda-šlag",
+    "čokolada": "čokolada",
+    "banana": "banana",
+    "jagoda": "jagoda"
   },
   "calculator": {
     "intro": "Ugljikohidrati za oporavak nakon vrlo intenzivnog ili dugotrajnog napora: 4 g po kilogramu tjelesne težine, iz svih izvora, u dozama.",
@@ -532,18 +537,21 @@
   },
   "home": {
     "hero": {
-      "before": "Gel, izotonik",
-      "after": "i whey.",
-      "lead": "Energetski gelovi od meda, izotonični napitci i whey protein. Proizvodi ih APIMAR iz Poljske, a iz Našica šalje Planet Bio.",
+      "before": "Energija",
+      "after": "od meda.",
+      "lead": "Energetski gelovi od meda i voća, izotonični napitci i whey protein za sve koji treniraju. Kratak sastav, sve piše na deklaraciji.",
       "cta": "Pogledaj proizvode",
-      "secondary": "Izračunaj oporavak",
+      "secondary": "Pronađi proizvod za svoj trening",
       "statHoneyValue": "91–95,5 %",
       "statHoney": "višecvjetnog meda u gelu",
       "statCarbsValue": "29–32,8 g",
       "statCarbs": "ugljikohidrata u gelu od 40 g",
       "statIngredientsValue": "3–4",
       "statIngredients": "sastojka, ništa drugo",
-      "pouchesLabel": "Okusi gela"
+      "pouchesLabel": "Okusi gela",
+      "scroll": "Listaj",
+      "note": "Naručuješ putem WhatsAppa ili e-maila, a dostavu i plaćanje dogovaramo izravno s tobom.",
+      "holiday": "Sretni blagdani i uspješna 2027."
     },
     "ingredients": {
       "title": "Tri ili četiri sastojka.",
@@ -615,7 +623,9 @@
       "play": {
         "verb": "Igraj.",
         "caption": "Rukometna ekipa u dresovima Honey Bee Power."
-      }
+      },
+      "title": "Pronađi proizvod za svoj sport",
+      "lead": "Odaberi sport i pogledaj koji gelovi, izotonik ili whey mu odgovaraju, uz vodiče kako ih koristiti."
     },
     "recovery": {
       "title": "Oporavi se."
@@ -673,6 +683,50 @@
       "a5": "Šaljemo iz Našica, obično za 1–3 radna dana nakon što potvrdimo narudžbu.",
       "q6": "Tko proizvodi Honey Bee Power?",
       "a6": "P.P.H. APIMAR iz Baranówa u Poljskoj. Planet Bio iz Našica je distributer za Hrvatsku."
+    },
+    "chapters": {
+      "label": "Poglavlja",
+      "uvod": "Uvod",
+      "sastav": "Sastav",
+      "poledina": "Poleđina",
+      "proizvodi": "Proizvodi",
+      "paketi": "Paketi",
+      "sport": "Sport",
+      "oporavak": "Oporavak",
+      "prica": "Priča",
+      "cijene": "Cijene",
+      "pitanja": "Pitanja",
+      "kolekcija": "Kolekcija"
+    },
+    "ring": {
+      "title": "Cijela kolekcija",
+      "lead": "Svi pojedinačni proizvodi na jednom mjestu. Zavrti krug i klikni proizvod koji te zanima.",
+      "prev": "Prethodni proizvod",
+      "next": "Sljedeći proizvod",
+      "hint": "Povuci za okretanje · klikni za detalje",
+      "onRequest": "Cijena na upit",
+      "kind": {
+        "gel": "Energetski gel",
+        "iso": "Izotonični napitak",
+        "whey": "Whey protein"
+      },
+      "flavour": {
+        "naranca": "Naranča",
+        "limun": "Limun",
+        "malina": "Malina",
+        "ljesnjakCokolada": "Lješnjak-čokolada",
+        "bananaVanilija": "Banana-vanilija",
+        "jagodaSlag": "Jagoda-šlag"
+      }
+    },
+    "gifts": {
+      "kicker": "Blagdanski pokloni",
+      "title": "Pokloni energiju",
+      "lead": "Paketi koji uz proizvode dolaze s poklonom: majicom, vrećicom-ruksakom ili šejkerom. Za trkača, biciklista ili ekipu iz teretane.",
+      "tag": "S poklonom",
+      "gift": "Poklon",
+      "cta": "Odaberi okuse",
+      "note": "Naručuješ putem WhatsAppa ili e-maila; dostavu i plaćanje dogovaramo izravno s tobom."
     }
   },
   "consent": {
@@ -752,11 +806,13 @@
     "zoomOpen": "Otvori deklaraciju u punoj veličini",
     "zoomClose": "Zatvori",
     "compositionLabel": "Sastav po udjelu",
-    "pricePerPack": "po kutiji od 10 gelova"
+    "pricePerPack": "po kutiji od 10 gelova",
+    "giftIdea": "Tražiš poklon za nekoga tko trenira? Paketi dolaze s majicom, vrećicom-ruksakom ili šejkerom.",
+    "giftIdeaLink": "Pogledaj pakete"
   },
   "bundles": {
     "title": "Paketi",
-    "lead": "Gotove kombinacije gelova, izotonika, wheyja i šejkera. Okuse biraš sam, a paket dodaješ u upit.",
+    "lead": "Šest gotovih paketa gelova, izotonika, wheyja i šejkera po akcijskim cijenama. Okuse biraš sam, a paket dodaješ u upit.",
     "price": "Cijena paketa",
     "from": "od",
     "cta": "Odaberi okuse",
@@ -779,18 +835,24 @@
     "others": "Ostali paketi",
     "back": "Svi paketi",
     "homeTitle": "Gotovi paketi.",
-    "homeLead": "Gelovi, izotonik, whey i šejker u gotovim paketima. Okuse biraš sam.",
+    "homeLead": "Šest gotovih paketa po akcijskim cijenama, uz neke i poklon. Okuse biraš sam.",
     "all": "Svi paketi",
     "coverAlt": "{name}: sadržaj paketa",
     "metaTitle": "Paketi: gelovi, izotonik, whey i šejker",
-    "metaDescription": "Gotovi paketi Honey Bee Power: mali, srednji i veliki paket, gel paket 30 i paket iznenađenja. Okuse biraš sam, kupnja na upit.",
-    "stripLead": "Gotovi paketi s gelovima, izotonikom, wheyjem i šejkerom. Okuse biraš sam.",
+    "metaDescription": "Paketi Honey Bee Power od 30,00 € do 260,00 €: gelovi, izotonik, whey 700 g i 2 kg, šejker, uz poklon majicu ili vrećicu-ruksak. Okuse biraš sam, kupnja na upit.",
+    "stripLead": "Šest gotovih paketa po akcijskim cijenama. Okuse biraš sam.",
     "stripCta": "Pogledaj pakete",
     "priceNote": "Cijena paketa, kupnja na upit.",
     "boxNote": "Gelovi dolaze u kutijama od 10 komada istog okusa. Odaberi okus za svaku kutiju.",
     "chosenBoxes": "Odabrano {count} od {total, plural, one {# kutije} few {# kutije} other {# kutija}}",
     "remainingBoxes": "Još odaberi {count, plural, one {# kutiju} few {# kutije} other {# kutija}}",
-    "gelsCount": "{count} gelova"
+    "gelsCount": "{count} gelova",
+    "gift": "Poklon",
+    "giftFree": "Gratis uz paket",
+    "separately": "Kupljeno pojedinačno po cjeniku: {price}",
+    "separatelyShort": "Pojedinačno: {price}",
+    "saving": "U paketu plaćaš {amount} manje",
+    "giftBadge": "S poklonom"
   },
   "gallery": {
     "title": "Galerija",

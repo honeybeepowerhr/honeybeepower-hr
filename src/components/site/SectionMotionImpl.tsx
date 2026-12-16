@@ -20,33 +20,87 @@ export function SectionMotionImpl() {
     if (!main) return
     const mm = gsap.matchMedia()
 
+    // 0. Uvod: blaga paralaksa bez zadržavanja i bez zumiranja. Proizvodi se pri skrolanju
+    //    dižu različitom brzinom, naslov i sjaj polako blijede.
+    mm.add('all', () => {
+      const hero = document.querySelector<HTMLElement>('.hero-cine')
+      if (!hero) return
+      const q = gsap.utils.selector(hero)
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
+      })
+      tl.to(q('.hero-cine-main img'), { yPercent: -14 }, 0)
+        .to(q('.hero-cine-left img'), { yPercent: -32 }, 0)
+        .to(q('.hero-cine-right img'), { yPercent: -26 }, 0)
+        .to(q('.hero-cine-title'), { yPercent: -25, opacity: 0.35 }, 0)
+        .to(q('.hero-cine-glow'), { opacity: 0.5 }, 0)
+
+      // pokazivač pomiče proizvode u dubini (samo uz miš)
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      const layers = [
+        { el: q('.hero-cine-main .hero-cine-depth'), d: 18 },
+        { el: q('.hero-cine-left .hero-cine-depth'), d: -30 },
+        { el: q('.hero-cine-right .hero-cine-depth'), d: -30 },
+      ].map(({ el, d }) => ({ d, x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' }) }))
+      const onMove = (e: PointerEvent) => {
+        const nx = e.clientX / window.innerWidth - 0.5
+        const ny = e.clientY / window.innerHeight - 0.5
+        layers.forEach((l) => { l.x(nx * l.d); l.y(ny * l.d) })
+      }
+      hero.addEventListener('pointermove', onMove)
+      return () => hero.removeEventListener('pointermove', onMove)
+    })
+
     // Uvod i glavna fotografija proizvoda ulaze čistim CSS-om (bez čekanja na skripte).
     // Ostalo se inicijalizira kad je preglednik slobodan, da ne drži prvo iscrtavanje.
-    const run = () => mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const run = () => mm.add('all', () => {
       const vh = window.innerHeight
       const below = (el: Element) => el.getBoundingClientRect().top > vh * 0.92
 
-      // 1a. Naslovi sekcija: redak po redak izlaze odozdo
+      // 1a. Naslovi sekcija (po uzoru na Corn Revolution): slova izranjaju iz zamućenja jedno za drugim,
+      //     a kad se skrola natrag iznad naslova, ponovno nestaju.
       gsap.utils
         .toArray<HTMLElement>('.t-head, .t-display', main)
-        .filter((el) => !el.matches('[data-hero-title], [data-verb], [data-no-reveal]') && !el.closest('[data-hero-title], [data-panel], header, footer, #poledina') && below(el))
+        .filter((el) => !el.matches('[data-hero-title], [data-verb], [data-no-reveal]') && !el.closest('[data-hero-title], [data-panel], header, footer') && below(el))
         .forEach((el) => {
           el.removeAttribute('data-reveal')
           el.setAttribute('data-split', '')
           SplitText.create(el, {
-            type: 'lines',
+            type: 'words,chars',
             autoSplit: true,
             onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 70,
-                opacity: 0,
-                duration: 1.1,
-                ease: 'expo.out',
-                stagger: 0.09,
-                scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-              }),
+              gsap.fromTo(
+                self.chars,
+                { opacity: 0, yPercent: 60, filter: 'blur(12px)' },
+                {
+                  opacity: 1,
+                  yPercent: 0,
+                  filter: 'blur(0px)',
+                  duration: 0.9,
+                  ease: 'expo.out',
+                  stagger: { each: 0.025, from: 'start' },
+                  scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+                },
+              ),
           })
         })
+
+      // 1a2. Sekcije naslovnice kao filmski kadrovi: ulaze iz dubine, odlaze prema gore i blijede.
+      if (document.querySelector('.hero-cine')) {
+        gsap.utils.toArray<HTMLElement>(':scope > section:not(.hero-cine)', main).forEach((sec) => {
+          gsap.fromTo(
+            sec,
+            { y: 70, scale: 0.975 },
+            { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 55%', scrub: 0.6 } },
+          )
+          gsap.fromTo(
+            sec,
+            { opacity: 1, y: 0 },
+            { opacity: 0.55, y: -50, ease: 'none', immediateRender: false, scrollTrigger: { trigger: sec, start: 'bottom 40%', end: 'bottom top', scrub: 0.6 } },
+          )
+        })
+      }
 
       // 1b. Paralaksa: elementi s [data-parallax] putuju sporije ili brže od skrola
       gsap.utils.toArray<HTMLElement>('[data-parallax]', main).forEach((el) => {
