@@ -2191,7 +2191,7 @@ header.sticky {
   transform-origin: 50% calc(var(--len) * -1);
   translate: -50% var(--len);
   animation: bauble-sway 5.5s ease-in-out infinite;
-  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.5)) drop-shadow(0 0 18px rgb(247 171 18 / 0.25));
+  filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.65)) drop-shadow(0 0 14px rgb(255 200 90 / 0.55));
 }
 
 /* nit od vrha zaslona do kuglice */
@@ -2200,14 +2200,13 @@ header.sticky {
   position: absolute;
   left: 50%;
   bottom: 100%;
-  width: 1px;
+  width: 2px;
   height: var(--len);
-  background: linear-gradient(to bottom, rgb(247 171 18 / 0), rgb(247 171 18 / 0.7));
+  translate: -50% 0;
+  background: linear-gradient(to bottom, rgb(255 210 122 / 0.15), #ffd27a);
+  box-shadow: 0 0 6px rgb(255 210 122 / 0.5);
 }
 
-.holiday-bauble-honey { color: #f7ab12; }
-.holiday-bauble-gold { color: #c98a1b; }
-.holiday-bauble-cream { color: #e8951a; }
 
 @keyframes bauble-sway {
   0%, 100% { rotate: -4deg; }
@@ -2262,13 +2261,13 @@ header.sticky {
   .holiday-bauble:nth-child(5) {
     display: none;
   }
-  /* manje i bliže rubu, da ne prekrivaju naslov */
-  .holiday-bauble {
-    scale: 0.55;
+  /* na mobitelu: cijele na zaslonu, uz kutove, na kratkoj niti pokraj čestitke */
+  .holiday-bauble:nth-child(1) { left: 9% !important; --len: 14px !important; --size: 46px !important; }
+  .holiday-bauble:nth-child(3) { left: 91% !important; --len: 34px !important; --size: 40px !important; }
+  .holiday-bauble:nth-child(4) { display: none; }
+  .holiday .hero-cine-title {
+    padding-top: clamp(4.25rem, 10svh, 5.5rem);
   }
-  .holiday-bauble:nth-child(1) { left: 5% !important; }
-  .holiday-bauble:nth-child(3) { left: 90% !important; }
-  .holiday-bauble:nth-child(4) { left: 97% !important; }
 }
 
 /* Prava fotografija saća iza uvoda */
