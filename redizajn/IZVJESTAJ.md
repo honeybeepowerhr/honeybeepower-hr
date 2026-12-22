@@ -338,3 +338,8 @@ Tekstovi: `redizajn/prijevodi/*.py` → `python redizajn/prijevodi/merge.py`. Sl
   - `src/components/site/LoopVideo.tsx`
   - `src/components/site/SectionMotion.tsx`
   - `src/components/site/SectionMotionImpl.tsx`
+
+### Dorada 22. 12. 2026. navečer
+
+- Snijeg je sada u svim crvenim i zelenim kućicama (proizvodi, paketi, kategorije, vodiči, priča), ne samo na stranici proizvoda i paketa.
+- Jelova grana manja je i uvijek iza proizvoda.
