@@ -1,50 +1,35 @@
 import Link from 'next/link'
-import { useLocale, useTranslations } from 'next-intl'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { getTranslations } from 'next-intl/server'
+import type { Locale } from '@/types'
+import { PageHead } from '@/components/shop/PageHead'
 
 /** Gdje kupiti: dok nema potvrđenih prodajnih mjesta, kupuje se izravno od distributera. */
-export default function WhereToBuyClient() {
-  const t = useTranslations('whereToBuyPage')
-  const locale = useLocale()
+export default async function WhereToBuyClient({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'whereToBuyPage' })
   const prefix = locale === 'hr' ? '' : `/${locale}`
-  const steps = [t('step1'), t('step2'), t('step3'), t('step4')]
 
   return (
-    <>
-      <SectionMotion />
-      <section className="grid-12 items-stretch" aria-labelledby="gdje-title">
-        <div className="frame col-span-12 flex flex-col justify-end gap-6 py-14 md:col-span-9 md:py-20">
-          <h1 id="gdje-title" className="t-display">{t('title')}</h1>
-          <p className="t-lead measure">{t('subtitle')}</p>
-        </div>
-      </section>
-
-      <section className="on-ink" aria-labelledby="kako-title">
-        <div className="frame grid-12 gap-y-10 py-20 md:py-28">
-          <h2 id="kako-title" className="t-head col-span-12 md:col-span-5">{t('howTitle')}</h2>
-          <ol className="col-span-12 space-y-6 md:col-span-7">
-            {steps.map((s, i) => (
-              <li key={i} data-reveal className="grid grid-cols-[3rem_1fr] items-baseline gap-4 text-[length:var(--text-lead)] leading-[1.3]">
-                <span aria-hidden="true" className="font-medium tabular">{i + 1}.</span>
-                <span>{s}</span>
+    <div className="frame page">
+      <PageHead locale={locale} title={t('title')} lead={t('subtitle')} />
+      <div className="mt-9 grid items-start gap-x-15 gap-y-10 lg:grid-cols-2">
+        <section aria-labelledby="kako-title">
+          <h2 id="kako-title" className="h2">{t('howTitle')}</h2>
+          <ol className="rows mt-3">
+            {[1, 2, 3, 4].map((i) => (
+              <li key={i} className="flex gap-3.5">
+                <span aria-hidden="true" className="tabular font-semibold text-red">{i}.</span>
+                <span>{t(`step${i}`)}</span>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="mjesta-title">
-        <div className="grid-12 gap-y-8">
-          <h2 id="mjesta-title" className="t-head col-span-12 md:col-span-5">{t('shopsTitle')}</h2>
-          <div className="col-span-12 md:col-span-7">
-            <p className="text-[length:var(--text-lead)] leading-[1.3]">{t('shopsText')}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href={`${prefix}/proizvodi`} className="btn btn-honey">{t('ctaProducts')}</Link>
-              <Link href={`${prefix}/b2b`} className="btn btn-ghost">{t('ctaB2b')}</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+          <Link href={`${prefix}/proizvodi`} className="btn mt-7">{t('ctaProducts')}</Link>
+        </section>
+        <section className="box" aria-labelledby="mjesta-title">
+          <h2 id="mjesta-title" className="h2">{t('shopsTitle')}</h2>
+          <p className="mt-2.5">{t('shopsText')}</p>
+          <Link href={`${prefix}/b2b`} className="btn btn-line mt-6">{t('ctaB2b')}</Link>
+        </section>
+      </div>
+    </div>
   )
 }

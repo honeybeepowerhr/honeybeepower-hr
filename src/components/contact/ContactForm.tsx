@@ -55,18 +55,18 @@ export default function ContactForm() {
 
   if (done) {
     return (
-      <div role="status" className="bg-surface p-8">
-        <p className="t-head text-[length:var(--text-sub)]">{t('successTitle')}</p>
+      <div role="status">
+        <p className="h3">{t('successTitle')}</p>
         <p className="mt-4 t-body">{t('successText')}</p>
       </div>
     )
   }
 
   const input = (name: keyof typeof form, label: string, type: string, auto: string, required = true) => (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id(name)} className="t-body font-medium">
+    <div>
+      <label htmlFor={id(name)} className="field-label">
         {label}
-        {!required && <span className="t-small font-normal"> ({t('optional')})</span>}
+        {!required && <span className="font-normal"> ({t('optional')})</span>}
       </label>
       <input
         id={id(name)}
@@ -79,37 +79,37 @@ export default function ContactForm() {
         aria-describedby={errors[name] ? `${id(name)}-err` : undefined}
         className="field-input"
       />
-      {errors[name] && <p id={`${id(name)}-err`} className="t-small font-medium text-[color:var(--color-alert)]">{t(`error.${name}`)}</p>}
+      {errors[name] && <p id={`${id(name)}-err`} className="field-error">{t(`error.${name}`)}</p>}
     </div>
   )
 
   return (
-    <form onSubmit={submit} noValidate className={`space-y-6 ${shake ? 'shake' : ''}`} key={shake}>
+    <form onSubmit={submit} noValidate className="space-y-4" key={shake}>
       {input('fullName', t('nameLabel'), 'text', 'name')}
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {input('email', t('emailLabel'), 'email', 'email')}
         {input('phone', t('phoneLabel'), 'tel', 'tel', false)}
       </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={id('message')} className="t-body font-medium">{t('messageLabel')}</label>
+      <div>
+        <label htmlFor={id('message')} className="field-label">{t('messageLabel')}</label>
         <textarea
           id={id('message')}
-          rows={6}
+          rows={4}
           value={form.message}
           onChange={set('message')}
           required
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? `${id('message')}-err` : undefined}
-          className="field-input min-h-40"
+          className="field-input min-h-28"
         />
-        {errors.message && <p id={`${id('message')}-err`} className="t-small font-medium text-[color:var(--color-alert)]">{t('error.message')}</p>}
+        {errors.message && <p id={`${id('message')}-err`} className="field-error">{t('error.message')}</p>}
       </div>
-      {netError && <p role="alert" className="t-body font-medium text-[color:var(--color-alert)]">{netError}</p>}
-      <p className="t-small measure">
+      {netError && <p role="alert" className="field-error">{netError}</p>}
+      <p className="t-small text-muted">
         {t('privacy')}{' '}
         <Link href={`${locale === 'hr' ? '' : `/${locale}`}/politika-privatnosti`} className="link">{t('privacyLink')}</Link>
       </p>
-      <button type="submit" disabled={sending} className="btn btn-honey">{sending ? t('sending') : t('submit')}</button>
+      <button type="submit" disabled={sending} className="btn w-full">{sending ? t('sending') : t('submit')}</button>
     </form>
   )
 }

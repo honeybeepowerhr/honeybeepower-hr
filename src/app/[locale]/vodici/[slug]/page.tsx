@@ -6,7 +6,8 @@ import { buildBreadcrumbSchema, buildFAQPageSchema } from '@/lib/seo/schemas'
 import { pageMetadata, localeUrl, SITE_URL, absoluteUrl } from '@/lib/seo/site'
 import { GUIDES, getGuideBySlug, getGuides, type GuideBlock } from '@/lib/guides-data'
 import { FaqList } from '@/components/site/FaqList'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { nb } from '@/lib/shop'
 import type { Locale } from '@/types'
 
 export const revalidate = 3600
@@ -38,21 +39,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 function Block({ block, prefix }: { block: GuideBlock; prefix: string }) {
   switch (block.type) {
     case 'h2':
-      return <h2 data-reveal className="mt-14 font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.05]">{block.text}</h2>
+      return <h2>{block.text}</h2>
     case 'p':
-      return <p data-reveal className="mt-5">{block.text}</p>
+      return <p>{nb(block.text)}</p>
     case 'list':
       return (
-        <ul data-reveal className="mt-5 list-disc space-y-2 pl-6">
-          {block.items.map((i) => <li key={i}>{i}</li>)}
+        <ul>
+          {block.items.map((i) => <li key={i}>{nb(i)}</li>)}
         </ul>
       )
     case 'link':
-      return (
-        <p className="mt-6">
-          <Link href={`${prefix}${block.href}`} className="link font-medium">{block.text} →</Link>
-        </p>
-      )
+      return <p><Link href={`${prefix}${block.href}`} className="more">{block.text}</Link></p>
   }
 }
 
@@ -88,54 +85,41 @@ export default async function GuidePage({ params }: { params: Promise<{ locale: 
         { name: guide.title, url: localeUrl(locale, `/vodici/${slug}`) },
       ])} />
       <JsonLd schema={buildFAQPageSchema(guide.faq.map((f, i) => ({ _key: String(i), question: { hr: f.q, en: f.q, de: f.q }, answer: { hr: f.a, en: f.a, de: f.a } })), 'hr')} />
-      <SectionMotion />
+      <div className="frame page">
+        <PageHead locale={locale} title={guide.title} lead={nb(guide.lead)} trail={[{ label: L.guides[locale], href: `${prefix}/vodici` }]} />
+        <p className="t-small mt-4 text-muted">
+          {L.author[locale]}: {guide.author} · {L.updated[locale]}: <time dateTime={guide.isoUpdated}>{date}</time> · {guide.readMinutes} {L.read[locale]}
+        </p>
 
-      <header className="field-honey border-b-2 border-ink">
-        <div className="frame grid-12 gap-y-8 pb-12 pt-10 md:pb-16 md:pt-14">
-          <p className="col-span-12 t-small font-medium">
-            <Link href={`${prefix}/vodici`} className="link">← {L.guides[locale]}</Link>
-          </p>
-          <h1 className="t-head col-span-12 lg:col-span-10">{guide.title}</h1>
-          <p className="col-span-12 t-lead measure lg:col-span-8">{guide.lead}</p>
-          <dl className="col-span-12 flex flex-wrap gap-x-8 gap-y-2 t-small">
-            <div className="flex gap-2"><dt>{L.author[locale]}:</dt><dd className="font-medium">{guide.author}</dd></div>
-            <div className="flex gap-2"><dt>{L.updated[locale]}:</dt><dd className="font-medium"><time dateTime={guide.isoUpdated}>{date}</time></dd></div>
-            <div><dd>{guide.readMinutes} {L.read[locale]}</dd></div>
-          </dl>
-        </div>
-      </header>
-
-      <div className="frame grid-12 py-16 md:py-24">
-        <div className="col-span-12 t-body md:col-span-8 md:col-start-3 lg:col-span-6 lg:col-start-4">
-          {guide.body.map((b, i) => <Block key={i} block={b} prefix={prefix} />)}
-          <p className="mt-10 t-small">{L.note[locale]}</p>
-        </div>
-      </div>
-
-      <section className="frame section pt-0" aria-labelledby="vodic-faq">
-        <FaqList id="vodic-faq" title={L.faq[locale]} items={guide.faq} />
-      </section>
-
-      <footer className="field-surface">
-        <div className="frame grid-12 gap-y-10 py-16">
-          <div className="col-span-12 md:col-span-7">
-            <h2 className="t-body font-medium">{L.sources[locale]}</h2>
-            <ol className="mt-3 list-decimal space-y-1 pl-5 t-small">
-              {guide.sources.map((s) => (
-                <li key={s.url}><a href={s.url} className="link" rel="noopener" target="_blank">{s.label}</a></li>
-              ))}
-            </ol>
+        <div className="mt-8 grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,44rem)_1fr]">
+          <div>
+            <div className="prose [&>h2:first-child]:mt-0">
+              {guide.body.map((b, i) => <Block key={i} block={b} prefix={prefix} />)}
+              <p className="t-small text-muted">{L.note[locale]}</p>
+            </div>
+            <section className="mt-12" aria-labelledby="vodic-faq">
+              <h2 id="vodic-faq" className="h3 mb-4">{L.faq[locale]}</h2>
+              <FaqList items={guide.faq.map((f) => ({ q: f.q, a: nb(f.a) }))} />
+            </section>
+            <section className="mt-10" aria-labelledby="vodic-izvori">
+              <h2 id="vodic-izvori" className="h3 mb-3">{L.sources[locale]}</h2>
+              <ol className="t-small list-decimal space-y-1 pl-5 text-muted">
+                {guide.sources.map((x) => (
+                  <li key={x.url}><a href={x.url} className="link" rel="noopener" target="_blank">{x.label}</a></li>
+                ))}
+              </ol>
+            </section>
           </div>
-          <nav className="col-span-12 md:col-span-5" aria-label={L.more[locale]}>
-            <h2 className="t-body font-medium">{L.more[locale]}</h2>
-            <ul className="mt-3 space-y-2">
+          <nav className="box lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]" aria-labelledby="jos-vodica">
+            <h2 id="jos-vodica" className="h3 mb-2">{L.more[locale]}</h2>
+            <ul className="rows [&>li:last-child]:border-0 [&>li:last-child]:pb-0">
               {others.map((g) => (
-                <li key={g.slug}><Link href={`${prefix}/vodici/${g.slug}`} className="link t-body">{g.title}</Link></li>
+                <li key={g.slug} className="py-2.5!"><Link href={`${prefix}/vodici/${g.slug}`} className="hover:underline">{g.title}</Link></li>
               ))}
             </ul>
           </nav>
         </div>
-      </footer>
+      </div>
     </article>
   )
 }

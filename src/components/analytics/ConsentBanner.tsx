@@ -24,7 +24,6 @@ export function ConsentBanner() {
     const reopen = () => {
       document.documentElement.classList.remove('consent-done')
       setHidden(false)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen)
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen)
@@ -44,22 +43,16 @@ export function ConsentBanner() {
   if (hidden) return null
 
   return (
-    <section aria-label={t('label')} className="consent-bar on-ink">
-      <div className="flex flex-col gap-3 px-4 py-3.5">
-        <p className="t-small measure">
-          {t('text')}{' '}
-          <Link href={`${prefix}/politika-privatnosti`} className="link">
-            {t('more')}
-          </Link>
-        </p>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => decide('denied')} className="btn btn-ghost min-h-11 flex-1 px-3 t-small">
-            {t('necessary')}
-          </button>
-          <button type="button" onClick={() => decide('granted')} className="btn btn-honey min-h-11 flex-1 px-3 t-small">
-            {t('acceptAll')}
-          </button>
-        </div>
+    <section aria-label={t('label')} className="consent-bar">
+      <p className="t-small">
+        {t('text')}{' '}
+        <Link href={`${prefix}/politika-privatnosti`} className="link">
+          {t('more')}
+        </Link>
+      </p>
+      <div className="mt-3 flex gap-2.5">
+        <button type="button" onClick={() => decide('denied')} className="btn btn-line btn-sm flex-1">{t('necessary')}</button>
+        <button type="button" onClick={() => decide('granted')} className="btn btn-sm flex-1">{t('acceptAll')}</button>
       </div>
     </section>
   )

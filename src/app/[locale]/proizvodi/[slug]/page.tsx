@@ -10,7 +10,6 @@ import { PRODUCT_FAQ, kindForCategory, l } from '@/lib/product-content'
 import { getDeclaration, formatNumber } from '@/lib/declarations'
 import { ProductDetail } from '@/components/product/ProductDetail'
 import { CategoryPage, CATEGORY_COPY } from '@/components/product/CategoryPage'
-import { SectionMotion } from '@/components/site/SectionMotion'
 
 export const revalidate = 3600
 
@@ -81,7 +80,6 @@ export default async function ProductOrCategoryPage({ params }: PageProps) {
             { name, url: localeUrl(locale, `/proizvodi/${slug}`) },
           ])}
         />
-        <SectionMotion />
         <CategoryPage category={slug} locale={locale} />
       </>
     )
@@ -111,7 +109,6 @@ export default async function ProductOrCategoryPage({ params }: PageProps) {
           { name, url: localeUrl(locale, `/proizvodi/${slug}`) },
         ])}
       />
-      <SectionMotion />
       <ProductDetail product={product} locale={locale} />
     </>
   )

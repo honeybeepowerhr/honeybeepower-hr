@@ -291,3 +291,50 @@ Vlastite fotografije (proizvodi, 25 s događaja, video) su klijentove; na njima 
 ## 8. Alati
 
 Tekstovi: `redizajn/prijevodi/*.py` → `python redizajn/prijevodi/merge.py`. Slike za dijeljenje: `redizajn/og/make_og.py`. Copy deck naslovnice: `redizajn/copy-deck-naslovnica.md`.
+
+## Novi izgled: klasična trgovina s blagdanskim ukrasima (22. 12. 2026.)
+
+- Nov izgled svih stranica i svih pet jezika: bijela podloga, crveno zaglavlje, zeleno podnožje, medeni gumbi, naslovi Saira Extra Condensed, tekst Figtree. Stilovi su u `src/app/globals.css`, zajedničke komponente u `src/components/shop/`.
+- Blagdanski ukrasi (snijeg, lampice, grana, brežuljci, crveno-zelene pozadine, traka „Paket 1 kao poklon”) vide se samo u razdoblju iz `src/lib/season.ts`. Nakon toga ostaje isti raspored s krem pozadinama.
+- Nova stranica `/kosarica` (noindex). U kupnji „Upit” zamijenjen je s „Košarica”; model je isti: košarica se šalje kao upit WhatsAppom ili e-mailom, na stranici se ništa ne plaća, i to na stranici košarice piše.
+- U uvjetima prodaje (hr, en) „dodaje u upit” promijenjeno je u „dodaje u košaricu i šalje je kao upit”. Smisao je isti.
+- Izotonik 15 g, whey 33 g i whey 2 kg sada se biraju kao pakiranje na stranici proizvoda, po cijenama iz službenog cjenika.
+- Naslovnica ima sedam sekcija. Uklonjeni su: vrteći krug proizvoda, video, sastojci, poleđina, sportovi, kalkulator, priča, galerija, cjenik i pitanja. Sadržaj ostaje na vlastitim stranicama; video više nije nigdje prikazan.
+- B2B obrazac ima četiri polja za količine umjesto šesnaest.
+- Uklonjene su animacije pri skrolanju, svjetlo iza miša i glatko skrolanje (GSAP, Lenis). Paketi `gsap`, `@gsap/react` i `lenis` više se ne koriste.
+- Paketi s wheyjem od 2 kg prikazani su posudom od 700 g, uz oznaku „2 kg” i napomenu. Treba fotografija pakiranja od 2 kg.
+- Prijevodi novih tekstova (en, de, sl, pl) čekaju provjeru.
+- Datoteke koje se više ne koriste i smiju se obrisati:
+  - `src/components/bundles/BundleVisual.tsx`
+  - `src/components/bundles/BundlesStrip.tsx`
+  - `src/components/home/BackLabelShowcase.tsx`
+  - `src/components/home/BundlesSection.tsx`
+  - `src/components/home/ChapterNav.tsx`
+  - `src/components/home/ClubsCta.tsx`
+  - `src/components/home/HexField.tsx`
+  - `src/components/home/HexFieldLoader.tsx`
+  - `src/components/home/HolidayBaubles.tsx`
+  - `src/components/home/HolidayGifts.tsx`
+  - `src/components/home/HomeHero.tsx`
+  - `src/components/home/HoneyParticles.tsx`
+  - `src/components/home/HoneyParticlesLoader.tsx`
+  - `src/components/home/IngredientTicker.tsx`
+  - `src/components/home/IngredientsSection.tsx`
+  - `src/components/home/PriceListSection.tsx`
+  - `src/components/home/ProductCarousel.tsx`
+  - `src/components/home/ProductLinesSection.tsx`
+  - `src/components/home/ProductRingSection.tsx`
+  - `src/components/home/SportPanels.tsx`
+  - `src/components/home/StorySection.tsx`
+  - `src/components/home/TrackGallery.tsx`
+  - `src/components/product/CompositionDonut.tsx`
+  - `src/components/product/LabelZoom.tsx`
+  - `src/components/product/ProductStage.tsx`
+  - `src/components/product/ProductStickyBuy.tsx`
+  - `src/components/site/Experience.tsx`
+  - `src/components/site/ExperienceImpl.tsx`
+  - `src/components/site/HiveTop.tsx`
+  - `src/components/site/HolidayGarland.tsx`
+  - `src/components/site/LoopVideo.tsx`
+  - `src/components/site/SectionMotion.tsx`
+  - `src/components/site/SectionMotionImpl.tsx`

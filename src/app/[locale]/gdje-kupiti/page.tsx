@@ -44,7 +44,7 @@ export default async function WhereToBuyPage({ params }: { params: Promise<{ loc
     <>
       <JsonLd schema={storeSchema} />
       <JsonLd schema={breadcrumbSchema} />
-      <WhereToBuyClient />
+      <WhereToBuyClient locale={locale} />
     </>
   )
 }

@@ -6,6 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { useLocale, useTranslations } from 'next-intl'
 import { REAL_PRODUCTS } from '@/lib/products-data'
 import { getGuides } from '@/lib/guides-data'
+import { productTitle } from '@/lib/shop'
 import { SPORTS } from '@/lib/product-content'
 import type { Locale } from '@/types'
 
@@ -24,7 +25,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
 
   const items = useMemo(
     () => [
-      ...REAL_PRODUCTS.map((p) => ({ id: p._id, title: (p.name[locale] || p.name.hr).replace(/^Honey Bee Power\s+/, ''), category: t('product'), url: `${prefix}/proizvodi/${p.slug}` })),
+      ...REAL_PRODUCTS.map((p) => ({ id: p._id, title: productTitle(p, locale), category: t('product'), url: `${prefix}/proizvodi/${p.slug}` })),
       ...getGuides(locale).map((g) => ({ id: g.slug, title: g.title, category: t('guide'), url: `${prefix}/vodici/${g.slug}` })),
       ...SPORTS.map((s) => ({ id: s.slug, title: s.name[locale], category: tNav('sport'), url: `${prefix}/sport/${s.slug}` })),
       { id: 'recovery', title: tNav('recovery'), category: t('page'), url: `${prefix}/oporavak-nakon-treninga` },
@@ -56,20 +57,20 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               onChange={(e) => setQuery(e.target.value)}
               className="field-input"
             />
-            <Dialog.Close className="link min-h-11 px-1 t-body font-medium">{t('closeLabel')}</Dialog.Close>
+            <Dialog.Close className="link min-h-11 shrink-0 px-1">{tNav('close')}</Dialog.Close>
           </div>
-          <div className="mt-6 max-h-[56svh] overflow-y-auto" aria-live="polite">
+          <div className="mt-4 max-h-[60svh] overflow-y-auto" aria-live="polite">
             {!q ? (
-              <p className="t-small">{t('hint')}</p>
+              <p className="t-small text-muted">{t('hint')}</p>
             ) : results.length === 0 ? (
               <p className="t-body">{t('noResults', { query })}</p>
             ) : (
-              <ul className="space-y-1">
+              <ul className="rows">
                 {results.map((r) => (
                   <li key={r.id}>
-                    <Link href={r.url} onClick={onClose} className="group flex items-baseline justify-between gap-4 bg-surface px-4 py-3 transition-colors hover:bg-ink hover:text-ground">
-                      <span className="t-body font-medium">{r.title}</span>
-                      <span className="t-small">{r.category}</span>
+                    <Link href={r.url} onClick={onClose} className="flex items-baseline justify-between gap-4 hover:text-red hover:underline">
+                      <span className="font-semibold">{r.title}</span>
+                      <span className="t-small shrink-0 text-muted">{r.category}</span>
                     </Link>
                   </li>
                 ))}

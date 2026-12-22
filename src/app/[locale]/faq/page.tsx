@@ -5,7 +5,8 @@ import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { FaqList } from '@/components/site/FaqList'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { nb } from '@/lib/shop'
 import { PRODUCT_FAQ, l } from '@/lib/product-content'
 import { formatEur, officialPriceFor } from '@/lib/prices'
 
@@ -42,13 +43,13 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: Lo
 
   const general = [4, 5, 6].map((i) => ({ q: t(`q${i}`), a: t.markup(`a${i}`, { todo: (c) => c }) }))
   const groups = [
-    { id: 'faq-narudzba', title: C.general[locale], items: general.map((f) => ({ q: f.q, a: <>{todo(f.a)}</>, plain: f.a })) },
+    { id: 'faq-narudzba', title: C.general[locale], items: general.map((f) => ({ q: f.q, a: <>{nb(todo(f.a))}</>, plain: f.a })) },
     ...(['gel', 'isotonic', 'whey'] as const).map((k) => ({
       id: `faq-${k}`,
       title: C[k === 'isotonic' ? 'iso' : k][locale],
       items: PRODUCT_FAQ[k].map((f) => {
         const a = l(f.a, locale).replace('{price}', formatEur((k === 'isotonic' ? isoPrice : null) ?? 0, locale))
-        return { q: l(f.q, locale), a: <>{todo(a)}</>, plain: a }
+        return { q: l(f.q, locale), a: <>{nb(todo(a))}</>, plain: a }
       }),
     })),
   ]
@@ -66,16 +67,17 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: Lo
         { name: 'Honey Bee Power', url: localeUrl(locale, '/') },
         { name: C.title[locale], url: localeUrl(locale, '/faq') },
       ])} />
-      <SectionMotion />
-      <section className="frame grid-12 gap-y-6 pb-8 pt-10">
-        <h1 className="t-display col-span-12 lg:col-span-6">{C.title[locale]}</h1>
-        <p className="col-span-12 self-end t-lead lg:col-span-6">{C.meta[locale]}</p>
-      </section>
-      {groups.map((g, i) => (
-        <section key={g.id} className={`frame ${i % 2 ? 'field-surface' : ''} py-16 md:py-24`} aria-labelledby={g.id}>
-          <FaqList id={g.id} title={g.title} items={g.items} />
-        </section>
-      ))}
+      <div className="frame page">
+        <PageHead locale={locale} title={C.title[locale]} />
+        <div className="max-w-[52rem]">
+          {groups.map((g) => (
+            <section key={g.id} className="mt-10" aria-labelledby={g.id}>
+              <h2 id={g.id} className="h3 mb-4">{g.title}</h2>
+              <FaqList items={g.items.map((i) => ({ q: i.q, a: i.a }))} />
+            </section>
+          ))}
+        </div>
+      </div>
     </>
   )
 }

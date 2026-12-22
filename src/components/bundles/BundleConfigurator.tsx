@@ -6,16 +6,14 @@ import type { Locale } from '@/types'
 import { useCartStore } from '@/features/cart/store'
 import { GEL_CAFFEINE_SOURCE, GEL_WARNING } from '@/lib/declarations'
 import { formatEur } from '@/lib/prices'
-import { inkOn } from '@/lib/images'
 import {
   FLAVOURS,
   KIND_LABEL,
   KIND_UNIT,
   cjenikSumEur,
   defaultSelection,
+  cardLines,
   detailLines,
-  evenSplit,
-  flavourColor,
   flavourName,
   getBundle,
   getOption,
@@ -28,16 +26,18 @@ import {
   type FlavourKind,
   type Selection,
 } from '@/lib/bundles-data'
-import { BundleVisual } from '@/components/bundles/BundleVisual'
+import { nb } from '@/lib/shop'
+import { BundleScene, twoKiloBadge } from '@/components/shop/BundleScene'
 
 /**
  * Odabir okusa i dodavanje paketa u upit. Gel i izotonik mogu biti sortirani (više okusa),
  * zbroj mora odgovarati broju komada u paketu; ostalo je jedan odabir.
  */
-export default function BundleConfigurator({ slug }: { slug: string }) {
+export default function BundleConfigurator({ slug, fir }: { slug: string; fir?: React.ReactNode }) {
   const bundle = getBundle(slug)!
   const t = useTranslations('bundles')
   const tp = useTranslations('productPage')
+  const ts = useTranslations('shop')
   const locale = useLocale() as Locale
   const addItem = useCartStore((s) => s.addItem)
   const openCart = useCartStore((s) => s.openCart)
@@ -101,218 +101,157 @@ export default function BundleConfigurator({ slug }: { slug: string }) {
     openCart()
   }
 
+  const size = twoKiloBadge(option)
+  const stepper = (value: number, name: string | null, onMinus: () => void, onPlus: () => void, minusOff: boolean, plusOff: boolean, small = true) => (
+    <span className={`qty ${small ? 'qty-sm' : ''}`} role="group" aria-label={name ?? t('packQty')}>
+      <button type="button" onClick={onMinus} disabled={minusOff} aria-label={name ? t('decrease', { name }) : tp('decrease')}>−</button>
+      <output aria-live="polite">{value}</output>
+      <button type="button" onClick={onPlus} disabled={plusOff} aria-label={name ? t('increase', { name }) : tp('increase')}>+</button>
+    </span>
+  )
+
   return (
-    <div className="grid-12 gap-y-10">
-      <div className="col-span-12 lg:col-span-6">
-        <div className="relative isolate overflow-hidden rounded-[var(--radius)]  bg-[color:var(--color-surface-2)] px-4 py-10  lg:sticky lg:top-24 lg:py-14">
-          <div aria-hidden="true" className="hex-bg absolute inset-0 -z-10 opacity-80" />
-          <BundleVisual option={option} selection={selection} />
+    <div className="snow grid items-start gap-x-15 gap-y-7 lg:grid-cols-2">
+      <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+        <div className="tile grid min-h-72 place-items-center py-10 sm:min-h-[27rem]">
+          {fir}
+          {size && <span className="badge badge-size">{size}</span>}
+          <BundleScene option={option} selection={selection} priority />
         </div>
+        {size && <p className="t-small mt-2.5 text-muted">{ts('whey2Photo')}</p>}
       </div>
 
-      <div className="col-span-12 space-y-6 lg:col-span-6">
+      <div>
+        <h1 className="text-[length:clamp(2.6rem,2.2rem+1.4vw,3.25rem)] leading-none">{bundle.name[locale]}</h1>
+        <p className="tabular mt-3 flex flex-wrap items-baseline gap-x-3">
+          <span className="text-[2rem] font-semibold text-red">{formatEur(price, locale)}</span>
+          {saving > 0 && <span className="text-muted">{t('separately', { price: formatEur(separately, locale) })}</span>}
+        </p>
+        <ul className="mt-3 list-disc pl-5">
+          {cardLines(bundle, locale).map((line) => (
+            <li key={line}>{nb(line)}</li>
+          ))}
+        </ul>
+
         {bundle.options.length > 1 && (
-          <fieldset>
-            <legend className="eyebrow">{t('optionTitle')}</legend>
-            <div role="radiogroup" aria-label={t('optionTitle')} className="mt-3 grid gap-3 sm:grid-cols-2">
+          <fieldset className="mt-6">
+            <legend className="field-label">{t('optionTitle')}</legend>
+            <div role="radiogroup" aria-label={t('optionTitle')} className="flex flex-wrap gap-2.5">
               {bundle.options.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={o.id === optionId}
-                  onClick={() => switchOption(o)}
-                  className="flavour-chip justify-between rounded-[var(--radius-sm)]! py-3"
-                >
-                  <span>{o.label?.[locale]}</span>
-                  <span className="tabular">{formatEur(o.priceEur, locale)}</span>
+                <button key={o.id} type="button" role="radio" aria-checked={o.id === optionId} onClick={() => switchOption(o)} className="opt">
+                  {o.label?.[locale]} · {formatEur(o.priceEur, locale)}
                 </button>
               ))}
             </div>
           </fieldset>
         )}
 
-        {option.slots.map((slot) => {
-          const label = KIND_LABEL[slot.kind][locale]
-          if (slot.kind === 'shaker') {
+        <div className="rows mt-5 border-t border-line">
+          {option.slots.map((slot) => {
+            if (slot.kind === 'shaker') return null
+            const label = nb(KIND_LABEL[slot.kind][locale])
+            const kind = slot.kind as FlavourKind
+            const flavours = slotFlavours(option, kind)
+            const unit = KIND_UNIT[kind]
+            const boxed = unit > 1
+            const total = selectedCount(selection, kind)
+            const left = slot.count - total
+            // jedan komad ili jedna kutija: bira se samo okus
+            const single = slot.count === unit
             return (
-              <section key={slot.kind} className="card flex items-center justify-between gap-4 px-5 py-4">
-                <h3 className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">
-                  {label}
-                  {slot.count > 1 && <span className="ml-2 text-[color:var(--color-honey-text)]">× {slot.count}</span>}
-                </h3>
-                <span className="eyebrow">{t('included')}</span>
-              </section>
-            )
-          }
-          const kind = slot.kind as FlavourKind
-          const flavours = slotFlavours(option, kind)
-          const unit = KIND_UNIT[kind]
-          const boxed = unit > 1
-          const total = selectedCount(selection, kind)
-          const left = slot.count - total
-          const boxesTotal = slot.count / unit
-          const boxesLeft = left / unit
-          const boxesChosen = total / unit
-          // jedan komad ili jedna kutija: bira se samo okus
-          const single = slot.count === unit
-          return (
-            <section key={slot.kind} className="card px-5 py-5" aria-labelledby={`slot-${slot.kind}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 id={`slot-${slot.kind}`} className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">
-                  {label}
-                  {slot.count > 1 && <span className="ml-2 text-[color:var(--color-honey-text)]">× {slot.count}</span>}
-                </h3>
-                {!single && (
-                  <p className={`t-small font-semibold tabular ${left === 0 ? 'text-muted' : 'text-[color:var(--color-alert)]'}`} aria-live="polite">
-                    {left === 0
-                      ? t('complete')
-                      : boxed
-                        ? t('remainingBoxes', { count: boxesLeft })
-                        : t('remaining', { count: left })}
-                    {' · '}
-                    {boxed ? t('chosenBoxes', { count: boxesChosen, total: boxesTotal }) : t('chosen', { count: total, total: slot.count })}
-                  </p>
-                )}
-              </div>
-              {boxed && <p className="mt-2 t-small text-muted">{t('boxNote')}</p>}
-
-              {single ? (
-                <div role="radiogroup" aria-labelledby={`slot-${slot.kind}`} className="mt-4 flex flex-wrap gap-2.5">
-                  {flavours.map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={(selection[kind]?.[f.id] ?? 0) === unit}
-                      onClick={() => setKind(kind, Object.fromEntries(FLAVOURS[kind].map((x) => [x.id, x.id === f.id ? unit : 0])))}
-                      className="flavour-chip"
-                      style={{ ['--chip' as string]: flavourColor(kind, f.id), ['--chip-ink' as string]: inkOn(flavourColor(kind, f.id)) }}
-                    >
-                      <span className="flavour-dot" aria-hidden="true" />
-                      {flavourName(kind, f.id, locale)}
-                    </button>
-                  ))}
+              <section key={slot.kind} aria-labelledby={`slot-${slot.kind}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h2 id={`slot-${slot.kind}`} className="font-[family-name:var(--font-text)] text-[length:var(--text-body)] font-semibold leading-normal">
+                    {label}
+                    {slot.count > 1 && ` × ${slot.count}`}
+                  </h2>
+                  {!single && (
+                    <p className={`t-small tabular ${left === 0 ? 'text-green-text' : 'font-semibold text-alert'}`} aria-live="polite">
+                      {left === 0 ? t('complete') : boxed ? t('remainingBoxes', { count: left / unit }) : t('remaining', { count: left })}
+                    </p>
+                  )}
                 </div>
-              ) : (
-                <>
-                  <ul className="mt-4 space-y-1">
+                {boxed && !single && <p className="t-small text-muted">{t('boxNote')}</p>}
+
+                {single ? (
+                  <div role="radiogroup" aria-labelledby={`slot-${slot.kind}`} className="mt-2.5 flex flex-wrap gap-2.5">
+                    {flavours.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={(selection[kind]?.[f.id] ?? 0) === unit}
+                        onClick={() => setKind(kind, Object.fromEntries(FLAVOURS[kind].map((x) => [x.id, x.id === f.id ? unit : 0])))}
+                        className="opt"
+                      >
+                        {flavourName(kind, f.id, locale)}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="mt-2 space-y-2">
                     {flavours.map((f) => {
-                      const pieces = selection[kind]?.[f.id] ?? 0
-                      const n = pieces / unit
+                      const count = selection[kind]?.[f.id] ?? 0
                       const name = flavourName(kind, f.id, locale)
                       return (
-                        <li key={f.id} className="flex items-center justify-between gap-3 py-2.5">
-                          <span className="flex items-center gap-3 font-semibold">
-                            <span className="flavour-dot" style={{ ['--chip' as string]: flavourColor(kind, f.id) }} aria-hidden="true" />
+                        <li key={f.id} className="flex items-center justify-between gap-3">
+                          <span>
                             {name}
-                            {boxed && <span className="t-small font-normal text-muted tabular">{t('gelsCount', { count: pieces })}</span>}
+                            {boxed && <span className="t-small tabular ml-2 text-muted">{t('gelsCount', { count })}</span>}
                           </span>
-                          <span className="flex items-center gap-2" role="group" aria-label={name}>
-                            <button type="button" className="step-btn" onClick={() => step(kind, f.id, -1, slot.count)} disabled={n <= 0} aria-label={t('decrease', { name })}>
-                              −
-                            </button>
-                            <output className="min-w-[2.5ch] text-center font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold tabular" aria-live="polite">
-                              <span key={n} className="number-pop">{n}</span>
-                            </output>
-                            <button type="button" className="step-btn" onClick={() => step(kind, f.id, 1, slot.count)} disabled={total + unit > slot.count} aria-label={t('increase', { name })}>
-                              +
-                            </button>
-                          </span>
+                          {stepper(count / unit, name, () => step(kind, f.id, -1, slot.count), () => step(kind, f.id, 1, slot.count), count <= 0, total + unit > slot.count)}
                         </li>
                       )
                     })}
                   </ul>
-                  <button type="button" className="link mt-3 t-small font-semibold" title={t('mixTitle')} onClick={() => setKind(kind, evenSplit(kind, slot.count, flavours))}>
-                    {t('mix')}
-                  </button>
-                </>
+                )}
+              </section>
+            )
+          })}
+
+          {option.gifts && option.gifts.length > 0 && (
+            <section aria-labelledby="slot-gift">
+              <h2 id="slot-gift" className="font-[family-name:var(--font-text)] text-[length:var(--text-body)] font-semibold leading-normal text-green-text">
+                {t('gift')}
+                {option.gifts.length === 1 && `: ${option.gifts[0][locale]}`}
+              </h2>
+              {option.gifts.length > 1 && (
+                <div role="radiogroup" aria-labelledby="slot-gift" className="mt-2.5 flex flex-wrap gap-2.5">
+                  {option.gifts.map((g, i) => (
+                    <button
+                      key={g.hr}
+                      type="button"
+                      role="radio"
+                      aria-checked={gift === i}
+                      onClick={() => {
+                        setGift(i)
+                        setAdded(false)
+                      }}
+                      className="opt"
+                    >
+                      {g[locale].charAt(0).toUpperCase() + g[locale].slice(1)}
+                    </button>
+                  ))}
+                </div>
               )}
             </section>
-          )
-        })}
+          )}
+        </div>
 
-        {option.gifts && option.gifts.length > 0 && (
-          <section className="card px-5 py-5" aria-labelledby="slot-gift">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 id="slot-gift" className="font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1]">
-                {t('gift')}
-              </h3>
-              <span className="eyebrow">{t('giftFree')}</span>
-            </div>
-            {option.gifts.length > 1 ? (
-              <div role="radiogroup" aria-labelledby="slot-gift" className="mt-4 flex flex-wrap gap-2.5">
-                {option.gifts.map((g, i) => (
-                  <button
-                    key={g.hr}
-                    type="button"
-                    role="radio"
-                    aria-checked={gift === i}
-                    onClick={() => {
-                      setGift(i)
-                      setAdded(false)
-                    }}
-                    className="flavour-chip"
-                  >
-                    {g[locale].charAt(0).toUpperCase() + g[locale].slice(1)}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-2 t-body">{option.gifts[0][locale].charAt(0).toUpperCase() + option.gifts[0][locale].slice(1)}</p>
-            )}
-          </section>
-        )}
-
-        <section className="card px-5 py-5" aria-label={t('price')}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="sr-only">{t('price')}</p>
-              <p className="mt-1 font-[family-name:var(--font-display)] text-[length:var(--text-head)] font-black leading-[1.05] tabular">
-                {formatEur(price * packs, locale)}
-              </p>
-              {packs > 1 && <p className="t-small text-muted tabular">{packs} × {formatEur(price, locale)}</p>}
-              {saving > 0 && (
-                <p className="mt-1 t-small text-muted tabular">
-                  {t('separately', { price: formatEur(separately * packs, locale) })}
-                  {' · '}
-                  <span className="font-semibold text-[color:var(--color-ink)]">{t('saving', { amount: formatEur(saving * packs, locale) })}</span>
-                </p>
-              )}
-            </div>
-            <div className="flex items-center gap-2" role="group" aria-label={t('packQty')}>
-              <button type="button" className="step-btn" onClick={() => setPacks((n) => Math.max(1, n - 1))} disabled={packs <= 1} aria-label={tp('decrease')}>
-                −
-              </button>
-              <output className="min-w-[2.5ch] text-center font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold tabular" aria-live="polite">
-                <span key={packs} className="number-pop">{packs}</span>
-              </output>
-              <button type="button" className="step-btn" onClick={() => setPacks((n) => Math.min(99, n + 1))} aria-label={tp('increase')}>
-                +
-              </button>
-            </div>
-          </div>
-
-          <button type="button" onClick={add} disabled={!complete} className="btn btn-honey mt-5 w-full">
+        <div className="mt-5 flex flex-wrap gap-3">
+          {stepper(packs, null, () => setPacks((n) => Math.max(1, n - 1)), () => setPacks((n) => Math.min(99, n + 1)), packs <= 1, packs >= 99, false)}
+          <button type="button" onClick={add} disabled={!complete} className="btn flex-1">
             {t('addToCart')}
-            <span className="btn-arrow" aria-hidden="true">→</span>
           </button>
-          <p className="mt-3 t-small" aria-live="polite">
-            {added ? t('added') : !complete ? t('incomplete') : ''}
-          </p>
-          <p className="mt-2 t-small text-muted">{tp('orderNote')}</p>
-        </section>
-
-        {(hasKind(option, 'whey') || hasKind(option, 'whey2') || hasKind(option, 'gel')) && (
-          <div className="space-y-2 t-small text-muted">
-            {(hasKind(option, 'whey') || hasKind(option, 'whey2')) && <p>{t('wheyNote')}</p>}
-            {hasKind(option, 'gel') && (
-              <p>
-                {GEL_CAFFEINE_SOURCE[locale]} {GEL_WARNING[locale]}
-              </p>
-            )}
-          </div>
-        )}
+        </div>
+        <p className="t-small mt-2 min-h-6" aria-live="polite">
+          {added ? t('added') : !complete ? t('incomplete') : packs > 1 ? `${packs} × ${formatEur(price, locale)} = ${formatEur(price * packs, locale)}` : ''}
+        </p>
+        <div className="t-small mt-2 space-y-2 text-muted">
+          <p>{tp('orderNote')}</p>
+          {(hasKind(option, 'whey') || hasKind(option, 'whey2')) && <p>{t('wheyNote')}</p>}
+          {hasKind(option, 'gel') && <p>{nb(GEL_CAFFEINE_SOURCE[locale])} {GEL_WARNING[locale]}</p>}
+        </div>
       </div>
     </div>
   )

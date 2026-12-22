@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import Gallery, { type GalleryItem } from '@/components/gallery/Gallery'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
 
 export const revalidate = 3600
 
@@ -63,7 +63,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
     front('whey', 'honey-bee-power-whey-protein-ljesnjak-cokolada-700g', 'proteincokolada700g-v3'),
     front('whey', 'honey-bee-power-whey-protein-banana-vanilija-700g', 'proteinbanana700g-v3'),
     front('whey', 'honey-bee-power-whey-protein-jagoda-slag-700g', 'proteinjagodaslag700g-v3'),
-    { id: 'shaker', src: web('shaker'), full: web('shaker'), alt: KIND_LABEL.shaker[locale], w: 698, h: 698, bg: '#ffffff' },
+    { id: 'shaker', src: web('shaker-izrez'), full: web('shaker'), alt: KIND_LABEL.shaker[locale], w: 306, h: 600, bg: '#ffffff' },
     back('honey-bee-power-energy-gel-limun', 'gellimun-zadnja'),
     back('honey-bee-power-energy-gel-naranca', 'gelnaranca-zadnja'),
     back('honey-bee-power-energy-gel-malina', 'gelmalina-zadnja'),
@@ -79,19 +79,15 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
           { name: t('title'), url: localeUrl(locale, '/galerija') },
         ])}
       />
-      <SectionMotion />
-      <section className="frame grid-12 gap-y-6 pb-8 pt-10" aria-labelledby="galerija-title">
-        <h1 id="galerija-title" className="t-display col-span-12 lg:col-span-6">{t('title')}</h1>
-        <p className="col-span-12 self-end t-lead lg:col-span-6">{t('lead')}</p>
-      </section>
-      <section className="frame pb-24" aria-label={t('title')}>
+      <div className="frame page">
+        <PageHead locale={locale} title={t('title')} lead={t('lead')} />
         <Gallery
           tabs={[
             { id: 'events', label: t('events'), items: events },
             { id: 'products', label: t('products'), items: products },
           ]}
         />
-      </section>
+      </div>
     </>
   )
 }

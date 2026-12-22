@@ -73,7 +73,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
 
   return (
     <>
-      <div role="tablist" aria-label={t('title')} className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label={t('title')} className="mt-7 flex flex-wrap gap-2.5">
         {tabs.map((x) => (
           <button
             key={x.id}
@@ -84,17 +84,16 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
               setTabId(x.id)
               setOpen(null)
             }}
-            className="flavour-chip"
-            style={{ ['--chip' as string]: 'var(--color-honey)' }}
+            className="opt gap-2"
           >
             {x.label}
-            <span className="t-small tabular opacity-70">{x.items.length}</span>
+            <span className="t-small tabular text-muted">{x.items.length}</span>
           </button>
         ))}
       </div>
 
       {tab.id === 'events' ? (
-        <ul className="mt-10 columns-2 gap-3 md:columns-3 lg:columns-4 [&>li]:mb-3">
+        <ul className="mt-7 columns-2 gap-3 md:columns-3 lg:columns-4 [&>li]:mb-3">
           {items.map((it, i) => (
             <li key={it.id} className="break-inside-avoid">
               <button
@@ -104,7 +103,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
                   setOpen(i)
                 }}
                 aria-label={`${t('view')}: ${it.alt}`}
-                className="photo group block w-full cursor-zoom-in "
+                className="block w-full cursor-zoom-in overflow-hidden rounded-lg"
               >
                 <Image src={it.src} alt={it.alt} width={it.w} height={it.h} sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw" className="h-auto w-full" />
               </button>
@@ -112,7 +111,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
           ))}
         </ul>
       ) : (
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {items.map((it, i) => (
             <li key={it.id}>
               <button
@@ -122,8 +121,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
                   setOpen(i)
                 }}
                 aria-label={`${t('view')}: ${it.alt}`}
-                className="photo group relative block aspect-square w-full cursor-zoom-in "
-                style={{ background: it.bg }}
+                className={`tile block aspect-square w-full cursor-zoom-in ${i % 2 ? 'tile-g' : ''}`}
               >
                 <Image src={it.src} alt={it.alt} fill sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw" className="object-contain p-[8%]" />
               </button>
@@ -150,7 +148,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
               if (Math.abs(dx) > 50) show((open as number) + (dx < 0 ? 1 : -1))
             }}
           >
-            <button ref={closeBtn} type="button" onClick={close} className="btn btn-honey gallery-close">
+            <button ref={closeBtn} type="button" onClick={close} className="btn btn-sm lightbox-close">
               {t('close')}
             </button>
             <button
@@ -178,7 +176,7 @@ export default function Gallery({ tabs }: { tabs: GalleryTab[] }) {
             <figure className="gallery-figure" onClick={(e) => e.stopPropagation()}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img key={current.id} src={current.full} alt={current.alt} className="gallery-img" style={current.bg ? { background: current.bg, padding: '2rem' } : undefined} />
-              <figcaption className="mt-4 text-center t-small text-[#f7f4ee]">
+              <figcaption className="mt-4 text-center t-small text-cream">
                 {current.alt} · <span className="tabular">{(open as number) + 1} / {items.length}</span>
               </figcaption>
             </figure>
