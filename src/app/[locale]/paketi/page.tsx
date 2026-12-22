@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { BundleCard } from '@/components/bundles/BundleCard'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
 
 export const revalidate = 3600
 
@@ -26,6 +26,7 @@ export default async function BundlesPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'bundles' })
   const tp = await getTranslations({ locale, namespace: 'productPage' })
+  const ts = await getTranslations({ locale, namespace: 'shop' })
 
   return (
     <>
@@ -35,21 +36,15 @@ export default async function BundlesPage({ params }: { params: Promise<{ locale
           { name: t('title'), url: localeUrl(locale, '/paketi') },
         ])}
       />
-      <SectionMotion />
-      <section className="frame grid-12 gap-y-6 pb-10 pt-10 md:pb-14" aria-labelledby="paketi-title">
-        <h1 id="paketi-title" className="t-display col-span-12 lg:col-span-6">{t('title')}</h1>
-        <p className="col-span-12 self-end t-lead lg:col-span-6">{t('lead')}</p>
-      </section>
-      <section className="frame pb-24" aria-label={t('title')}>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="frame page">
+        <PageHead locale={locale} title={t('title')} lead={t('lead')} />
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {BUNDLES.map((b, i) => (
-            <li key={b.slug} data-reveal>
-              <BundleCard bundle={b} locale={locale} priority={i < 3} />
-            </li>
+            <li key={b.slug}><BundleCard bundle={b} locale={locale} green={i % 2 === 1} /></li>
           ))}
         </ul>
-        <p className="mt-10 max-w-[60ch] t-small text-muted">{tp('orderNote')}</p>
-      </section>
+        <p className="t-small measure mt-8 text-muted">{tp('orderNote')} {ts('whey2Photo')}</p>
+      </div>
     </>
   )
 }

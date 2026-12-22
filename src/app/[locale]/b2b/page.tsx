@@ -4,8 +4,10 @@ import type { Locale } from '@/types'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { SectionMotion } from '@/components/site/SectionMotion'
-import { CJENIK_ITEMS } from '@/lib/cjenik-data'
+import { PageHead } from '@/components/shop/PageHead'
+import { InfoList } from '@/components/shop/InfoList'
+import { KIND_LABEL } from '@/lib/bundles-data'
+import { nb } from '@/lib/shop'
 import B2BClient from './B2BClient'
 
 export const revalidate = 3600
@@ -19,16 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 export default async function B2BPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'b2bPage' })
-  const tf = await getTranslations({ locale, namespace: 'flavours' })
-  const products = CJENIK_ITEMS.filter((i) => i.vrsta !== 'Shaker').map((i) => ({
-    id: String(i.rb),
-    label: `${t(`kind.${i.vrsta === 'Energetski gel' ? 'gel' : i.vrsta === 'Instant izotonik' ? 'iso' : 'whey'}`)} · ${tf(i.okus.toLowerCase())} · ${i.pakiranje}`,
-  }))
-
-  const facts = [
-    { label: t('fact1Label'), value: t('fact1') },
-    { label: t('fact3Label'), value: t('fact3') },
-    { label: t('fact4Label'), value: t('fact4') },
+  const ts = await getTranslations({ locale, namespace: 'shop' })
+  const products = (['gel', 'iso', 'whey', 'whey2'] as const).map((k) => ({ id: k, label: nb(KIND_LABEL[k][locale]) }))
+  const info: Array<[string, React.ReactNode]> = [
+    [ts('howOrder'), ts('howOrderText')],
+    [t('fact3Label'), `${t('fact3')}.`],
+    [ts('phone'), <a key="t" href="tel:+385977097962" className="link">097 709 7962</a>],
+    [t('emailLabel'), <a key="e" href="mailto:info@planetbio.hr" className="link">info@planetbio.hr</a>],
   ]
 
   return (
@@ -37,34 +36,16 @@ export default async function B2BPage({ params }: { params: Promise<{ locale: Lo
         { name: 'Honey Bee Power', url: localeUrl(locale, '/') },
         { name: t('title'), url: localeUrl(locale, '/b2b') },
       ])} />
-      <SectionMotion />
-
-      <section className="on-ink" aria-labelledby="b2b-title">
-        <div className="frame grid-12 gap-y-10 pb-16 pt-12 md:pb-24">
-          <h1 id="b2b-title" className="t-display col-span-12 lg:col-span-8">{t('title')}</h1>
-          <p className="col-span-12 t-lead lg:col-span-6">{t('subtitle')}</p>
-          <dl className="col-span-12 grid gap-6 sm:grid-cols-3">
-            {facts.map((f) => (
-              <div key={f.label} data-reveal className="bg-ink/[0.1] p-5">
-                <dt className="t-small">{f.label}</dt>
-                <dd className="mt-2 t-body font-medium">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+      <div className="frame page grid items-start gap-x-17 gap-y-9 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <PageHead locale={locale} title={t('title')} lead={t('subtitle')} />
+          <InfoList rows={info} />
         </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="b2b-form-title">
-        <div className="grid-12 gap-y-10">
-          <div data-reveal className="col-span-12 lg:col-span-4">
-            <h2 id="b2b-form-title" className="t-head">{t('formTitle')}</h2>
-            <p className="mt-6 t-body measure">{t('formLead')}</p>
-          </div>
-          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <B2BClient products={products} />
-          </div>
-        </div>
-      </section>
+        <section className="box lg:mt-29" aria-labelledby="b2b-form-title">
+          <h2 id="b2b-form-title" className="h2 mb-5">{t('formTitle')}</h2>
+          <B2BClient products={products} />
+        </section>
+      </div>
     </>
   )
 }

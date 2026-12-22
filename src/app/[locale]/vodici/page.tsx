@@ -1,10 +1,13 @@
 import Link from 'next/link'
+import Image from 'next/image'
+import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getGuides } from '@/lib/guides-data'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { FirBranch } from '@/components/shop/Deco'
 
 export const revalidate = 3600
 
@@ -36,7 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 export default async function GuidesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
   const prefix = locale === 'hr' ? '' : `/${locale}`
-  const guides = getGuides(locale)
+  const t = await getTranslations({ locale, namespace: 'shop' })
+  const [first, ...rest] = getGuides(locale)
 
   return (
     <>
@@ -44,34 +48,33 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
         { name: 'Honey Bee Power', url: localeUrl(locale, '/') },
         { name: C.title[locale], url: localeUrl(locale, '/vodici') },
       ])} />
-      <SectionMotion />
-      <section className="frame grid-12 gap-y-6 pb-14 pt-10" aria-labelledby="vodici-title">
-        <h1 id="vodici-title" className="t-display col-span-12 lg:col-span-6">{C.title[locale]}</h1>
-        <p className="col-span-12 self-end t-lead lg:col-span-6">{C.lead[locale]}</p>
-      </section>
-
-      <ol className="border-t border-[color:var(--color-line)] pb-24">
-        {guides.map((g, i) => (
-          <li key={g.slug} data-reveal className="border-b border-[color:var(--color-line)]">
-            <Link
-              href={`${prefix}/vodici/${g.slug}`}
-              className="group frame grid-12 items-baseline gap-y-3 py-8 transition-colors hover:bg-[color:var(--color-surface)] md:py-10"
-            >
-              <span className="tabular col-span-12 font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-none text-[color:var(--color-honey-text)] md:col-span-1">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="col-span-12 md:col-span-9 md:col-start-2 lg:col-span-8">
-                <span className="block font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.1] decoration-[0.06em] underline-offset-[0.12em] group-hover:underline">
-                  {g.title}
-                </span>
-                <span className="mt-3 block t-body measure">{g.excerpt}</span>
-                <span className="mt-3 block t-small">{g.readMinutes} {C.read[locale]}</span>
-              </span>
-              <span aria-hidden="true" className="hidden justify-self-end text-2xl transition-transform duration-300 group-hover:translate-x-1 md:col-span-2 md:block lg:col-span-3">→</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <div className="frame page">
+        <PageHead locale={locale} title={C.title[locale]} lead={C.lead[locale]} />
+        <Link href={`${prefix}/vodici/${first.slug}`} className="panel mt-8 grid overflow-hidden md:grid-cols-[20.5rem_1fr]">
+          <span className="tile grid h-64 place-items-center rounded-none!" aria-hidden="true">
+            <FirBranch />
+            <Image src="/images/products-web/gelnaranca-prednja.webp" alt="" width={348} height={700} quality={90} priority sizes="140px" className="h-[84%] w-auto" />
+          </span>
+          <span className="block self-center p-6 md:p-9">
+            <h2 className="h2">{first.title}</h2>
+            <span className="mt-2 block text-muted">{first.excerpt}</span>
+            <span className="t-small mt-2 block text-muted">{first.readMinutes} {C.read[locale]}</span>
+            <span className="more mt-3.5 inline-block">{t('readGuide')}</span>
+          </span>
+        </Link>
+        <ul className="mt-5 grid gap-5 md:grid-cols-2">
+          {rest.map((g, i) => (
+            <li key={g.slug} className={i === rest.length - 1 && rest.length % 2 ? 'md:col-span-2' : ''}>
+              <Link href={`${prefix}/vodici/${g.slug}`} className="panel block h-full p-6 md:px-7">
+                <h2 className="text-[1.95rem]">{g.title}</h2>
+                <p className="mt-2 text-muted">{g.excerpt}</p>
+                <p className="t-small mt-2 text-muted">{g.readMinutes} {C.read[locale]}</p>
+                <span className="more mt-3 inline-block">{t('readGuide')}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   )
 }

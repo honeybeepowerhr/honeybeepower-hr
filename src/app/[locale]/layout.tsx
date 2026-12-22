@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
+import Link from 'next/link'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Archivo, Figtree, Saira_Condensed } from 'next/font/google'
+import { Figtree, Saira_Extra_Condensed } from 'next/font/google'
 import { locales } from '@/features/i18n/config'
 import type { Locale } from '@/types'
 import Header from '@/components/layout/Header'
@@ -11,26 +12,18 @@ import { CartPanel } from '@/components/cart/CartPanel'
 import { ConsentBanner } from '@/components/analytics/ConsentBanner'
 import { CONSENT_INLINE_SCRIPT } from '@/lib/consent'
 import { ConsentGatedScripts } from '@/components/analytics/ConsentGatedScripts'
-import { Experience } from '@/components/site/Experience'
-import { HiveTop } from '@/components/site/HiveTop'
 import { HolidaySeason } from '@/components/site/HolidaySeason'
-import { HoneyParticlesLoader } from '@/components/home/HoneyParticlesLoader'
-import { HolidayGarland } from '@/components/site/HolidayGarland'
+import { TopDeco } from '@/components/shop/Deco'
+import { HOLIDAY_INLINE_SCRIPT } from '@/lib/season'
+import { BUNDLES } from '@/lib/bundles-data'
+import { formatEur } from '@/lib/prices'
 import '../globals.css'
 
-// Naslovi: Archivo (varijabilna težina i širina), tekst: Figtree.
+// Naslovi: Saira Extra Condensed, tekst: Figtree.
 // Oba fonta s podskupom latin-ext zbog č, ć, đ, š, ž i poljskih znakova.
-const archivo = Archivo({
+const saira = Saira_Extra_Condensed({
   subsets: ['latin', 'latin-ext'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
-  display: 'swap',
-})
-
-// Naslovi velikim slovima: Saira Condensed (uski, tehnički rez, po uzoru na Corn Revolution).
-const saira = Saira_Condensed({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['600', '700'],
+  weight: '700',
   variable: '--font-saira',
   display: 'swap',
 })
@@ -101,31 +94,27 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }
 
   const messages = await getMessages()
-  const tFooter = await getTranslations({ locale, namespace: 'footer' })
+  const tShop = await getTranslations({ locale, namespace: 'shop' })
+  const giftFrom = Math.min(...BUNDLES.filter((b) => b.options[0].gifts?.length).map((b) => b.options[0].priceEur))
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${saira.variable} ${figtree.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${saira.variable} ${figtree.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_INLINE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HOLIDAY_INLINE_SCRIPT }} />
       </head>
       <body>
         <a href="#main-content" className="skip-to-content">
           {locale === 'hr' ? 'Preskoči na sadržaj' : locale === 'de' ? 'Zum Inhalt springen' : locale === 'sl' ? 'Preskoči na vsebino' : locale === 'pl' ? 'Przejdź do treści' : 'Skip to content'}
         </a>
-        <div className="scroll-progress" aria-hidden="true" />
-        <HolidaySeason />
-            <HiveTop label={tFooter('backToTop')} />
+        <Link href={`${locale === 'hr' ? '' : `/${locale}`}/paketi`} className="topbar hover:underline">
+          {tShop('topbar', { price: formatEur(giftFrom, locale as Locale) })}
+        </Link>
         <NextIntlClientProvider messages={messages}>
-          <Experience />
-          <ConsentBanner />
+          <HolidaySeason />
           <Header />
-          {/* Blagdanski ukrasi na svim stranicama (vidljivi samo u blagdanskom razdoblju) */}
-          <div className="holiday-page-deco" aria-hidden="true">
-            <HolidayGarland />
-          </div>
-          <div className="holiday-snow-layer" aria-hidden="true">
-            <HoneyParticlesLoader />
-          </div>
+          {/* Blagdanski ukrasi ispod zaglavlja (vidljivi samo u blagdanskom razdoblju) */}
+          <TopDeco />
           {/* Page content */}
           <main id="main-content" tabIndex={-1}>
             {children}
@@ -134,6 +123,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <Footer />
           {/* Slide-over cart drawer */}
           <CartPanel />
+          <ConsentBanner />
           <ConsentGatedScripts />
         </NextIntlClientProvider>
       </body>

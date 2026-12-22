@@ -1,126 +1,79 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import type { Locale } from '@/types'
 import { CookieSettingsLink } from '@/components/analytics/CookieSettingsLink'
 import { LEGAL_ENTITY } from '@/lib/cjenik-data'
+import { nb } from '@/lib/shop'
+import { Hills } from '@/components/shop/Deco'
 
-/** Podnožje: kontakt je glavni redak (smjer: „Contact as the headline”). */
 export default function Footer() {
   const t = useTranslations('footer')
   const tNav = useTranslations('nav')
+  const ts = useTranslations('shop')
   const locale = useLocale() as Locale
   const prefix = locale === 'hr' ? '' : `/${locale}`
-  const year = new Date().getFullYear()
 
-  const siteLinks = [
-    { label: tNav('products'), href: '/proizvodi' },
-    { label: tNav('bundles'), href: '/paketi' },
-    { label: tNav('recovery'), href: '/oporavak-nakon-treninga' },
-    { label: tNav('sport'), href: '/sport/trcanje' },
-    { label: tNav('guides'), href: '/vodici' },
-    { label: tNav('about'), href: '/o-nama' },
-    { label: tNav('events'), href: '/dogadaji' },
-    { label: tNav('gallery'), href: '/galerija' },
-    { label: tNav('clubs'), href: '/b2b' },
-    { label: tNav('whereToBuy'), href: '/gdje-kupiti' },
-    { label: tNav('faq'), href: '/faq' },
-    { label: tNav('contact'), href: '/kontakt' },
-  ]
-
-  const legalLinks = [
-    { label: t('priceList'), href: '/cjenik' },
-    { label: t('shippingPayment'), href: '/dostava-i-placanje' },
-    { label: t('returns'), href: '/pravo-na-povrat' },
-    { label: t('terms'), href: '/uvjeti-koristenja' },
-    { label: t('privacy'), href: '/politika-privatnosti' },
-    { label: t('impressum'), href: '/impressum' },
-  ]
-
-  const social = [
-    { label: 'Instagram', href: 'https://www.instagram.com/planet__bio/' },
-    { label: 'WhatsApp', href: 'https://wa.me/385977097962' },
-  ]
+  const list = (links: Array<{ label: string; href: string }>) =>
+    links.map((l) => (
+      <li key={l.href}>
+        <Link href={`${prefix}${l.href}`} className="inline-block py-0.5">{l.label}</Link>
+      </li>
+    ))
 
   return (
-    <footer className="on-ink" id="kontakt-podnozje">
-      <p className="holiday-only holiday-footer-greeting">
-        <span aria-hidden="true">✦</span> {t('holiday')} <span aria-hidden="true">✦</span>
-      </p>
-      <div className="frame flex min-h-[70svh] flex-col pb-8 pt-10">
-        <div className="grid-12 gap-y-8">
-          <div className="col-span-12 md:col-span-4">
-            <Image src="/images/logo-white.png" alt="Honey Bee Power" width={131} height={32} className="h-8 w-auto" />
-            <p className="mt-4 t-body measure">{t('aboutText')}</p>
+    <>
+      <Hills />
+      <footer className="site-footer on-dark">
+        <div className="frame grid grid-cols-2 gap-x-6 gap-y-9 py-10 text-base lg:grid-cols-4">
+          <div>
+            <h2 className="mb-2 font-[family-name:var(--font-text)] text-base font-semibold">Planet Bio</h2>
+            <address className="not-italic">
+              {LEGAL_ENTITY.adresa}, {LEGAL_ENTITY.grad}
+              <br />
+              {nb(t('hours'))}
+            </address>
+            <p className="first-letter:uppercase">{t('distributor')}</p>
           </div>
-          <address className="col-span-6 not-italic t-body md:col-span-3">
-            {LEGAL_ENTITY.nazivTvrtke}
-            <br />
-            {LEGAL_ENTITY.adresa}, {LEGAL_ENTITY.postanskiBroj} {LEGAL_ENTITY.grad}
-            <br />
-            {t('hours')}
-          </address>
-          <nav aria-label={t('siteNav')} className="col-span-6 md:col-span-3">
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 t-body [&>li]:min-w-0 [&_a]:break-words [&_a]:[hyphens:auto]">
-              {siteLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={`${prefix}${l.href}`} className="link decoration-transparent hover:decoration-honey hover:text-honey">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+          <div>
+            <h2 className="mb-2 font-[family-name:var(--font-text)] text-base font-semibold">{t('contact')}</h2>
+            <ul>
+              <li><a href="tel:+385977097962" className="inline-block py-0.5">097 709 7962</a></li>
+              <li><a href="mailto:info@planetbio.hr" className="inline-block py-0.5">info@planetbio.hr</a></li>
+              <li><a href="https://wa.me/385977097962" target="_blank" rel="noopener noreferrer" className="inline-block py-0.5">WhatsApp</a></li>
+              <li><a href="https://www.instagram.com/planet__bio/" target="_blank" rel="noopener noreferrer" className="inline-block py-0.5">Instagram</a></li>
+            </ul>
+          </div>
+          <nav aria-label={ts('shopping')}>
+            <h2 className="mb-2 font-[family-name:var(--font-text)] text-base font-semibold">{ts('shopping')}</h2>
+            <ul>
+              {list([
+                { label: t('shippingPayment'), href: '/dostava-i-placanje' },
+                { label: t('returns'), href: '/pravo-na-povrat' },
+                { label: t('priceList'), href: '/cjenik' },
+                { label: tNav('whereToBuy'), href: '/gdje-kupiti' },
+                { label: tNav('recovery'), href: '/oporavak-nakon-treninga' },
+                { label: tNav('sport'), href: '/sport/trcanje' },
+              ])}
             </ul>
           </nav>
-          <div className="col-span-12 md:col-span-2 md:text-right">
-            <a href="#main-content" className="link t-body">
-              {t('backToTop')}
-            </a>
-          </div>
+          <nav aria-label={ts('info')}>
+            <h2 className="mb-2 font-[family-name:var(--font-text)] text-base font-semibold">{ts('info')}</h2>
+            <ul>
+              {list([
+                { label: tNav('about'), href: '/o-nama' },
+                { label: tNav('contact'), href: '/kontakt' },
+                { label: tNav('faq'), href: '/faq' },
+                { label: tNav('events'), href: '/dogadaji' },
+                { label: tNav('gallery'), href: '/galerija' },
+                { label: t('terms'), href: '/uvjeti-koristenja' },
+                { label: t('privacy'), href: '/politika-privatnosti' },
+                { label: t('impressum'), href: '/impressum' },
+              ])}
+              <li><CookieSettingsLink label={t('cookieSettings')} className="inline-block py-0.5 text-left" /></li>
+            </ul>
+          </nav>
         </div>
-
-        <div className="mt-auto pt-24">
-          <p className="t-body text-[color:var(--color-honey-text)]">{t('contactLead')}</p>
-          <a
-            href="tel:+385977097962"
-            className="mt-2 block whitespace-nowrap font-[family-name:var(--font-display)] text-[length:min(9.4vw,var(--text-display))] font-black leading-[1.04] tracking-[-0.02em] decoration-[0.06em] underline-offset-[0.12em] hover:underline"
-          >
-            +385 97 709 7962
-          </a>
-          <a
-            href="mailto:info@planetbio.hr"
-            className="mt-3 block font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.1] tracking-[-0.015em] decoration-[0.06em] underline-offset-[0.12em] hover:underline"
-          >
-            info@planetbio.hr
-          </a>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 t-body">
-            {social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="link">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-14 grid gap-6 t-small md:grid-cols-2 md:items-start">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-            {legalLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={`${prefix}${l.href}`} className="hover:underline">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <CookieSettingsLink label={t('cookieSettings')} className="hover:underline" />
-            </li>
-          </ul>
-          <p className="md:text-right">
-            {LEGAL_ENTITY.grad} {year} · {t('distributor')}
-          </p>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }

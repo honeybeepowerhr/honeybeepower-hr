@@ -1,18 +1,19 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
 import type { L10n } from '@/lib/declarations'
 import { REAL_PRODUCTS } from '@/lib/products-data'
-import { formatNumber, getDeclaration, isGelPack, photoFieldFor, WHEY_PROTEIN_PER_33G } from '@/lib/declarations'
-import { formatEur, officialPriceEur, officialPriceFor, sellingPriceEur } from '@/lib/prices'
-import { webImage, inkOn } from '@/lib/images'
+import { formatNumber, getDeclaration, isGelPack, WHEY_PROTEIN_PER_33G } from '@/lib/declarations'
+import { formatEur, officialPriceEur, officialPriceFor } from '@/lib/prices'
+import { nb } from '@/lib/shop'
+import { PageHead } from '@/components/shop/PageHead'
+import { ProductCard, cardData } from '@/components/shop/ProductCard'
 import { PRODUCT_FAQ, SPORTS, SPORTS_BY_KIND, kindForCategory, l } from '@/lib/product-content'
 import { FaqList } from '@/components/site/FaqList'
 
 const T = (hr: string, en: string, de: string, sl: string, pl: string): L10n => ({ hr, en, de, sl, pl })
 
-export const CATEGORY_COPY: Record<string, { title: L10n; lead: L10n; meta: L10n; image: string; column: L10n; field?: string }> = {
+export const CATEGORY_COPY: Record<string, { title: L10n; lead: L10n; meta: L10n; column: L10n }> = {
   'energetski-gelovi': {
     title: T('Energetski gelovi', 'Energy gels', 'Energiegels', 'Energijski geli', 'Żele energetyczne'),
     lead: T(
@@ -29,7 +30,6 @@ export const CATEGORY_COPY: Record<string, { title: L10n; lead: L10n; meta: L10n
       'Energijski geli 40 g iz večcvetnega medu in liofiliziranega sadja: limona, pomaranča, malina. 29–32,8 g ogljikovih hidratov, 2,00 € na vrečko.',
       'Żele energetyczne 40 g z miodu wielokwiatowego i liofilizowanych owoców: cytryna, pomarańcza, malina. 29–32,8 g węglowodanów, 2,00 € za saszetkę.',
     ),
-    image: '/images/hero/product-showcase-poster.jpg',
     column: T('Ugljikohidrata u 40 g', 'Carbohydrate in 40 g', 'Kohlenhydrate in 40 g', 'Ogljikovi hidrati v 40 g', 'Węglowodany w 40 g'),
   },
   'izotonicki-napitci': {
@@ -48,8 +48,6 @@ export const CATEGORY_COPY: Record<string, { title: L10n; lead: L10n; meta: L10n
       'Izotonični napitek v prahu Honey Bee Power, limona in pomaranča: 500 g za 8,00 €, vrečka 15 g za 1,40 €. 13,5 g ogljikovih hidratov v obroku.',
       'Napój izotoniczny w proszku Honey Bee Power, cytryna i pomarańcza: 500 g za 8,00 €, saszetka 15 g za 1,40 €. 13,5 g węglowodanów w porcji.',
     ),
-    image: '/images/products-web/isolimun-prednja-v3.webp',
-    field: 'field-lemon',
     column: T('Ugljikohidrata u 15 g', 'Carbohydrate in 15 g', 'Kohlenhydrate in 15 g', 'Ogljikovi hidrati v 15 g', 'Węglowodany w 15 g'),
   },
   'whey-proteini': {
@@ -68,8 +66,6 @@ export const CATEGORY_COPY: Record<string, { title: L10n; lead: L10n; meta: L10n
       'Whey protein Honey Bee Power s sušenim medom in stevio: lešnik-čokolada, banana-vanilija, jagoda-smetana. 700 g za 39,00 €. Vsebuje mleko.',
       'Białko Honey Bee Power z suszonym miodem i stewią: orzech z czekoladą, banan z wanilią, truskawka ze śmietaną. 700 g za 39,00 €.',
     ),
-    image: '/images/products-web/proteincokolada700g-v3.webp',
-    field: 'field-honey',
     column: T('Proteina u 33 g', 'Protein in 33 g', 'Protein in 33 g', 'Beljakovine v 33 g', 'Białko w 33 g'),
   },
 }
@@ -78,12 +74,10 @@ const LABELS = {
   flavour: T('Okus', 'Flavour', 'Sorte', 'Okus', 'Smak'),
   price: T('Cijena', 'Price', 'Preis', 'Cena', 'Cena'),
   compare: T('Usporedba okusa', 'Flavours compared', 'Sorten im Vergleich', 'Primerjava okusov', 'Porównanie smaków'),
-  pack: T('paket od 10', 'pack of 10', '10er-Paket', 'paket 10', 'zestaw 10'),
   guides: T('Vodiči', 'Guides', 'Ratgeber', 'Vodniki', 'Poradniki'),
   guidesLead: T('Savjeti o prehrani za trening i oporavak, s izvorima.', 'Nutrition advice for training and recovery, with sources.', 'Ernährungstipps für Training und Erholung, mit Quellen.', 'Nasveti o prehrani za trening in obnovo, z viri.', 'Porady żywieniowe na trening i regenerację, ze źródłami.'),
   sports: T('Za koji sport', 'For which sport', 'Für welchen Sport', 'Za kateri šport', 'Dla jakiego sportu'),
   faq: T('Česta pitanja', 'Questions', 'Häufige Fragen', 'Pogosta vprašanja', 'Częste pytania'),
-  onEnquiry: T('Cijena na upit', 'Price on request', 'Preis auf Anfrage', 'Cena na zahtevo', 'Cena na zapytanie'),
 }
 
 export async function CategoryPage({ category, locale }: { category: string; locale: Locale }) {
@@ -103,116 +97,69 @@ export async function CategoryPage({ category, locale }: { category: string; loc
   }
 
   return (
-    <>
-      <section className="frame grid-12 items-end gap-y-10 pb-16 pt-10 md:pb-24" aria-labelledby="cat-title">
-        <div className="col-span-12 lg:col-span-7">
-          <nav aria-label={tp('breadcrumb')} className="t-small">
-            <Link href={`${prefix}/proizvodi`} className="hover:underline">{tp('products')}</Link> /
-          </nav>
-          <h1 id="cat-title" className="t-display mt-6 max-w-[11ch]">{l(copy.title, locale)}</h1>
-          <p className="mt-8 t-lead measure">{l(copy.lead, locale)}</p>
-        </div>
-        <div className={`relative col-span-12 aspect-square overflow-hidden rounded-[var(--radius)]  sm:col-span-8 sm:col-start-5 lg:col-span-5 ${copy.field ?? 'bg-white'}`}>
-          <Image src={copy.image} alt="" fill priority quality={90} sizes="(min-width: 1024px) 40vw, 70vw" className={copy.field ? 'object-contain p-[7%] drop-shadow-[0_24px_28px_rgb(0_0_0/0.3)]' : 'object-cover'} />
-        </div>
-      </section>
+    <div className="frame page">
+      <PageHead locale={locale} title={l(copy.title, locale)} lead={l(copy.lead, locale)} trail={[{ label: tp('products'), href: `${prefix}/proizvodi` }]} />
 
-      <ul className="frame space-y-3" aria-label={l(copy.title, locale)}>
-        {products.map((p) => {
-          const d = getDeclaration(p.slug)
-          const color = photoFieldFor(d)
-          const price = sellingPriceEur(p.slug)
-          const pack = isGelPack(p.slug) || p.slug.includes('shaker')
-          return (
-            <li key={p.slug} data-reveal>
-              <Link
-                href={`${prefix}/proizvodi/${p.slug}`}
-                className="group grid-12 min-h-36 items-center gap-y-4 overflow-hidden rounded-[var(--radius)] px-5 py-6 transition-transform duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 md:px-8"
-                style={{ background: color, color: inkOn(color) }}
-              >
-                <span className="relative col-span-4 aspect-square sm:col-span-2">
-                  <Image src={webImage(p.mainImage.asset._ref)} alt="" fill sizes="20vw" className="object-contain transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105" />
-                </span>
-                <span className="col-span-8 sm:col-span-5">
-                  <span className="block font-[family-name:var(--font-display)] text-[length:var(--text-lead)] font-extrabold leading-[1.08]">
-                    {d ? d.flavour[locale] : (p.name[locale] ?? p.name.hr).replace(/^Honey Bee Power\s+/, '')}
-                    {pack && isGelPack(p.slug) ? `, ${l(LABELS.pack, locale)}` : ''}
-                  </span>
-                  <span className="mt-2 block t-body">{(p.name[locale] ?? p.name.hr).replace(/^Honey Bee Power\s+/, '')}</span>
-                </span>
-                <span className="col-span-6 font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold tabular sm:col-span-3">
-                  {figureFor(p.slug)}
-                </span>
-                <span className="col-span-6 text-right t-lead tabular sm:col-span-2">
-                  {price !== null ? formatEur(price, locale) : <span className="t-small text-muted">{l(LABELS.onEnquiry, locale)}</span>}
-                </span>
-              </Link>
-            </li>
-          )
-        })}
+      <ul className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-3 lg:gap-x-6 lg:gap-y-10" aria-label={l(copy.title, locale)}>
+        {[...singles, ...products.filter((p) => isGelPack(p.slug))].map((p, i) => (
+          <li key={p.slug}><ProductCard card={cardData(p, locale)} green={i % 2 === 1} /></li>
+        ))}
       </ul>
 
-      <section className="frame section" aria-labelledby="usporedba-title">
-        <div className="grid-12 gap-y-10">
-          <h2 id="usporedba-title" className="t-head col-span-12 md:col-span-5">{l(LABELS.compare, locale)}</h2>
-          <table className="col-span-12 w-full text-left t-body tabular md:col-span-7">
-            <thead>
-              <tr className="border-b-2 border-current">
-                <th scope="col" className="py-2 pr-4 font-medium">{l(LABELS.flavour, locale)}</th>
-                <th scope="col" className="py-2 pr-4 font-medium">{l(copy.column, locale)}</th>
-                <th scope="col" className="py-2 text-right font-medium">{l(LABELS.price, locale)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {singles.map((p) => {
-                const d = getDeclaration(p.slug)
-                const price = officialPriceEur(p.slug)
-                return (
-                  <tr key={p.slug} className="border-b border-current/20">
-                    <th scope="row" className="py-3 pr-4 font-normal">
-                      <Link href={`${prefix}/proizvodi/${p.slug}`} className="link">{d ? d.flavour[locale] : p.variants[0].flavour}</Link>
-                      {d?.ingredients && kind === 'gel' && <span className="block t-small">{d.ingredients[locale]}</span>}
-                    </th>
-                    <td className="py-3 pr-4 align-top">{figureFor(p.slug)}</td>
-                    <td className="py-3 text-right align-top">{price !== null ? formatEur(price, locale) : '—'}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+      <section className="block-gap" aria-labelledby="usporedba-title">
+        <h2 id="usporedba-title" className="h2 mb-5">{l(LABELS.compare, locale)}</h2>
+        <table className="table">
+          <thead>
+            <tr>
+              <th scope="col">{l(LABELS.flavour, locale)}</th>
+              <th scope="col" className="num whitespace-normal!">{l(copy.column, locale)}</th>
+              <th scope="col" className="num">{l(LABELS.price, locale)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {singles.map((p) => {
+              const d = getDeclaration(p.slug)
+              const price = officialPriceEur(p.slug)
+              return (
+                <tr key={p.slug}>
+                  <th scope="row">
+                    <Link href={`${prefix}/proizvodi/${p.slug}`} className="link font-semibold">{d ? d.flavour[locale] : p.variants[0].flavour}</Link>
+                    {d?.ingredients && kind === 'gel' && <span className="t-small block text-muted">{nb(d.ingredients[locale])}</span>}
+                  </th>
+                  <td className="num">{nb(figureFor(p.slug))}</td>
+                  <td className="num">{price !== null ? formatEur(price, locale) : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </section>
 
-      <section className="field-surface" aria-labelledby="cat-sport-title">
-        <div className="frame grid-12 gap-y-8 py-20 md:py-24">
-          <h2 id="cat-sport-title" className="t-head col-span-12 md:col-span-5">{l(LABELS.sports, locale)}</h2>
-          <ul className="col-span-12 flex flex-wrap gap-x-8 gap-y-2 md:col-span-7">
+      <div className="block-gap grid gap-x-16 gap-y-12 lg:grid-cols-[1.6fr_1fr]">
+        <section aria-labelledby="cat-faq-title">
+          <h2 id="cat-faq-title" className="h2 mb-5">{l(LABELS.faq, locale)}</h2>
+          <FaqList
+            items={PRODUCT_FAQ[kind].slice(0, 4).map((f) => ({
+              q: l(f.q, locale),
+              a: nb(l(f.a, locale)).replace('{price}', formatEur(officialPriceFor('Instant izotonik', 'LIMUN', '15 g') ?? 0, locale)),
+            }))}
+          />
+        </section>
+        <section aria-labelledby="cat-sport-title">
+          <h2 id="cat-sport-title" className="h2 mb-5">{l(LABELS.sports, locale)}</h2>
+          <ul className="flex flex-wrap gap-2.5">
             {SPORTS.filter((s) => SPORTS_BY_KIND[kind].includes(s.slug)).map((s) => (
               <li key={s.slug}>
-                <Link href={`${prefix}/sport/${s.slug}`} className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold underline decoration-[0.06em] underline-offset-[0.14em]">
-                  {s.name[locale]}
-                </Link>
+                <Link href={`${prefix}/sport/${s.slug}`} className="opt">{s.name[locale]}</Link>
               </li>
             ))}
           </ul>
-          <p className="col-span-12 t-body md:col-span-7 md:col-start-6">
+          <p className="mt-6 text-muted">
             {l(LABELS.guidesLead, locale)}{' '}
-            <Link href={`${prefix}/vodici`} className="link font-medium">{l(LABELS.guides, locale)} →</Link>
+            <Link href={`${prefix}/vodici`} className="more">{l(LABELS.guides, locale)}</Link>
           </p>
-        </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="cat-faq-title">
-        <FaqList
-          id="cat-faq-title"
-          title={l(LABELS.faq, locale)}
-          items={PRODUCT_FAQ[kind].slice(0, 4).map((f) => ({
-            q: l(f.q, locale),
-            a: l(f.a, locale)
-              .replace('{price}', formatEur(officialPriceFor('Instant izotonik', 'LIMUN', '15 g') ?? 0, locale)),
-          }))}
-        />
-      </section>
-    </>
+        </section>
+      </div>
+    </div>
   )
 }

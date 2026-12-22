@@ -33,5 +33,11 @@ export const IMAGE_RATIOS: Record<string, number> = {
   "/images/products-web/proteincokolada700g-v3.webp": 0.551,
   "/images/products-web/proteinjagoda33g.webp": 0.462,
   "/images/products-web/proteinjagodaslag700g-v3.webp": 0.551,
-  "/images/products-web/shaker.webp": 1
+  "/images/products-web/shaker.webp": 1,
+  "/images/products-web/shaker-izrez.webp": 0.51,
+  "/images/products-web/izotoniklimun15g-izrez.webp": 0.653,
+  "/images/products-web/izotoniknaranca15g-izrez.webp": 0.63,
+  "/images/products-web/proteincokolada33g-izrez.webp": 0.648,
+  "/images/products-web/proteinbanana33g-izrez.webp": 0.671,
+  "/images/products-web/proteinjagoda33g-izrez.webp": 0.677
 }

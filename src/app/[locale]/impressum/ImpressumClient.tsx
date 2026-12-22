@@ -1,11 +1,13 @@
-import { SectionMotion } from '@/components/site/SectionMotion'
-import { useTranslations } from 'next-intl'
+import { PageHead } from '@/components/shop/PageHead'
+import { InfoList } from '@/components/shop/InfoList'
+import type { Locale } from '@/types'
+import { getTranslations } from 'next-intl/server'
 import { LEGAL_ENTITY } from '@/lib/cjenik-data'
 import { MANUFACTURER } from '@/lib/declarations'
 import { PHOTO_CREDITS } from '@/lib/photo-credits'
 
-export default function ImpressumClient() {
-  const t = useTranslations('legal')
+export default async function ImpressumClient({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'legal' })
 
   const rows: Array<[string, React.ReactNode]> = [
     [t('companyName'), LEGAL_ENTITY.nazivTvrtke],
@@ -30,23 +32,15 @@ export default function ImpressumClient() {
   ]
 
   return (
-    <article>
-      <SectionMotion />
-      <header className="frame pb-12 pt-10">
-        <h1 className="t-display">{t('impressumTitle')}</h1>
-      </header>
-      <dl className="frame pb-16">
-        {rows.map(([k, v], i) => (
-          <div key={i} data-reveal className={`grid-12 gap-y-1 py-5 ${i % 2 ? 'field-surface -mx-[var(--gutter)] px-[var(--gutter)]' : ''}`}>
-            <dt className="col-span-12 t-small md:col-span-4">{k}</dt>
-            <dd className="col-span-12 t-lead md:col-span-8">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <section id="fotografije" className="frame pb-24" aria-labelledby="foto-title">
-        <h2 id="foto-title" className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold">{t('photosTitle')}</h2>
-        <p className="mt-3 t-body measure">{t('photosText')}</p>
-        <ul className="mt-6 space-y-2 t-small">
+    <article className="frame page">
+      <PageHead locale={locale} title={t('impressumTitle')} />
+      <div className="max-w-[48rem]">
+        <InfoList rows={rows} />
+      </div>
+      <section id="fotografije" className="mt-12" aria-labelledby="foto-title">
+        <h2 id="foto-title" className="h3">{t('photosTitle')}</h2>
+        <p className="measure mt-2">{t('photosText')}</p>
+        <ul className="t-small mt-4 space-y-1.5">
           {PHOTO_CREDITS.map((c) => (
             <li key={c.file}>
               <a href={c.page} className="link" rel="noopener" target="_blank">{c.title}</a>
@@ -54,7 +48,7 @@ export default function ImpressumClient() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 t-small measure">{t('disclaimerNotice')}</p>
+        <p className="t-small measure mt-8 text-muted">{t('disclaimerNotice')}</p>
       </section>
     </article>
   )

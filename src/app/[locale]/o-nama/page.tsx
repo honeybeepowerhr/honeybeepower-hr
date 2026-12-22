@@ -1,13 +1,22 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Locale } from '@/types'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { FirBranch } from '@/components/shop/Deco'
+import { IMAGE_RATIOS } from '@/lib/image-ratios'
 import { LEGAL_ENTITY } from '@/lib/cjenik-data'
 import { MANUFACTURER } from '@/lib/declarations'
 
 export const revalidate = 3600
+
+const SHELF = [
+  { file: 'proteincokolada700g-v3', h: 70, left: 58, z: 0 },
+  { file: 'isonaranca-prednja-v3', h: 55, left: 32, z: 1 },
+  { file: 'gelmalina-prednja', h: 56, left: 13, z: 2 },
+]
 
 type T5 = Record<Locale, string>
 
@@ -46,13 +55,12 @@ const C = {
   },
   orderTitle: { hr: 'Kako se naručuje', en: 'How ordering works', de: 'So wird bestellt', sl: 'Kako naročiš', pl: 'Jak zamawiać' },
   orderText: {
-    hr: 'Na stranici nema plaćanja. Složiš upit, pošalješ ga WhatsAppom ili e-mailom, a mi se javimo s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman). Klubovi i trgovine šalju B2B upit.',
-    en: 'There is no payment on the website. You put together an enquiry, send it by WhatsApp or e-mail, and we reply with a confirmation, the shipping cost and payment options (cash on delivery or bank transfer). Clubs and shops send a B2B enquiry.',
-    de: 'Auf der Website wird nichts bezahlt. Du stellst eine Anfrage zusammen und sendest sie per WhatsApp oder E-Mail; wir melden uns mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung). Vereine und Geschäfte senden eine B2B-Anfrage.',
-    sl: 'Na strani ni plačila. Sestaviš povpraševanje, ga pošlješ prek WhatsAppa ali e-pošte, mi pa se oglasimo s potrditvijo, ceno dostave in načinom plačila (po povzetju ali z nakazilom). Klubi in trgovine pošljejo B2B povpraševanje.',
-    pl: 'Na stronie nie ma płatności. Składasz zapytanie, wysyłasz je przez WhatsApp lub e-mail, a my odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelewem). Kluby i sklepy wysyłają zapytanie B2B.',
+    hr: 'Na stranici nema plaćanja. Složiš košaricu, pošalješ je WhatsAppom ili e-mailom, a mi se javimo s potvrdom, cijenom dostave i načinom plaćanja (pouzeće ili virman). Klubovi i trgovine šalju B2B upit.',
+    en: 'There is no payment on the website. You fill the basket, send it by WhatsApp or e-mail, and we reply with a confirmation, the shipping cost and payment options (cash on delivery or bank transfer). Clubs and shops send a B2B enquiry.',
+    de: 'Auf der Website wird nichts bezahlt. Du stellst den Warenkorb zusammen und sendest ihn per WhatsApp oder E-Mail; wir melden uns mit Bestätigung, Versandkosten und Zahlungsart (Nachnahme oder Überweisung). Vereine und Geschäfte senden eine B2B-Anfrage.',
+    sl: 'Na strani ni plačila. Sestaviš košarico, jo pošlješ prek WhatsAppa ali e-pošte, mi pa se oglasimo s potrditvijo, ceno dostave in načinom plačila (po povzetju ali z nakazilom). Klubi in trgovine pošljejo B2B povpraševanje.',
+    pl: 'Na stronie nie ma płatności. Kompletujesz koszyk, wysyłasz go przez WhatsApp lub e-mail, a my odpowiadamy z potwierdzeniem, kosztem dostawy i formą płatności (za pobraniem lub przelewem). Kluby i sklepy wysyłają zapytanie B2B.',
   },
-  archive: { hr: 'Arhivske slike poljskih pčelinjaka: slika Aleksandra Augustynowicza „Na pčelinjaku” (1905.) i fotografija pčelinjaka u Łomiankama kraj Varšave (1939.).', en: 'Archive images of Polish apiaries: Aleksander Augustynowicz’s painting “At the apiary” (1905) and a photograph of an apiary in Łomianki near Warsaw (1939).', de: 'Archivbilder polnischer Bienenstände: Aleksander Augustynowicz’ Gemälde „Am Bienenstand“ (1905) und ein Foto aus Łomianki bei Warschau (1939).', sl: 'Arhivski podobi poljskih čebelnjakov: slika Aleksandra Augustynowicza „Na čebelnjaku” (1905) in fotografija čebelnjaka v Łomiankih pri Varšavi (1939).', pl: 'Archiwalne obrazy polskich pasiek: obraz Aleksandra Augustynowicza „Na pasiece” (1905) i zdjęcie pasieki w Łomiankach pod Warszawą (1939).' },
   products: { hr: 'Pogledaj proizvode', en: 'See the products', de: 'Produkte ansehen', sl: 'Oglej si izdelke', pl: 'Zobacz produkty' },
   b2b: { hr: 'Za klubove i trgovine', en: 'For clubs and shops', de: 'Für Vereine und Geschäfte', sl: 'Za klube in trgovine', pl: 'Dla klubów i sklepów' },
 } satisfies Record<string, T5>
@@ -72,46 +80,47 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         { name: 'Honey Bee Power', url: localeUrl(locale, '/') },
         { name: C.title[locale], url: localeUrl(locale, '/o-nama') },
       ])} />
-      <SectionMotion />
-
-      <section className="frame grid-12 gap-y-8 pb-14 pt-10" aria-labelledby="prica-h1">
-        <h1 id="prica-h1" className="t-display col-span-12 lg:col-span-7">{C.title[locale]}</h1>
-        <p className="col-span-12 self-end t-lead lg:col-span-5">{C.lead[locale]}</p>
-      </section>
-
-      <section className="frame section" aria-labelledby="proizvodac-title">
-        <div className="grid-12 gap-y-6">
-          <h2 id="proizvodac-title" data-reveal className="t-head col-span-12 lg:col-span-5">{C.makerTitle[locale]}</h2>
-          <div data-reveal className="col-span-12 lg:col-span-7">
-            <p className="text-[length:var(--text-lead)] leading-[1.3]">{C.makerText[locale]}</p>
-            <p className="mt-6 t-small">{MANUFACTURER.name}, {MANUFACTURER.address}</p>
+      <div className="frame page grid items-start gap-x-17 gap-y-9 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <PageHead locale={locale} title={C.title[locale]} lead={C.lead[locale]} />
+          {[
+            { title: C.makerTitle[locale], text: C.makerText[locale], note: `${MANUFACTURER.name}, ${MANUFACTURER.address}` },
+            { title: C.usTitle[locale], text: C.usText[locale], note: `${LEGAL_ENTITY.nazivTvrtke}, ${LEGAL_ENTITY.adresa}, ${LEGAL_ENTITY.postanskiBroj} ${LEGAL_ENTITY.grad}` },
+            { title: C.orderTitle[locale], text: C.orderText[locale] },
+          ].map((x) => (
+            <section key={x.title} className="mt-9">
+              <h2 className="h2">{x.title}</h2>
+              <p className="mt-2.5">{x.text}</p>
+              {x.note && <p className="t-small mt-2 text-muted">{x.note}</p>}
+            </section>
+          ))}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href={`${prefix}/proizvodi`} className="btn">{C.products[locale]}</Link>
+            <Link href={`${prefix}/b2b`} className="btn btn-line">{C.b2b[locale]}</Link>
           </div>
         </div>
-      </section>
-
-      <section className="on-ink" aria-labelledby="distributer-title">
-        <div className="frame grid-12 gap-y-8 py-20 md:py-28">
-          <div className="col-span-12 md:col-span-8">
-            <h2 id="distributer-title" data-reveal className="t-head">{C.usTitle[locale]}</h2>
-            <p data-reveal className="mt-8 text-[length:var(--text-lead)] leading-[1.3]">{C.usText[locale]}</p>
-            <p className="mt-6 t-small">{LEGAL_ENTITY.nazivTvrtke} · {LEGAL_ENTITY.adresa}, {LEGAL_ENTITY.postanskiBroj} {LEGAL_ENTITY.grad}</p>
-          </div>
+        <div className="plane-g relative h-80 overflow-hidden rounded-xl lg:mt-29 lg:h-[27rem]" aria-hidden="true">
+          <FirBranch />
+          {SHELF.map((x) => {
+            const src = `/images/products-web/${x.file}.webp`
+            const ratio = IMAGE_RATIOS[src]
+            return (
+              <Image
+                key={x.file}
+                src={src}
+                alt=""
+                width={Math.round(700 * ratio)}
+                height={700}
+                quality={90}
+                priority
+                sizes="(min-width: 1024px) 220px, 40vw"
+                className="absolute bottom-[11%] w-auto max-w-none drop-shadow-[0_12px_12px_rgb(0_0_0/0.45)]"
+                style={{ height: `${x.h}%`, left: `${x.left}%`, zIndex: x.z, aspectRatio: String(ratio) }}
+              />
+            )
+          })}
         </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="narucivanje-title">
-        <div className="grid-12 gap-y-6">
-          <h2 id="narucivanje-title" data-reveal className="t-head col-span-12 md:col-span-6 md:col-start-7 md:order-last">{C.orderTitle[locale]}</h2>
-          <div data-reveal className="col-span-12 md:col-span-6">
-            <p className="text-[length:var(--text-lead)] leading-[1.3]">{C.orderText[locale]}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href={`${prefix}/proizvodi`} className="btn btn-honey">{C.products[locale]}</Link>
-              <Link href={`${prefix}/b2b`} className="btn btn-ghost">{C.b2b[locale]}</Link>
-            </div>
-          </div>
-        </div>
-        <p className="mt-16 t-body measure">{C.archive[locale]}</p>
-      </section>
+      </div>
     </>
   )
 }

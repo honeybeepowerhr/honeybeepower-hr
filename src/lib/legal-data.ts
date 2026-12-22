@@ -37,7 +37,7 @@ const DOCS: Record<LegalSlug, Record<LegalLang, LegalDoc>> = {
       intro: 'Ovi uvjeti uređuju korištenje stranice honeybeepowerhr.com i narudžbe Honey Bee Power proizvoda.',
       sections: [
         { title: 'Prodavatelj', paragraphs: [`Prodavatelj je ${SELLER_HR}. Kontakt: info@planetbio.hr, +385 97 709 7962. Proizvođač Honey Bee Power proizvoda je P.P.H. APIMAR, Baranów, Poljska; Planet Bio je distributer za Hrvatsku.`] },
-        { title: 'Kako se naručuje', paragraphs: ['Na stranici se ne plaća. Kupac proizvode dodaje u upit i šalje ga WhatsAppom ili e-mailom. Prodavatelj odgovara ponudom s ukupnom cijenom, troškom dostave i načinom plaćanja. Ugovor je sklopljen kad kupac prihvati ponudu.'] },
+        { title: 'Kako se naručuje', paragraphs: ['Na stranici se ne plaća. Kupac proizvode dodaje u košaricu i šalje je WhatsAppom ili e-mailom kao upit. Prodavatelj odgovara ponudom s ukupnom cijenom, troškom dostave i načinom plaćanja. Ugovor je sklopljen kad kupac prihvati ponudu.'] },
         { title: 'Cijene', paragraphs: ['Cijene na stranici jednake su cijenama iz službenog cjenika (stranica Cjenik), u eurima. Trošak dostave nije uključen i navodi se u ponudi prije sklapanja ugovora.'] },
         { title: 'Plaćanje', paragraphs: ['Plaćanje je moguće pouzećem ili virmanom (uplatom na račun prodavatelja) prema dogovoru u ponudi. Plaćanje karticom trenutačno nije moguće.'] },
         { title: 'Dostava', paragraphs: ['Dostavljamo na području Republike Hrvatske, obično 1–3 radna dana nakon potvrde narudžbe. Za dostavu izvan Hrvatske pošaljite upit.'] },
@@ -53,7 +53,7 @@ const DOCS: Record<LegalSlug, Record<LegalLang, LegalDoc>> = {
       intro: 'These terms govern the use of honeybeepowerhr.com and orders of Honey Bee Power products.',
       sections: [
         { title: 'Seller', paragraphs: [`The seller is ${SELLER_EN}. Contact: info@planetbio.hr, +385 97 709 7962. Honey Bee Power products are made by P.P.H. APIMAR, Baranów, Poland; Planet Bio is the distributor for Croatia.`] },
-        { title: 'How to order', paragraphs: ['Nothing is paid on the website. The customer adds products to an enquiry and sends it by WhatsApp or e-mail. The seller replies with an offer stating the total price, shipping cost and payment method. The contract is concluded when the customer accepts the offer.'] },
+        { title: 'How to order', paragraphs: ['Nothing is paid on the website. The customer adds products to the basket and sends it by WhatsApp or e-mail as an enquiry. The seller replies with an offer stating the total price, shipping cost and payment method. The contract is concluded when the customer accepts the offer.'] },
         { title: 'Prices', paragraphs: ['Prices on the website match the official price list (Price list page), in euros. Shipping is not included and is stated in the offer before the contract is concluded.'] },
         { title: 'Payment', paragraphs: ['Payment is by cash on delivery or bank transfer, as agreed in the offer. Card payment is currently not available.'] },
         { title: 'Shipping', paragraphs: ['We ship within Croatia, usually 1–3 working days after order confirmation. For shipping outside Croatia, please send an enquiry.'] },

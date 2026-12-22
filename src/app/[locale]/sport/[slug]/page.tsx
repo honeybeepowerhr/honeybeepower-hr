@@ -1,14 +1,19 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import type { Locale } from '@/types'
 import { SPORT_PAGES, SOURCES, getSportPage } from '@/lib/sports-data'
-import { KIND_CATEGORY, KIND_LABEL, SPORTS, l } from '@/lib/product-content'
+import { KIND_CATEGORY, SPORTS, l } from '@/lib/product-content'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema, buildFAQPageSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { FaqList } from '@/components/site/FaqList'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { ProductCard, cardData } from '@/components/shop/ProductCard'
+import { REAL_PRODUCTS } from '@/lib/products-data'
+import { isGelPack } from '@/lib/declarations'
+import { nb } from '@/lib/shop'
 
 export const revalidate = 3600
 
@@ -47,6 +52,9 @@ export default async function SportPage({ params }: { params: Promise<{ locale: 
   if (!page) notFound()
   const prefix = locale === 'hr' ? '' : `/${locale}`
   const title = l(page.title, locale)
+  // po vrsti jedan proizvod, pa dopuna do četiri drugim okusima istih vrsta
+  const byKind = page.products.map((k) => REAL_PRODUCTS.filter((p) => p.category === KIND_CATEGORY[k] && !isGelPack(p.slug)))
+  const products = [0, 1, 2, 3].flatMap((i) => byKind.flatMap((list) => list[i] ?? [])).slice(0, 4)
 
   return (
     <article>
@@ -58,87 +66,60 @@ export default async function SportPage({ params }: { params: Promise<{ locale: 
         ])}
       />
       <JsonLd schema={buildFAQPageSchema(page.faq.map((f, i) => ({ _key: String(i), question: f.q, answer: f.a })), locale)} />
-      <SectionMotion />
+      <div className="frame page">
+        <PageHead locale={locale} title={title} lead={nb(l(page.lead, locale))} />
 
-      <header className="grid-12 items-stretch">
-        <div className="frame col-span-12 flex flex-col justify-end gap-8 py-14 md:col-span-9 md:py-20">
-          <h1 className="t-display">{title}</h1>
-          <p className="t-lead measure">{l(page.lead, locale)}</p>
-        </div>
-      </header>
-
-      {page.sections.map((s, i) => (
-        <section
-          key={i}
-          className={i === 1 ? 'on-ink' : ''}
-          aria-labelledby={`sekcija-${i}`}
-        >
-          <div className={`frame grid-12 gap-y-6 ${i === 1 ? 'py-20 md:py-28' : 'section'}`}>
-            <h2 id={`sekcija-${i}`} data-reveal className={`t-head col-span-12 ${i % 2 ? 'lg:col-span-6 lg:col-start-7 lg:order-last' : 'lg:col-span-6'}`}>
-              {l(s.title, locale)}
-            </h2>
-            <p data-reveal className={`col-span-12 text-[length:var(--text-lead)] leading-[1.3] ${i % 2 ? 'lg:col-span-6' : 'lg:col-span-6 lg:col-start-7'}`}>
-              {l(s.body, locale)}
-            </p>
-          </div>
-        </section>
-      ))}
-
-      <section className="field-surface" aria-labelledby="kalkulator-title">
-        <div className="frame grid-12 items-end gap-y-8 py-20">
-          <div className="col-span-12 lg:col-span-8">
-            <h2 id="kalkulator-title" className="t-head">{L.calcTitle[locale]}</h2>
-            <p className="mt-6 t-body measure">{L.calcText[locale]}</p>
-          </div>
-          <div className="col-span-12 lg:col-span-4 lg:justify-self-end">
-            <Link href={`${prefix}/oporavak-nakon-treninga`} className="btn btn-honey">
-              {L.calcCta[locale]} <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="proizvodi-title">
-        <h2 id="proizvodi-title" className="t-head">{L.products[locale]}</h2>
-        <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-3">
-          {page.products.map((k) => (
-            <li key={k}>
-              <Link
-                href={`${prefix}/proizvodi/${KIND_CATEGORY[k]}`}
-                className="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold underline decoration-[0.06em] underline-offset-[0.14em] hover:decoration-honey"
-              >
-                {l(KIND_LABEL[k], locale)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="frame section pt-0" aria-labelledby="faq-sport">
-        <FaqList id="faq-sport" title={L.faq[locale]} items={page.faq.map((f) => ({ q: l(f.q, locale), a: l(f.a, locale) }))} />
-      </section>
-
-      <footer className="frame grid-12 gap-y-8 pb-24">
-        <div className="col-span-12 md:col-span-7">
-          <h2 className="t-body font-medium">{L.sources[locale]}</h2>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 t-small">
-            {SOURCES.map((s) => (
-              <li key={s.url}>
-                <a href={s.url} className="link" rel="noopener" target="_blank">{s.label}</a>
-              </li>
+        <div className="mt-8 grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,44rem)_1fr]">
+          <div className="prose [&>h2:first-child]:mt-0">
+            {page.sections.map((x, i) => (
+              <Fragment key={i}>
+                <h2>{l(x.title, locale)}</h2>
+                <p>{nb(l(x.body, locale))}</p>
+              </Fragment>
             ))}
-          </ol>
-          <p className="mt-6 t-small">{L.note[locale]}</p>
+          </div>
+          <aside className="box" aria-labelledby="kalkulator-title">
+            <h2 id="kalkulator-title" className="h3">{L.calcTitle[locale]}</h2>
+            <p className="mt-2.5">{L.calcText[locale]}</p>
+            <Link href={`${prefix}/oporavak-nakon-treninga`} className="btn mt-5 w-full">{L.calcCta[locale]}</Link>
+          </aside>
         </div>
-        <nav aria-label={L.other[locale]} className="col-span-12 md:col-span-5">
-          <h2 className="t-body font-medium">{L.other[locale]}</h2>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 t-body">
-            {SPORTS.filter((s) => s.slug !== slug).map((s) => (
-              <li key={s.slug}><Link href={`${prefix}/sport/${s.slug}`} className="link">{s.name[locale]}</Link></li>
+
+        <section className="block-gap" aria-labelledby="proizvodi-title">
+          <h2 id="proizvodi-title" className="h2 mb-5">{L.products[locale]}</h2>
+          <ul className="grid grid-cols-2 gap-x-3.5 gap-y-7 lg:grid-cols-4 lg:gap-x-6">
+            {products.map((p, i) => (
+              <li key={p.slug}><ProductCard card={cardData(p, locale)} green={i % 2 === 1} /></li>
             ))}
           </ul>
-        </nav>
-      </footer>
+        </section>
+
+        <div className="block-gap grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,44rem)_1fr]">
+          <div>
+            <section aria-labelledby="faq-sport">
+              <h2 id="faq-sport" className="h3 mb-4">{L.faq[locale]}</h2>
+              <FaqList items={page.faq.map((f) => ({ q: l(f.q, locale), a: nb(l(f.a, locale)) }))} />
+            </section>
+            <section className="mt-10" aria-labelledby="izvori-sport">
+              <h2 id="izvori-sport" className="h3 mb-3">{L.sources[locale]}</h2>
+              <ol className="t-small list-decimal space-y-1 pl-5 text-muted">
+                {SOURCES.map((s) => (
+                  <li key={s.url}><a href={s.url} className="link" rel="noopener" target="_blank">{s.label}</a></li>
+                ))}
+              </ol>
+              <p className="t-small mt-4 text-muted">{L.note[locale]}</p>
+            </section>
+          </div>
+          <nav aria-labelledby="drugi-sportovi">
+            <h2 id="drugi-sportovi" className="h3 mb-4">{L.other[locale]}</h2>
+            <ul className="flex flex-wrap gap-2.5">
+              {SPORTS.filter((s) => s.slug !== slug).map((s) => (
+                <li key={s.slug}><Link href={`${prefix}/sport/${s.slug}`} className="opt">{s.name[locale]}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
     </article>
   )
 }

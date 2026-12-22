@@ -65,16 +65,16 @@ export default function B2BClient({ products }: { products: B2BProductRow[] }) {
 
   if (done) {
     return (
-      <div role="status" className="bg-surface p-8">
-        <p className="t-head text-[length:var(--text-sub)]">{t('successTitle')}</p>
+      <div role="status">
+        <p className="h3">{t('successTitle')}</p>
         <p className="mt-4 t-body">{t('successDesc')}</p>
       </div>
     )
   }
 
   const field = (name: keyof typeof form, label: string, type = 'text', auto?: string) => (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id(name)} className="t-body font-medium">{label}</label>
+    <div>
+      <label htmlFor={id(name)} className="field-label">{label}</label>
       <input
         id={id(name)}
         type={type}
@@ -86,21 +86,21 @@ export default function B2BClient({ products }: { products: B2BProductRow[] }) {
         aria-describedby={errors[name] ? `${id(name)}-err` : undefined}
         className="field-input"
       />
-      {errors[name] && <p id={`${id(name)}-err`} className="t-small font-medium text-[color:var(--color-alert)]">{t(`error.${name}`)}</p>}
+      {errors[name] && <p id={`${id(name)}-err`} className="field-error">{t(`error.${name}`)}</p>}
     </div>
   )
 
   return (
-    <form onSubmit={submit} noValidate className={`space-y-6 ${shake ? 'shake' : ''}`} key={shake}>
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="space-y-4" key={shake}>
+      <div className="grid gap-4 sm:grid-cols-2">
         {field('companyName', t('companyLabel'), 'text', 'organization')}
         {field('contactPerson', t('contactLabel'), 'text', 'name')}
         {field('email', t('emailLabel'), 'email', 'email')}
         {field('phone', t('phoneLabel'), 'tel', 'tel')}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={id('cooperationType')} className="t-body font-medium">{t('typeLabel')}</label>
+      <div>
+        <label htmlFor={id('cooperationType')} className="field-label">{t('typeLabel')}</label>
         <select id={id('cooperationType')} value={form.cooperationType} onChange={set('cooperationType')} className="field-input">
           {TYPES.map((ty) => (
             <option key={ty} value={ty}>{t(`type.${ty}`)}</option>
@@ -109,49 +109,50 @@ export default function B2BClient({ products }: { products: B2BProductRow[] }) {
       </div>
 
       <fieldset>
-        <legend className="t-body font-medium">{t('productsLabel')}</legend>
-        <p className="mt-1 t-small">{t('productsHint')}</p>
-        <div className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+        <legend className="field-label">{t('productsLabel')}</legend>
+        <p className="t-small -mt-1 mb-2.5 text-muted">{t('productsHint')}</p>
+        <div className="grid grid-cols-2 gap-4">
           {products.map((p) => (
-            <label key={p.id} className="flex items-center justify-between gap-4 bg-surface px-4 py-2">
-              <span className="t-body">{p.label}</span>
+            <div key={p.id}>
+              <label htmlFor={id(`qty-${p.id}`)} className="t-small mb-1 block">{p.label}</label>
               <input
+                id={id(`qty-${p.id}`)}
                 type="number"
                 inputMode="numeric"
                 min={0}
                 step={1}
+                placeholder="0"
                 value={qty[p.id] ?? ''}
                 onChange={(e) => setQty((q) => ({ ...q, [p.id]: e.target.value }))}
-                className="field-input w-24 min-h-11 text-right tabular"
-                aria-label={`${t('quantity')}: ${p.label}`}
+                className="field-input tabular"
               />
-            </label>
+            </div>
           ))}
         </div>
       </fieldset>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={id('message')} className="t-body font-medium">{t('messageLabel')}</label>
+      <div>
+        <label htmlFor={id('message')} className="field-label">{t('messageLabel')}</label>
         <textarea
           id={id('message')}
-          rows={5}
+          rows={4}
           value={form.message}
           onChange={set('message')}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? `${id('message')}-err` : undefined}
-          className="field-input min-h-36"
+          className="field-input min-h-28"
         />
-        {errors.message && <p id={`${id('message')}-err`} className="t-small font-medium text-[color:var(--color-alert)]">{t('error.message')}</p>}
+        {errors.message && <p id={`${id('message')}-err`} className="field-error">{t('error.message')}</p>}
       </div>
 
-      {netError && <p role="alert" className="t-body font-medium text-[color:var(--color-alert)]">{netError}</p>}
+      {netError && <p role="alert" className="field-error">{netError}</p>}
 
-      <p className="t-small measure">
+      <p className="t-small text-muted">
         {t('privacy')}{' '}
         <Link href={`${locale === 'hr' ? '' : `/${locale}`}/politika-privatnosti`} className="link">{t('privacyLink')}</Link>
       </p>
 
-      <button type="submit" disabled={sending} className="btn btn-honey">
+      <button type="submit" disabled={sending} className="btn w-full">
         {sending ? t('sending') : t('submitBtn')}
       </button>
     </form>

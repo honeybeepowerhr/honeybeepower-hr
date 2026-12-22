@@ -3,7 +3,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/schemas'
 import { localeUrl } from '@/lib/seo/site'
 import { getLegalDoc, type LegalSlug } from '@/lib/legal-data'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { PageHead } from '@/components/shop/PageHead'
+import { nb } from '@/lib/shop'
 
 const NOTE: Record<Locale, string> = {
   hr: '',
@@ -19,39 +20,34 @@ function todo(text: string) {
   return text.replace(/\s*\[UPIŠI:[^\]]*\]/g, '')
 }
 
-/** Zajednički predložak pravnih stranica: naslov lijevo, tekst desno, bez ukrasa. */
+/** Zajednički predložak pravnih stranica: putanja, naslov i tekst u jednom stupcu. */
 export function LegalPage({ slug, locale }: { slug: LegalSlug; locale: Locale }) {
-  const { doc, fallback } = getLegalDoc(slug, locale)
+  const { doc } = getLegalDoc(slug, locale)
   return (
     <article lang={locale === 'hr' ? 'hr' : 'en'}>
-      <SectionMotion />
       <JsonLd schema={buildBreadcrumbSchema([
         { name: 'Honey Bee Power', url: localeUrl(locale, '/') },
         { name: doc.title, url: localeUrl(locale, `/${slug}`) },
       ])} />
-      <header className="frame grid-12 gap-y-6 pb-12 pt-10">
-        <h1 className="t-head col-span-12 lg:col-span-8">{doc.title}</h1>
-        <p className="col-span-12 t-lead lg:col-span-8">{doc.intro}</p>
-        <p className="col-span-12 t-small">
+      <div className="frame page">
+        <PageHead locale={locale} title={doc.title} lead={doc.intro} />
+        <p className="t-small mt-3 text-muted">
           {UPDATED[locale]}: <time dateTime={doc.updated}>{doc.updated.split('-').reverse().join('. ')}.</time>
           {NOTE[locale] && <> · {NOTE[locale]}</>}
         </p>
-      </header>
-      <div className="frame pb-24">
-        {doc.sections.map((s, i) => (
-          <section key={s.title} data-reveal className={`grid-12 gap-y-4 py-10 ${i % 2 ? 'field-surface -mx-[var(--gutter)] px-[var(--gutter)]' : ''}`}>
-            <h2 className="col-span-12 font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-extrabold leading-[1.05] lg:col-span-5">{s.title}</h2>
-            <div className="col-span-12 space-y-4 t-body lg:col-span-7 lg:col-start-6">
-              {s.paragraphs.map((p, j) => <p key={j} className="measure">{todo(p)}</p>)}
+        <div className="prose mt-2">
+          {doc.sections.map((s) => (
+            <section key={s.title} className="mt-9! space-y-3">
+              <h2 className="mt-0!">{s.title}</h2>
+              {s.paragraphs.map((p, j) => <p key={j}>{nb(todo(p))}</p>)}
               {s.list && (
-                <ul className="list-disc space-y-1 pl-6 measure">
-                  {s.list.map((li) => <li key={li}>{li}</li>)}
+                <ul>
+                  {s.list.map((li) => <li key={li}>{nb(li)}</li>)}
                 </ul>
               )}
-            </div>
-          </section>
-        ))}
-        {fallback && <p className="mt-10 t-small">{NOTE[locale]}</p>}
+            </section>
+          ))}
+        </div>
       </div>
     </article>
   )

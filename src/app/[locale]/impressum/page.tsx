@@ -41,7 +41,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
   return (
     <>
       <JsonLd schema={breadcrumbSchema} />
-      <ImpressumClient />
+      <ImpressumClient locale={locale} />
     </>
   )
 }

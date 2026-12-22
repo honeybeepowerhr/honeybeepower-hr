@@ -127,11 +127,11 @@ export function QuickInquiryModal({ open, channel, items, onClose, onSuccess }: 
   return (
     <Dialog.Root open={open} onOpenChange={(isOpen) => { if (!isOpen) resetAndClose() }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="overlay z-[55]" />
+        <Dialog.Overlay className="overlay z-[55]!" />
         <Dialog.Content className="dialog">
           {submitted ? (
             <div role="status" className="space-y-4">
-              <Dialog.Title className="t-head text-[length:var(--text-sub)]">{t('successTitle')}</Dialog.Title>
+              <Dialog.Title className="h3">{t('successTitle')}</Dialog.Title>
               <Dialog.Description className="t-body">
                 {channel === 'whatsapp' ? t('successMessageWhatsapp') : t('successMessageEmail', { phone: values.phone })}
               </Dialog.Description>
@@ -141,17 +141,17 @@ export function QuickInquiryModal({ open, channel, items, onClose, onSuccess }: 
             </div>
           ) : (
             <>
-              <Dialog.Title className="t-head text-[length:var(--text-sub)]">
+              <Dialog.Title className="h3">
                 {channel === 'whatsapp' ? t('titleWhatsapp') : t('titleEmail')}
               </Dialog.Title>
               <Dialog.Description className="mt-3 t-body">
                 {channel === 'whatsapp' ? t('introWhatsapp') : t('introEmail')}
               </Dialog.Description>
 
-              <form onSubmit={handleSubmit} noValidate className={`mt-6 space-y-5 ${shakeKey ? 'shake' : ''}`} key={shakeKey}>
+              <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4" key={shakeKey}>
                 {(['fullName', 'phone'] as const).map((field) => (
-                  <div key={field} className="flex flex-col gap-2">
-                    <label htmlFor={id(field)} className="t-body font-medium">
+                  <div key={field}>
+                    <label htmlFor={id(field)} className="field-label">
                       {field === 'fullName' ? t('fullNameLabel') : t('phoneLabel')}
                     </label>
                     <input
@@ -168,7 +168,7 @@ export function QuickInquiryModal({ open, channel, items, onClose, onSuccess }: 
                       className="field-input"
                     />
                     {errors[field] && (
-                      <p id={`${id(field)}-error`} className="t-small font-medium text-[color:var(--color-alert)]">
+                      <p id={`${id(field)}-error`} className="field-error">
                         {field === 'fullName' ? t('errorName') : t('errorPhone')}
                       </p>
                     )}
@@ -176,7 +176,7 @@ export function QuickInquiryModal({ open, channel, items, onClose, onSuccess }: 
                 ))}
 
                 {submitError && (
-                  <p role="alert" className="t-small font-medium text-[color:var(--color-alert)]">
+                  <p role="alert" className="field-error">
                     {submitError}
                   </p>
                 )}
@@ -189,10 +189,10 @@ export function QuickInquiryModal({ open, channel, items, onClose, onSuccess }: 
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  <button type="submit" disabled={isSubmitting} aria-disabled={isSubmitting} className="btn btn-honey grow">
+                  <button type="submit" disabled={isSubmitting} aria-disabled={isSubmitting} className="btn grow">
                     {isSubmitting ? t('sending') : channel === 'whatsapp' ? t('submitWhatsapp') : t('submitEmail')}
                   </button>
-                  <Dialog.Close className="btn btn-ghost">{t('cancel')}</Dialog.Close>
+                  <Dialog.Close className="btn btn-line">{t('cancel')}</Dialog.Close>
                 </div>
               </form>
             </>

@@ -3,12 +3,10 @@
 import { useEffect } from 'react'
 import { isHolidaySeason } from '@/lib/season'
 
-/** Dodaje klasu `holiday` na <html> dok traje blagdansko razdoblje; ukrasi se uključuju preko CSS-a. */
+/** Klasu `holiday` postavlja skripta u <head>; ovo je vraća nakon promjene jezika, kad se <html> iscrta iznova. */
 export function HolidaySeason() {
   useEffect(() => {
-    if (!isHolidaySeason()) return
-    document.documentElement.classList.add('holiday')
-    return () => document.documentElement.classList.remove('holiday')
+    document.documentElement.classList.toggle('holiday', isHolidaySeason())
   }, [])
   return null
 }

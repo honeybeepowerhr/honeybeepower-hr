@@ -1,13 +1,15 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/types'
 import { pageMetadata, localeUrl } from '@/lib/seo/site'
 import { buildBreadcrumbSchema, buildFAQPageSchema } from '@/lib/seo/schemas'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { RecoveryCalculator } from '@/components/site/RecoveryCalculator'
 import { FaqList } from '@/components/site/FaqList'
-import { SectionMotion } from '@/components/site/SectionMotion'
-import { GEL_APPROVED_CLAIM, GEL_DIRECTIONS } from '@/lib/declarations'
+import { PageHead } from '@/components/shop/PageHead'
+import { nb } from '@/lib/shop'
+import { GEL_DIRECTIONS } from '@/lib/declarations'
 import { SOURCES } from '@/lib/sports-data'
 
 export const revalidate = 3600
@@ -68,6 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function RecoveryPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'calculator' })
   const prefix = locale === 'hr' ? '' : `/${locale}`
   const faq = [
     { q: C.q1[locale], a: C.a1[locale] },
@@ -81,45 +84,38 @@ export default async function RecoveryPage({ params }: { params: Promise<{ local
         { name: C.h1[locale], url: localeUrl(locale, '/oporavak-nakon-treninga') },
       ])} />
       <JsonLd schema={buildFAQPageSchema(faq.map((f, i) => ({ _key: String(i), question: { hr: f.q, en: f.q, de: f.q }, answer: { hr: f.a, en: f.a, de: f.a } })), 'hr')} />
-      <SectionMotion />
+      <div className="frame page">
+        <PageHead locale={locale} title={C.h1[locale]} lead={t('intro')} />
+        <RecoveryCalculator />
 
-      <section className="on-ink frame py-16 md:py-24" aria-labelledby="oporavak-h1">
-        <RecoveryCalculator headingId="oporavak-h1" heading={C.h1[locale]} headingLevel="h1" headingClass="font-[family-name:var(--font-display)] text-[length:var(--text-sub)] font-black leading-[1.1] tracking-[-0.015em]" />
-      </section>
-
-      <section className="frame section" aria-labelledby="zasto-title">
-        <div className="grid-12 gap-y-8">
-          <h2 id="zasto-title" data-reveal className="t-head col-span-12 lg:col-span-5">{C.whyTitle[locale]}</h2>
-          <p data-reveal className="col-span-12 text-[length:var(--text-lead)] leading-[1.3] lg:col-span-7">{C.whyText[locale]}</p>
+        <div className="block-gap grid items-start gap-x-15 gap-y-10 lg:grid-cols-2">
+          <section aria-labelledby="zasto-title">
+            <h2 id="zasto-title" className="h2">{C.whyTitle[locale]}</h2>
+            <p className="mt-3">{nb(C.whyText[locale])}</p>
+          </section>
+          <section aria-labelledby="gel-title">
+            <h2 id="gel-title" className="h2">{C.gelTitle[locale]}</h2>
+            <p className="mt-3">{nb(C.gelText[locale])}</p>
+            <blockquote className="mt-3 border-l-0 pl-0">„{nb(GEL_DIRECTIONS[locale])}”</blockquote>
+            <Link href={`${prefix}/proizvodi/energetski-gelovi`} className="btn btn-line mt-5">{C.products[locale]}</Link>
+          </section>
         </div>
-      </section>
 
-      <section className="field-surface" aria-labelledby="gel-title">
-        <div className="frame grid-12 gap-y-8 py-20 md:py-28">
-          <h2 id="gel-title" data-reveal className="t-head col-span-12 lg:col-span-6 lg:col-start-7 lg:order-last">{C.gelTitle[locale]}</h2>
-          <div data-reveal className="col-span-12 lg:col-span-6">
-            <p className="text-[length:var(--text-lead)] leading-[1.3]">{C.gelText[locale]}</p>
-            <blockquote className="mt-6 t-body measure">„{GEL_DIRECTIONS[locale]}”</blockquote>
-            <Link href={`${prefix}/proizvodi/energetski-gelovi`} className="btn btn-ghost mt-8">
-              {C.products[locale]} <span className="btn-arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
+        <div className="block-gap max-w-[52rem]">
+          <section aria-labelledby="oporavak-faq">
+            <h2 id="oporavak-faq" className="h2 mb-5">{C.faq[locale]}</h2>
+            <FaqList items={faq} />
+          </section>
+          <section className="mt-10" aria-labelledby="izvori">
+            <h2 id="izvori" className="h3 mb-3">{C.sources[locale]}</h2>
+            <ol className="t-small list-decimal space-y-1 pl-5 text-muted">
+              {SOURCES.map((x) => (
+                <li key={x.url}><a href={x.url} className="link" rel="noopener" target="_blank">{x.label}</a></li>
+              ))}
+            </ol>
+          </section>
         </div>
-      </section>
-
-      <section className="frame section" aria-labelledby="oporavak-faq">
-        <FaqList id="oporavak-faq" title={C.faq[locale]} items={faq} />
-      </section>
-
-      <footer className="frame pb-24">
-        <h2 className="t-body font-medium">{C.sources[locale]}</h2>
-        <ol className="mt-3 list-decimal space-y-1 pl-5 t-small">
-          {SOURCES.map((s) => (
-            <li key={s.url}><a href={s.url} className="link" rel="noopener" target="_blank">{s.label}</a></li>
-          ))}
-        </ol>
-        <p className="mt-4 t-body measure">{GEL_APPROVED_CLAIM[locale]}</p>
-      </footer>
+      </div>
     </>
   )
 }

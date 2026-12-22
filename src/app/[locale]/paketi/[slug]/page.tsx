@@ -10,7 +10,8 @@ import { pageMetadata, localeUrl, absoluteUrl } from '@/lib/seo/site'
 import { formatEur } from '@/lib/prices'
 import BundleConfigurator from '@/components/bundles/BundleConfigurator'
 import { BundleCard } from '@/components/bundles/BundleCard'
-import { SectionMotion } from '@/components/site/SectionMotion'
+import { Crumbs } from '@/components/shop/Crumbs'
+import { FirBranch } from '@/components/shop/Deco'
 
 export const revalidate = 3600
 
@@ -84,47 +85,27 @@ export default async function BundlePage({ params }: PageProps) {
           { name, url },
         ])}
       />
-      <SectionMotion />
+      <div className="frame page">
+        <Crumbs
+          label={tp('breadcrumb')}
+          items={[{ label: tp('home'), href: prefix || '/' }, { label: t('title'), href: `${prefix}/paketi` }, { label: name }]}
+        />
+        <BundleConfigurator slug={slug} fir={<FirBranch />} />
 
-      <section className="frame pb-8 pt-8 md:pb-10" aria-labelledby="bundle-title">
-        <nav aria-label={tp('breadcrumb')} className="t-small">
-          <ol className="flex flex-wrap gap-x-2">
-            <li><Link href={prefix || '/'} className="hover:underline">{tp('home')}</Link> /</li>
-            <li><Link href={`${prefix}/paketi`} className="hover:underline">{t('title')}</Link> /</li>
-            <li aria-current="page">{name}</li>
-          </ol>
-        </nav>
-        <div className="mt-6 grid-12 items-end gap-y-4">
-          <div className="col-span-12 lg:col-span-7">
-            <h1 id="bundle-title" className="t-display">{name}</h1>
-            <p className="mt-3 t-lead">{bundle.tagline[locale]}</p>
+        <section className="block-gap" aria-labelledby="others-title">
+          <div className="sec-head">
+            <h2 id="others-title" className="h2">{t('others')}</h2>
+            <Link href={`${prefix}/paketi`} className="more">{t('back')}</Link>
           </div>
-          <ul className="col-span-12 space-y-1 t-body text-muted lg:col-span-5">
-            {cardLines(bundle, locale).map((line) => (
-              <li key={line}>{line}</li>
-            ))}
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {BUNDLES.filter((b) => b.slug !== slug)
+              .slice(0, 3)
+              .map((b, i) => (
+                <li key={b.slug} className={i === 2 ? 'sm:max-lg:hidden' : ''}><BundleCard bundle={b} locale={locale} green={i % 2 === 1} /></li>
+              ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="frame pb-20 md:pb-28" aria-label={t('chooseTitle')}>
-        <BundleConfigurator slug={slug} />
-      </section>
-
-      <section className="frame pb-24" aria-labelledby="others-title">
-        <h2 id="others-title" className="t-head">{t('others')}</h2>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {BUNDLES.filter((b) => b.slug !== slug).slice(0, 3).map((b) => (
-            <li key={b.slug}>
-              <BundleCard bundle={b} locale={locale} />
-            </li>
-          ))}
-        </ul>
-        <Link href={`${prefix}/paketi`} className="btn btn-ghost mt-10">
-          {t('back')}
-          <span className="btn-arrow" aria-hidden="true">→</span>
-        </Link>
-      </section>
+        </section>
+      </div>
     </>
   )
 }
