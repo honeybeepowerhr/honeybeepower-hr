@@ -111,7 +111,7 @@ export default function BundleConfigurator({ slug, fir }: { slug: string; fir?: 
   )
 
   return (
-    <div className="snow grid items-start gap-x-15 gap-y-7 lg:grid-cols-2">
+    <div className="grid items-start gap-x-15 gap-y-7 lg:grid-cols-2">
       <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
         <div className="tile grid min-h-72 place-items-center py-10 sm:min-h-[27rem]">
           {fir}

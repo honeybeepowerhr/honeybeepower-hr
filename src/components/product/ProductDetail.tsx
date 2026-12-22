@@ -181,7 +181,7 @@ export async function ProductDetail({ product, locale }: { product: ProductSumma
   )
 
   return (
-    <article className="frame page snow">
+    <article className="frame page">
       <Crumbs
         label={t('breadcrumb')}
         items={[
